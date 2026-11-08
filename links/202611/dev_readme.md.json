@@ -1,0 +1,17 @@
+{
+  "artifact_ref": "plan:202611/dev_readme.md",
+  "rows": [
+    {
+      "created_at": "2026-11-08T17:49:36Z",
+      "created_by": "bbugyi200.athena.1a4",
+      "description": "prompt reference @plan:202611/dev_readme.md",
+      "origin": "prompt_ref",
+      "relation": "cites",
+      "schema_version": 2,
+      "source_ref": "agent:bbugyi200.athena.1a4",
+      "target_ref": "plan:202611/dev_readme.md",
+      "uses": 1
+    }
+  ],
+  "schema_version": 2
+}

@@ -230,3 +230,14 @@ and short bullets to long prose.
   tailnet, or chezmoi.
 - No changes to `sase/memory/`, `AGENTS.md`, or `CLAUDE.md`. The README is an ordinary
   file, not SASE memory, and no memory note becomes false because of it.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                   | Why                                          | Uses |
+| -------- | -------------------------- | -------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.athena.1a4 | prompt reference @plan:202611/dev_readme.md  |    1 |
+| read-by  | agent:1a4--code            | Implement approved plan with diagram=include |    1 |
+
+<!-- sase:referenced-by:end -->
