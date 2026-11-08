@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "diagram",
+      "kind": "choice",
+      "ask": "Should the README include a small Mermaid diagram showing how the Bob notes, SASE projects, and GitHub repos connect?",
+      "why": "The README is mainly about how three systems connect; a picture shows that fastest.",
+      "choices": [
+        {
+          "key": "include",
+          "label": "Adds one small GitHub-rendered flowchart under the relationship section"
+        },
+        {
+          "key": "skip",
+          "label": "Text and tables only; shorter, but readers piece the mapping together"
+        }
+      ],
+      "default": "include",
+      "effective_default": "include",
+      "requested_verified": false
+    }
+  ]
+}
