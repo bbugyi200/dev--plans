@@ -119,11 +119,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-14 22:21:00
 status: done
-bead_id: beads-2
+bead_id: dev-2
 ---
 
 - **PROMPT:** [prompts/202612/bob_sase_agent_identity.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/bob_sase_agent_identity.md)
-- **BEAD:** [beads-2](https://github.com/bbugyi200/dev--beads/blob/main/pages/beads-2/README.md)
+- **BEAD:** [dev-2](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-2/README.md)
 
 <!-- sase:links:start -->
 

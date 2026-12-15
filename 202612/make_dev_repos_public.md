@@ -54,11 +54,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-14 21:29:03
 status: wip
-bead_id: beads-1
+bead_id: dev-1
 ---
 
 - **PROMPT:** [prompts/202612/make_dev_repos_public.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/make_dev_repos_public.md)
-- **BEAD:** [beads-1](https://github.com/bbugyi200/dev--beads/blob/main/pages/beads-1/README.md)
+- **BEAD:** [dev-1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-1/README.md)
 
 # Plan: Purge Spotify data, then make bbugyi200/dev and its sidecars public
 

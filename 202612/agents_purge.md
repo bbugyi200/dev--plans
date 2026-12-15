@@ -22,9 +22,9 @@ decisions:
     default: proceed
     why: The placeholder and lock freeze makes concurrent publishers harmless
     answer: proceed
-proposed_by: bbugyi200.athena.beads-1.2
+proposed_by: bbugyi200.athena.dev-1.2
 proposed_with: claude/opus
-bead: beads-1.2
+bead: dev-1.2
 decided_by: auto
 create_time: 2026-12-15 13:34:33
 status: wip
@@ -33,7 +33,7 @@ status: wip
 - **PARENT:**
   [202612/make_dev_repos_public.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/make_dev_repos_public.md)
 - **BEAD:**
-  [beads-1.2](https://github.com/bbugyi200/dev--beads/blob/main/pages/beads-1/beads-1.2.md)
+  [dev-1.2](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-1/dev-1.2.md)
 
 # Plan: Rebuild dev--agents without the podcast runs and the 1mq session
 
