@@ -1,69 +1,64 @@
 ---
 tier: epic
 title: Purge Spotify data, then make bbugyi200/dev and its sidecars public
-goal: "bbugyi200/dev and its plans, beads, research, and agents sidecars are public on
-  GitHub, and no Spotify library data is reachable from any of them. The
-  attachments-private sidecar stays private. The pre-purge originals survive as private
-  -prepurge archives. SASE config and the README describe the public layout.
+goal: 'bbugyi200/dev and its plans, beads, research, and agents sidecars are public
+  on GitHub, and no Spotify library data is reachable from any of them. The attachments-private
+  sidecar stays private. The pre-purge originals survive as private -prepurge archives.
+  SASE config and the README describe the public layout.
 
-  "
+  '
 decisions:
   attachments:
-    ask:
-      Should the empty public bbugyi200/dev--attachments sidecar be created after the
-      flip?
+    ask: Should the empty public bbugyi200/dev--attachments sidecar be created after
+      the flip?
     choices:
-      create:
-        Bryan runs sase repo init once and answers y; public bead attachments upload
-        normally
-      skip:
-        The attachments role is disabled in sase.yml, so no public attachment store
-        exists
+      create: Bryan runs sase repo init once and answers y; public bead attachments
+        upload normally
+      skip: The attachments role is disabled in sase.yml, so no public attachment
+        store exists
     default: create
     why: Matches the sase-org/sase and bobs-org/bob-cli layout
     answer: create
 phases:
-  - id: research_purge
-    title: Rebuild dev--research without the podcast run
-    depends_on: []
-    size: medium
-    description:
-      "research_purge: drop every 202611/ path and the link events that reference it
-      from dev--research history. The original becomes the private
-      dev--research-prepurge repo. Push the filtered history to a fresh private
-      dev--research and reset every clone on athena and apollo."
-  - id: agents_purge
-    title: Rebuild dev--agents without the podcast runs and the 1mq session
-    depends_on:
-      - research_purge
-    size: large
-    description:
-      "agents_purge: freeze publication and archive the local publication sources for
-      research.60, research.61, and agent session 1mq out of SASE's view. Remove those
-      runs and every unproven captured object from dev--agents history. Keep the
-      original as private dev--agents-prepurge, push a self-consistent rebuilt history,
-      then replace the agents clones on athena and apollo."
-  - id: publish
-    title: Final scan, visibility flips, config, and README
-    depends_on:
-      - research_purge
-      - agents_purge
-    size: medium
-    description:
-      "publish: re-scan the full history of every repo going public. Behind one
-      confirmation gate, make dev public first and then the plans, beads, research, and
-      agents sidecars. Remove the visibility: private pins from sase.yml, update the
-      README, and hand dev--attachments creation to Bryan."
+- id: research_purge
+  title: Rebuild dev--research without the podcast run
+  depends_on: []
+  size: medium
+  description: 'research_purge: drop every 202611/ path and the link events that reference
+    it from dev--research history. The original becomes the private dev--research-prepurge
+    repo. Push the filtered history to a fresh private dev--research and reset every
+    clone on athena and apollo.'
+- id: agents_purge
+  title: Rebuild dev--agents without the podcast runs and the 1mq session
+  depends_on:
+  - research_purge
+  size: large
+  description: 'agents_purge: freeze publication and archive the local publication
+    sources for research.60, research.61, and agent session 1mq out of SASE''s view.
+    Remove those runs and every unproven captured object from dev--agents history.
+    Keep the original as private dev--agents-prepurge, push a self-consistent rebuilt
+    history, then replace the agents clones on athena and apollo.'
+- id: publish
+  title: Final scan, visibility flips, config, and README
+  depends_on:
+  - research_purge
+  - agents_purge
+  size: medium
+  description: 'publish: re-scan the full history of every repo going public. Behind
+    one confirmation gate, make dev public first and then the plans, beads, research,
+    and agents sidecars. Remove the visibility: private pins from sase.yml, update
+    the README, and hand dev--attachments creation to Bryan.'
 proposed_by: bbugyi200.athena.1mq--1
 proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-14 21:29:03
 status: wip
+bead_id: beads-1
 ---
 
-- **PROMPT:**
-  [prompts/202612/make_dev_repos_public.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/make_dev_repos_public.md)
+- **PROMPT:** [prompts/202612/make_dev_repos_public.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/make_dev_repos_public.md)
+- **BEAD:** [beads-1](https://github.com/bbugyi200/dev--beads/blob/main/pages/beads-1/README.md)
 
 # Plan: Purge Spotify data, then make bbugyi200/dev and its sidecars public
 
