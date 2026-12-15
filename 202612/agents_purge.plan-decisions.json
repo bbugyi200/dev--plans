@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "busy_agents",
+      "kind": "choice",
+      "ask": "Should the cutover go ahead under the fail-closed freeze even if other +dev agents are running?",
+      "why": "The placeholder and lock freeze makes concurrent publishers harmless",
+      "choices": [
+        {
+          "key": "proceed",
+          "label": "Waits 15 min for quiet, then cuts over; publishes during the freeze land in the new repo"
+        },
+        {
+          "key": "strict",
+          "label": "Refuses while any other +dev agent runs; a busy window fails the gate and forces a restage"
+        }
+      ],
+      "default": "proceed",
+      "effective_default": "proceed",
+      "requested_verified": false
+    }
+  ]
+}
