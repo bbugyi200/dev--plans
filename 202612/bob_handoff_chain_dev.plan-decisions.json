@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "run_fallback",
+      "kind": "choice",
+      "ask": "May a hop fall back to a /sase_run LaunchApproval request when its pipe pre-flight fails?",
+      "why": "The chain survives the known host bug without losing any hop",
+      "choices": [
+        {
+          "key": "fallback",
+          "label": "The chain continues the same day; costs one extra approve click per affected hop"
+        },
+        {
+          "key": "stall",
+          "label": "The vehicle ends with a report and Bryan relaunches the hop after the sase fix lands"
+        }
+      ],
+      "default": "fallback",
+      "effective_default": "fallback",
+      "requested_verified": false
+    }
+  ]
+}
