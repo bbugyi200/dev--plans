@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "repo_public",
+      "kind": "toggle",
+      "ask": "Create the new bobs-org/bob-sase plugin repo as a public GitHub repo?",
+      "why": "Matches bob-cli and bob-plugins; all personal config stays in chezmoi.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "return_block",
+      "kind": "toggle",
+      "ask": "Ask every #bob-bound agent to end with a bob-return block rendered into its agent note?",
+      "why": "Brings evidence to manual launches now, at prompt level, before epic 3 enforces it.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "bind_raises_lane",
+      "kind": "toggle",
+      "ask": "Should binding an agent raise its task from Ready/Next to In Progress [/]?",
+      "why": "Report R4. A one-way raise is allowed by decisions:task-lanes-are-sticky.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "pct_a_sugar",
+      "kind": "toggle",
+      "ask": "Ship the %a capture directive that writes #agent in this epic?",
+      "why": "Report Q12 recommends it, with %o to #off as precedent; the cost is one grammar bump.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
