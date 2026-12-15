@@ -1,18 +1,15 @@
 ---
 tier: tale
 size: medium
-title:
-  "Land beads-2: fix the epic-caused gaps in bob-cli, bob-plugins, and bob-sase, then
-  close the epic"
-goal:
-  Bound agent links never leak into titles or copies. Work Log and archive writes stay
-  consistent. sase bob status, the fan-out bind rule, and the install docs tell the
-  truth. Epic beads-2 is closed and its plan is marked done.
+title: 'Land beads-2: fix the epic-caused gaps in bob-cli, bob-plugins, and bob-sase,
+  then close the epic'
+goal: Bound agent links never leak into titles or copies. Work Log and archive writes
+  stay consistent. sase bob status, the fan-out bind rule, and the install docs tell
+  the truth. Epic beads-2 is closed and its plan is marked done.
 proposed_by: bbugyi200.athena.beads-2.land
 proposed_with: claude/opus
 bead: beads-2
-create_time: 2026-12-15 09:23:38
-status: wip
+status: done
 ---
 
 - **PARENT:**
