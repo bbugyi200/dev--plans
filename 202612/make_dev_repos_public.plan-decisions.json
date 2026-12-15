@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "attachments",
+      "kind": "choice",
+      "ask": "Should the empty public bbugyi200/dev--attachments sidecar be created after the flip?",
+      "why": "Matches the sase-org/sase and bobs-org/bob-cli layout",
+      "choices": [
+        {
+          "key": "create",
+          "label": "Bryan runs sase repo init once and answers y; public bead attachments upload normally"
+        },
+        {
+          "key": "skip",
+          "label": "The attachments role is disabled in sase.yml, so no public attachment store exists"
+        }
+      ],
+      "default": "create",
+      "effective_default": "create",
+      "requested_verified": false
+    }
+  ]
+}
