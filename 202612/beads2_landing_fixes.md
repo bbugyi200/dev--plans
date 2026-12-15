@@ -1,11 +1,13 @@
 ---
 tier: tale
 size: medium
-title: 'Land beads-2: fix the epic-caused gaps in bob-cli, bob-plugins, and bob-sase,
-  then close the epic'
-goal: Bound agent links never leak into titles or copies. Work Log and archive writes
-  stay consistent. sase bob status, the fan-out bind rule, and the install docs tell
-  the truth. Epic beads-2 is closed and its plan is marked done.
+title:
+  "Land beads-2: fix the epic-caused gaps in bob-cli, bob-plugins, and bob-sase, then
+  close the epic"
+goal:
+  Bound agent links never leak into titles or copies. Work Log and archive writes stay
+  consistent. sase bob status, the fan-out bind rule, and the install docs tell the
+  truth. Epic beads-2 is closed and its plan is marked done.
 proposed_by: bbugyi200.athena.beads-2.land
 proposed_with: claude/opus
 bead: beads-2
@@ -16,6 +18,12 @@ status: done
   [202612/bob_sase_agent_identity.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/bob_sase_agent_identity.md)
 - **BEAD:**
   [beads-2](https://github.com/bbugyi200/dev--beads/blob/main/pages/beads-2/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.beads-2.land](https://github.com/bbugyi200/dev--agents/blob/main/sessions/bbugyi200.athena.beads-2.land.md)
+- **COMMITS:**
+  - [16ee88d](https://github.com/bobs-org/bob-cli/commit/16ee88dc751b5421ebb115231520ba8c46091bb7)
+    — fix(agents): indent childless Work Logs by the note's unit, drop agent links from
+    titles and copies, and re-point agent notes on archive
 
 # Land beads-2: fix the epic-caused gaps, then close the epic
 
