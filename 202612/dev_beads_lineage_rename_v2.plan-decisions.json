@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "open_tasks",
+      "kind": "choice",
+      "ask": "Rename the open, unclaimed task beads in the same migration instead of waiting for every root to close?",
+      "why": "No agent, claim, or running work is named after any task bead, so renaming is safe",
+      "choices": [
+        {
+          "key": "rename",
+          "label": "Migrate as soon as beads-1 closes; unclaimed READY/snoozed task beads rename in place"
+        },
+        {
+          "key": "wait",
+          "label": "Keep the every-root-closed precondition; migration and epic 2 stay blocked, likely weeks"
+        }
+      ],
+      "default": "rename",
+      "effective_default": "rename",
+      "requested_verified": false
+    }
+  ]
+}
