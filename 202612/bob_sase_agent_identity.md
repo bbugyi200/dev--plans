@@ -1,104 +1,94 @@
 ---
 tier: epic
-title: "Bob → SASE agent loop, epic 1: named agents on Bob tasks"
-goal: "Every agent Bryan delegates a Bob task to (a TUI launch, a `sase run`, or a
-  research swarm) is named on that task's own line by a link to a Bob-owned agent note.
-  A chip shows the agent's live state and its return, and the `#agent` request family is
-  reserved and classified by a dry run, ready for the dispatch epic.
+title: 'Bob → SASE agent loop, epic 1: named agents on Bob tasks'
+goal: 'Every agent Bryan delegates a Bob task to (a TUI launch, a `sase run`, or a
+  research swarm) is named on that task''s own line by a link to a Bob-owned agent
+  note. A chip shows the agent''s live state and its return, and the `#agent` request
+  family is reserved and classified by a dry run, ready for the dispatch epic.
 
-  "
+  '
 phases:
-  - id: extref-guard
-    title: Scheme guard for bug external refs (sase)
-    depends_on: []
-    size: small
-    description:
-      "extref-guard: in sase's bug_links.normalize_external_ref, only http(s) URLs reach
-      the URL splitter; any other scheme (bob:) normalizes to empty. Add regression
-      tests across the mirror and TUI callers."
-  - id: agent-tags
-    title: Reserve the
-    depends_on: []
-    size: medium
-    description:
-      "agent-tags: reserve the exact #agent, #agent_plan, and #agent_research tags at
-      the capture edge without breaking a-prefix type expansion, refuse to add them when
-      agent.name_env resolves, and optionally ship %a."
-  - id: agents-requests
-    title: Read-only bob agents requests contract (bob-cli)
-    depends_on:
-      - agent-tags
-    size: medium
-    description:
-      "agents-requests: add the bob agents noun with a versioned, read-only requests
-      JSON listing tagged live tasks (locator, digest, lane, parent chain, snapshot,
-      flags) plus a --task single-task mode, with zero SASE knowledge."
-  - id: agent-note
-    title: Agent note species and bob agents update/list/show (bob-cli)
-    depends_on: []
-    size: medium
-    description:
-      "agent-note: add the agents/<YYYY>/<stem>.md species with v1 frontmatter, a
-      bob-managed region, and user-owned Notes; inert rendering of agent text;
-      idempotent, generation-safe update/list/show verbs."
-  - id: agent-bind
-    title: Line-borne agent link writer (bob-cli)
-    depends_on:
-      - agents-requests
-      - agent-note
-    size: medium
-    description:
-      "agent-bind: bob agents bind performs one guarded task transaction (note,
-      line-borne link, tag consumption, block-id mint, optional lane raise, stamped Work
-      Log), is idempotent, and keeps agent links out of derived titles."
-  - id: bridge-skeleton
-    title: Create bobs-org/bob-sase and its bob client (new repo)
-    depends_on: []
-    size: medium
-    description:
-      "bridge-skeleton: create the repo through a gate and scaffold the bob_sase plugin
-      on the sase-github model (entry points, config, CI); build a schema-checked
-      BobClient with a fake-bob fixture, sase bob status, and sase bob doctor."
-  - id: bind-macro
-    title: "The #bob(<locator>) macro (bob-sase)"
-    depends_on:
-      - bridge-skeleton
-      - agent-bind
-    size: medium
-    description:
-      "bind-macro: a sase_macros workflow whose pre-step binds the launching agent
-      (fan-out swarms bind their lead once, failures never block the launch), whose
-      prompt_part injects the quoted task snapshot, and whose post-steps record the
-      return."
-  - id: bridge-commands
-    title: sase bob bind, refresh, and scan --dry-run (bob-sase)
-    depends_on:
-      - bind-macro
-    size: medium
-    description:
-      "bridge-commands: after-the-fact sase bob bind, manual refresh of stale agent
-      notes, and a write-nothing scan that routes tagged tasks to SASE projects and
-      classifies privacy and refusals."
-  - id: agent-chip
-    title: Agent chip and glyph in Obsidian (bob-plugins)
-    depends_on:
-      - agent-note
-    size: medium
-    description:
-      "agent-chip: a display-only chip after agents/ links that reads agent-note
-      frontmatter through the metadata cache only, plus the inline glyph that hides the
-      robot alias, accessibility rules, and node tests."
-  - id: rollout
-    title: Install, document, and smoke-test the loop (chezmoi + dev)
-    depends_on:
-      - extref-guard
-      - bridge-commands
-      - agent-chip
-    size: small
-    description:
-      "rollout: install bob-sase on every host through chezmoi, seed personal config,
-      update the dev README loop text, smoke-test end to end on a fixture vault, and
-      leave Bryan a live-pilot checklist."
+- id: extref-guard
+  title: Scheme guard for bug external refs (sase)
+  depends_on: []
+  size: small
+  description: 'extref-guard: in sase''s bug_links.normalize_external_ref, only http(s)
+    URLs reach the URL splitter; any other scheme (bob:) normalizes to empty. Add
+    regression tests across the mirror and TUI callers.'
+- id: agent-tags
+  title: Reserve the
+  depends_on: []
+  size: medium
+  description: 'agent-tags: reserve the exact #agent, #agent_plan, and #agent_research
+    tags at the capture edge without breaking a-prefix type expansion, refuse to add
+    them when agent.name_env resolves, and optionally ship %a.'
+- id: agents-requests
+  title: Read-only bob agents requests contract (bob-cli)
+  depends_on:
+  - agent-tags
+  size: medium
+  description: 'agents-requests: add the bob agents noun with a versioned, read-only
+    requests JSON listing tagged live tasks (locator, digest, lane, parent chain,
+    snapshot, flags) plus a --task single-task mode, with zero SASE knowledge.'
+- id: agent-note
+  title: Agent note species and bob agents update/list/show (bob-cli)
+  depends_on: []
+  size: medium
+  description: 'agent-note: add the agents/<YYYY>/<stem>.md species with v1 frontmatter,
+    a bob-managed region, and user-owned Notes; inert rendering of agent text; idempotent,
+    generation-safe update/list/show verbs.'
+- id: agent-bind
+  title: Line-borne agent link writer (bob-cli)
+  depends_on:
+  - agents-requests
+  - agent-note
+  size: medium
+  description: 'agent-bind: bob agents bind performs one guarded task transaction
+    (note, line-borne link, tag consumption, block-id mint, optional lane raise, stamped
+    Work Log), is idempotent, and keeps agent links out of derived titles.'
+- id: bridge-skeleton
+  title: Create bobs-org/bob-sase and its bob client (new repo)
+  depends_on: []
+  size: medium
+  description: 'bridge-skeleton: create the repo through a gate and scaffold the bob_sase
+    plugin on the sase-github model (entry points, config, CI); build a schema-checked
+    BobClient with a fake-bob fixture, sase bob status, and sase bob doctor.'
+- id: bind-macro
+  title: 'The #bob(<locator>) macro (bob-sase)'
+  depends_on:
+  - bridge-skeleton
+  - agent-bind
+  size: medium
+  description: 'bind-macro: a sase_macros workflow whose pre-step binds the launching
+    agent (fan-out swarms bind their lead once, failures never block the launch),
+    whose prompt_part injects the quoted task snapshot, and whose post-steps record
+    the return.'
+- id: bridge-commands
+  title: sase bob bind, refresh, and scan --dry-run (bob-sase)
+  depends_on:
+  - bind-macro
+  size: medium
+  description: 'bridge-commands: after-the-fact sase bob bind, manual refresh of stale
+    agent notes, and a write-nothing scan that routes tagged tasks to SASE projects
+    and classifies privacy and refusals.'
+- id: agent-chip
+  title: Agent chip and glyph in Obsidian (bob-plugins)
+  depends_on:
+  - agent-note
+  size: medium
+  description: 'agent-chip: a display-only chip after agents/ links that reads agent-note
+    frontmatter through the metadata cache only, plus the inline glyph that hides
+    the robot alias, accessibility rules, and node tests.'
+- id: rollout
+  title: Install, document, and smoke-test the loop (chezmoi + dev)
+  depends_on:
+  - extref-guard
+  - bridge-commands
+  - agent-chip
+  size: small
+  description: 'rollout: install bob-sase on every host through chezmoi, seed personal
+    config, update the dev README loop text, smoke-test end to end on a fixture vault,
+    and leave Bryan a live-pilot checklist.'
 decisions:
   repo_public:
     ask: Create the new bobs-org/bob-sase plugin repo as a public GitHub repo?
@@ -106,12 +96,10 @@ decisions:
     why: Matches bob-cli and bob-plugins; all personal config stays in chezmoi.
     answer: true
   return_block:
-    ask:
-      "Ask every #bob-bound agent to end with a bob-return block rendered into its agent
-      note?"
+    ask: 'Ask every #bob-bound agent to end with a bob-return block rendered into
+      its agent note?'
     default: true
-    why:
-      Brings evidence to manual launches now, at prompt level, before epic 3 enforces
+    why: Brings evidence to manual launches now, at prompt level, before epic 3 enforces
       it.
     answer: true
   bind_raises_lane:
@@ -120,11 +108,10 @@ decisions:
     why: Report R4. A one-way raise is allowed by decisions:task-lanes-are-sticky.
     answer: true
   pct_a_sugar:
-    ask: "Ship the %a capture directive that writes #agent in this epic?"
+    ask: 'Ship the %a capture directive that writes #agent in this epic?'
     default: true
-    why:
-      "Report Q12 recommends it, with %o to #off as precedent; the cost is one grammar
-      bump."
+    why: 'Report Q12 recommends it, with %o to #off as precedent; the cost is one
+      grammar bump.'
     answer: true
 proposed_by: bbugyi200.athena.research.6t.plan
 proposed_with: claude/opus
@@ -132,10 +119,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-14 22:21:00
 status: wip
+bead_id: beads-2
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_sase_agent_identity.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/bob_sase_agent_identity.md)
+- **PROMPT:** [prompts/202612/bob_sase_agent_identity.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/bob_sase_agent_identity.md)
+- **BEAD:** [beads-2](https://github.com/bbugyi200/dev--beads/blob/main/pages/beads-2/README.md)
 
 <!-- sase:links:start -->
 
