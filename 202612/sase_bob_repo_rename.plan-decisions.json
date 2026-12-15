@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "internal_names",
+      "kind": "choice",
+      "ask": "Should the dist name, checkout dir, symlink, receipt, and project registration follow the rename?",
+      "why": "the installed-merge keys on normalized dist name, so repo_only breaks the installed catalog row",
+      "choices": [
+        {
+          "key": "follow",
+          "label": "Dist, checkout, symlink, uv receipt, and registration all become sase-bob; TUI row shows installed"
+        },
+        {
+          "key": "repo_only",
+          "label": "Only the GitHub repo and topic change; the TUI lists plugin bob as not installed forever"
+        }
+      ],
+      "default": "follow",
+      "effective_default": "follow",
+      "requested_verified": false
+    },
+    {
+      "id": "module_rename",
+      "kind": "choice",
+      "ask": "Also rename the import package bob_sase to sase_bob?",
+      "why": "nothing user-facing shows the module name; renaming invalidates config and journal state",
+      "choices": [
+        {
+          "key": "rename",
+          "label": "Module, entry-point keys, the chezmoi bob_sase config key, and journal path all churn at once"
+        },
+        {
+          "key": "keep",
+          "label": "Imports, the bob_sase config key, journal path, and the sase bob mount stay exactly as-is"
+        }
+      ],
+      "default": "keep",
+      "effective_default": "keep",
+      "requested_verified": false
+    },
+    {
+      "id": "beads2_wait",
+      "kind": "choice",
+      "ask": "Must execution wait for beads-2 to close before any mutation?",
+      "why": "beads-2.land agents were RUNNING at planning time and land epic work in this very repo",
+      "choices": [
+        {
+          "key": "hold",
+          "label": "The coder mutates nothing until beads-2 is CLOSED (approval wait or monitor sleep-recheck)"
+        },
+        {
+          "key": "go_now",
+          "label": "Mutate immediately; redirects protect pushes but the live landing tale may write the old name"
+        }
+      ],
+      "default": "hold",
+      "effective_default": "hold",
+      "requested_verified": false
+    }
+  ]
+}
