@@ -392,3 +392,14 @@ PlanApproval gate.
   dev--beads sidecar, and the ~/bob vault's existing notes - redirects and the project
   alias keep them resolvable; rewriting history is churn without benefit.
 - Subtasks 2 and 3 of the ^bob chain (hopped to, never implemented here).
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                   | Why                                                   | Uses |
+| -------- | -------------------------- | ----------------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.athena.1n0 | prompt reference @plan:202612/sase_bob_repo_rename.md |    1 |
+| read-by  | agent:1n0--1               | gate follow-up executes the final-vehicle steps       |    1 |
+
+<!-- sase:referenced-by:end -->
