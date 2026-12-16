@@ -165,3 +165,14 @@ the runbooks themselves untouched.
 5. Report coverage and checks per repository. Use `/sase_final` with a docs commit for
    each changed checkout. Respect the configured chezmoi after-commit hook in
    `sase/sase.yml` (`chezmoi update -a --force`). Do not run it as a pre-commit test.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                     | Why                                                                                                          | Uses |
+| -------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------ | ---: |
+| cited-by | agent:bbugyi200.apollo.jb.f1 | prompt reference @plan:202612/public_research_links.md                                                       |    1 |
+| read-by  | agent:jb.f1.f0               | Learn the linking conventions the approved plan established before writing a memory note that preserves them |    1 |
+
+<!-- sase:referenced-by:end -->
