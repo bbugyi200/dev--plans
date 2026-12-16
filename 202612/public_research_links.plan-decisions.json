@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "runbooks",
+      "kind": "choice",
+      "ask": "Should the dotfiles README replace its two private runbook links with public research links?",
+      "why": "Anyone reading the public README can open the research, while the runbooks require access.",
+      "choices": [
+        {
+          "key": "replace",
+          "label": "Give all readers public background links and remove both private URLs from the README."
+        },
+        {
+          "key": "retain",
+          "label": "Add the public links and keep the existing two shortcuts separately labeled as access restricted."
+        }
+      ],
+      "default": "replace",
+      "effective_default": "replace",
+      "requested_verified": false
+    }
+  ]
+}
