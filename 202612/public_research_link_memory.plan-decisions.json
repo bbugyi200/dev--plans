@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "scope",
+      "kind": "choice",
+      "ask": "Should the rule cover any public repo a +dev report explains, including org repos such as bobs-org/sase-bob?",
+      "why": "The request names public repos generally; sase-bob's design research lives only in +dev",
+      "choices": [
+        {
+          "key": "any",
+          "label": "Any public repo qualifies; one bead backfills unlinked reports such as the sase-bob study"
+        },
+        {
+          "key": "personal",
+          "label": "Only public bbugyi200 repos qualify; org repos keep their own conventions; no backfill"
+        }
+      ],
+      "default": "any",
+      "effective_default": "any",
+      "requested_verified": false
+    },
+    {
+      "id": "memory_note",
+      "kind": "toggle",
+      "ask": "Should the plan add the public_research_links.md reference note and republish instructions?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "public_research_links.md"
+        ]
+      },
+      "requested": "Can you now help me add an excellent new sase memory to this repo that makes sure that links are always added (from public repos to corresponding dev project files) appropriately in the future?",
+      "provenance": "asked",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "public_research_links.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase/memory/public_research_links.md",
+          "type": "reference",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
