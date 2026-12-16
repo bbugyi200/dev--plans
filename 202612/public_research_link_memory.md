@@ -241,3 +241,14 @@ hand-edit `AGENTS.md` or `CLAUDE.md`.
 6. For scope = any, report the survey result and the bead ID, or state that no report
    qualified.
 7. Finish with `/sase_final` and a `docs(memory)` commit for this repository only.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                        | Why                                                             | Uses |
+| -------- | ------------------------------- | --------------------------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.apollo.jb.f1.f0 | prompt reference @plan:202612/public_research_link_memory.md    |    1 |
+| read-by  | agent:jb.f1.f0--code            | Need the approved plan to implement public research link memory |    1 |
+
+<!-- sase:referenced-by:end -->
