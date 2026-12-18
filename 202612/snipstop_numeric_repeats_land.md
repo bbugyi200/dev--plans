@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Preserve numeric literals in Snipstop exports and finish dev-q.5.1
-goal:
-  Fix repeated-stop text loss, keep hook tests synthetic, prove the final patch and
-  close dev-q.5.1 and dev-q.5 with a reproducible rollout manifest.
+goal: Fix repeated-stop text loss, keep hook tests synthetic, prove the final patch
+  and close dev-q.5.1 and dev-q.5 with a reproducible rollout manifest.
 size: medium
 proposed_by: bbugyi200.athena.dev-q.5.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: dev-q.5.1
-create_time: 2026-12-18 13:08:50
-status: wip
+status: done
 ---
 
 - **PARENT:**
