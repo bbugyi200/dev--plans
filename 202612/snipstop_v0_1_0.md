@@ -1,133 +1,112 @@
 ---
 tier: epic
 title: Ship bbugyi200/snipstop v0.1.0 shared snippet engine and CLI
-goal: "Extract sase-core's pure-Rust snippet engine into the standalone public
-  repository bbugyi200/snipstop (snipstop-core library + snipstop CLI) with scoped YAML
-  1.2 configuration, atomic keep-sorted editing, UTF-16 Capture JSON and VS Code
-  exports, deterministic sase.yml migration, golden vectors, Diátaxis docs, CI, and
-  release automation.
+goal: 'Extract sase-core''s pure-Rust snippet engine into the standalone public repository
+  bbugyi200/snipstop (snipstop-core library + snipstop CLI) with scoped YAML 1.2 configuration,
+  atomic keep-sorted editing, UTF-16 Capture JSON and VS Code exports, deterministic
+  sase.yml migration, golden vectors, Diátaxis docs, CI, and release automation.
 
-  "
+  '
 decisions:
   package_name:
     ask: Which public repository, crate, and binary name should this project use?
     choices:
-      snipstop:
-        Publish bbugyi200/snipstop (snipstop-core + snipstop) to crates.io, Homebrew,
-        and GitHub
-      snippy:
-        Publish bbugyi200/snippy (snippy-core + snippy) on GitHub only, skipping
+      snipstop: Publish bbugyi200/snipstop (snipstop-core + snipstop) to crates.io,
+        Homebrew, and GitHub
+      snippy: Publish bbugyi200/snippy (snippy-core + snippy) on GitHub only, skipping
         crates.io and Homebrew
     default: snipstop
-    why:
-      snipstop and snipstop-core are clear on crates.io, PyPI, Homebrew, and macOS
+    why: snipstop and snipstop-core are clear on crates.io, PyPI, Homebrew, and macOS
       snippet apps
     answer: snipstop
   config_format:
     ask: Which configuration file format should store the shared snippet catalog?
     choices:
-      yaml:
-        Store ~/.config/<name>/snippets.yml as YAML 1.2 (serde-saphyr), keeping
+      yaml: Store ~/.config/<name>/snippets.yml as YAML 1.2 (serde-saphyr), keeping
         keep-sorted markers
-      toml:
-        Store ~/.config/<name>/snippets.toml via toml_edit, converting YAML templates on
-        migration
+      toml: Store ~/.config/<name>/snippets.toml via toml_edit, converting YAML templates
+        on migration
     default: yaml
-    why:
-      YAML 1.2 matches sase.yml and bob/config.yml and prevents n/no/on/off boolean
+    why: YAML 1.2 matches sase.yml and bob/config.yml and prevents n/no/on/off boolean
       coercion
     answer: yaml
   sase_scope_location:
-    ask:
-      Where should SASE-only triggers live in the shared schema and migrate --from-sase
+    ask: Where should SASE-only triggers live in the shared schema and migrate --from-sase
       output?
     choices:
-      scopes_sase:
-        Put SASE-only triggers under scopes.sase in snippets.yml so zero static snippets
-        stay in sase.yml
-      keep_in_sase:
-        Migrate only portable global triggers into snippets.yml and leave SASE-only
-        triggers in sase.yml
+      scopes_sase: Put SASE-only triggers under scopes.sase in snippets.yml so zero
+        static snippets stay in sase.yml
+      keep_in_sase: Migrate only portable global triggers into snippets.yml and leave
+        SASE-only triggers in sase.yml
     default: scopes_sase
-    why:
-      keeps every static snippet in one call graph while isolating SASE triggers under
-      --scope sase
+    why: keeps every static snippet in one call graph while isolating SASE triggers
+      under --scope sase
     answer: scopes_sase
   macro_promotion:
-    ask:
-      Promote zero-input prose macros (bea, beau, nvim, perf, rchat) during migrate
+    ask: Promote zero-input prose macros (bea, beau, nvim, perf, rchat) during migrate
       --from-sase?
     default: true
-    why:
-      shares prose prompts with Capture and CLI while keeping parameterized macros in
-      SASE overlay
+    why: shares prose prompts with Capture and CLI while keeping parameterized macros
+      in SASE overlay
     answer: true
   capture_tab_mode:
-    ask:
-      What default settings.capture.tab_mode should snippets.yml and Capture JSON export
-      declare?
+    ask: What default settings.capture.tab_mode should snippets.yml and Capture JSON
+      export declare?
     choices:
-      all:
-        Enable prose-guarded direct Tab for eligible multi-char triggers by default,
+      all: Enable prose-guarded direct Tab for eligible multi-char triggers by default,
         plus Ctrl-G S
-      allowlist:
-        Require explicit per-trigger allowlisting for Capture Tab so Ctrl-G S is the
-        primary entry
+      allowlist: Require explicit per-trigger allowlisting for Capture Tab so Ctrl-G
+        S is the primary entry
     default: all
-    why:
-      preserves SASE Tab muscle memory while sigil and single-letter guards prevent Bob
-      collisions
+    why: preserves SASE Tab muscle memory while sigil and single-letter guards prevent
+      Bob collisions
     answer: all
 phases:
-  - id: repo-bootstrap
-    title: Bootstrap public snipstop repository and Rust workspace
-    depends_on: []
-    size: small
-    description:
-      "repo-bootstrap: gate public repo creation via sase project create and commit the
-      two-crate Rust workspace skeleton."
-  - id: core-engine
-    title: Extract and extend snipstop-core engine and golden vectors
-    depends_on:
-      - repo-bootstrap
-    size: medium
-    description:
-      "core-engine: extract and extend snipstop-core catalog, variables, session,
-      lookup, and golden_vectors.json."
-  - id: config-io-export
-    title: Implement config, atomic editor, exporters, migration, and schema
-    depends_on:
-      - core-engine
-    size: medium
-    description:
-      "config-io-export: add YAML 1.2 config, atomic keep-sorted editor,
-      JSON/VSCode/Markdown exporters, migrator, and schema."
-  - id: cli-binary
-    title: Build standalone snipstop CLI and acceptance tests
-    depends_on:
-      - config-io-export
-    size: medium
-    description:
-      "cli-binary: build the 15-verb snipstop CLI, terminal styling, smoke tests, and
-      live sase.yml dry-run verification."
-  - id: docs-ci-release
-    title: Add Diátaxis docs, generated CLI reference, CI, and release automation
-    depends_on:
-      - cli-binary
-    size: medium
-    description:
-      "docs-ci-release: add README, Diátaxis docs, generated CLI reference,
-      cross-platform CI, and release-plz workflows."
+- id: repo-bootstrap
+  title: Bootstrap public snipstop repository and Rust workspace
+  depends_on: []
+  size: small
+  description: 'repo-bootstrap: gate public repo creation via sase project create
+    and commit the two-crate Rust workspace skeleton.'
+- id: core-engine
+  title: Extract and extend snipstop-core engine and golden vectors
+  depends_on:
+  - repo-bootstrap
+  size: medium
+  description: 'core-engine: extract and extend snipstop-core catalog, variables,
+    session, lookup, and golden_vectors.json.'
+- id: config-io-export
+  title: Implement config, atomic editor, exporters, migration, and schema
+  depends_on:
+  - core-engine
+  size: medium
+  description: 'config-io-export: add YAML 1.2 config, atomic keep-sorted editor,
+    JSON/VSCode/Markdown exporters, migrator, and schema.'
+- id: cli-binary
+  title: Build standalone snipstop CLI and acceptance tests
+  depends_on:
+  - config-io-export
+  size: medium
+  description: 'cli-binary: build the 15-verb snipstop CLI, terminal styling, smoke
+    tests, and live sase.yml dry-run verification.'
+- id: docs-ci-release
+  title: Add Diátaxis docs, generated CLI reference, CI, and release automation
+  depends_on:
+  - cli-binary
+  size: medium
+  description: 'docs-ci-release: add README, Diátaxis docs, generated CLI reference,
+    cross-platform CI, and release-plz workflows.'
 proposed_by: bbugyi200.athena.research.75.plan
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-18 08:23:56
 status: wip
+bead_id: dev-p
 ---
 
-- **PROMPT:**
-  [prompts/202612/snipstop_v0_1_0.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/snipstop_v0_1_0.md)
+- **PROMPT:** [prompts/202612/snipstop_v0_1_0.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/snipstop_v0_1_0.md)
+- **BEAD:** [dev-p](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-p/README.md)
 
 <!-- sase:links:start -->
 
