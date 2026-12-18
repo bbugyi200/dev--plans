@@ -1,81 +1,72 @@
 ---
 tier: epic
 title: Cut over sase-core, sase, and sase-nvim onto snipstop-core
-goal:
-  Embed snipstop-core at the frozen CONTRACT MANIFEST revision in sase-core, replace all
-  legacy Rust/LSP/Python snippet engines and parsers with exclusive
-  ~/.config/snipstop/snippets.yml authority, ship the TUI Scope toggle,
-  Capture-eligibility badges, stale-digest conflict recovery, and sase doctor
-  retired-config check, update docs and sase-nvim smoke fixtures, and publish ROLLOUT
-  MANIFEST · sase-cutover on dev-q.3.
+goal: Embed snipstop-core at the frozen CONTRACT MANIFEST revision in sase-core, replace
+  all legacy Rust/LSP/Python snippet engines and parsers with exclusive ~/.config/snipstop/snippets.yml
+  authority, ship the TUI Scope toggle, Capture-eligibility badges, stale-digest conflict
+  recovery, and sase doctor retired-config check, update docs and sase-nvim smoke
+  fixtures, and publish ROLLOUT MANIFEST · sase-cutover on dev-q.3.
 phases:
-  - id: core-engine
-    title: Embed snipstop-core and replace sase-core snippet engine
-    size: medium
-    depends_on: []
-    description:
-      "core-engine: add snipstop-core at the frozen CONTRACT MANIFEST git revision in
-      sase-core, run cargo hakari, replace snippet_catalog.rs, snippet_session.rs, and
-      snippet_variables.rs with thin snipstop-core adapters, expose rich PlannedStop
-      lengths and atomic scoped YAML load/plan/apply/render/lookup PyO3 bindings, and
-      pass sase tool run check."
-  - id: core-loaders-lsp
-    title: Cut over Rust loaders and sase-macro-lsp onto snipstop-core
-    size: medium
-    depends_on:
-      - core-engine
-    description:
-      "core-loaders-lsp: rewire macro_catalog::loader_sources::load_user_snippets and
-      load_editor_snippet_catalog exclusively onto snipstop-core plus opt-in project
-      .snipstop.yml and read-only macro overlay, replace sase_macro_lsp::catalog_cache
-      with atomic (context, revision) snapshots, switch lsp_convert.rs to
-      to_vscode_snippet_body, add suffix trigger completion, and pass sase tool run
-      check."
-  - id: sase-catalog-cli-doctor
-    title: Cut over sase Python catalog, session, CLI, and sase doctor
-    size: medium
-    depends_on:
-      - core-loaders-lsp
-    description:
-      "sase-catalog-cli-doctor: ratchet sase-core-revision.txt, update
-      validate_sase_core_rs, delete snippet_config_yaml.py and duplicate Python parsers,
-      rewire snippet catalog/mutation/session/watcher/prompt-bar expansion onto
-      snipstop-core, add --scope to sase snippet CLI, remove ace.snippets and
-      ace.snippet_config_path defaults/schema, add checks_config_retired.py check, and
-      pass sase tool run check."
-  - id: sase-tui-ux
-    title: Add TUI Scope toggle, capability badges, and conflict/retry UX
-    size: medium
-    depends_on:
-      - sase-catalog-cli-doctor
-    description:
-      "sase-tui-ux: upgrade gt, gT, and gX modals with a focusable Scope toggle, smart
-      Scope default preserving explicit overrides, plain-word capability badges,
-      stale-digest conflict recovery retaining body/caret/scope with Reload and Review
-      diff, targeted chezmoi apply partial-failure retry UX, preserved macro authoring
-      in gX, updated help popups, and refreshed TUI PNG snapshots."
-  - id: docs-nvim-parity
-    title: Update sase docs, cut over sase-nvim smoke tests, and prove parity
-    size: medium
-    depends_on:
-      - sase-tui-ux
-    description:
-      "docs-nvim-parity: update all sase snippet docs and regenerate generated
-      CLI/config/footprint docs, update sase-nvim README and headless LSP smoke fixtures
-      to seed Snipstop config instead of ace.snippets, verify headless Neovim smoke
-      tests and byte-for-byte parity across all three repos, and record verified SHAs
-      and digests for ROLLOUT MANIFEST · sase-cutover."
+- id: core-engine
+  title: Embed snipstop-core and replace sase-core snippet engine
+  size: medium
+  depends_on: []
+  description: 'core-engine: add snipstop-core at the frozen CONTRACT MANIFEST git
+    revision in sase-core, run cargo hakari, replace snippet_catalog.rs, snippet_session.rs,
+    and snippet_variables.rs with thin snipstop-core adapters, expose rich PlannedStop
+    lengths and atomic scoped YAML load/plan/apply/render/lookup PyO3 bindings, and
+    pass sase tool run check.'
+- id: core-loaders-lsp
+  title: Cut over Rust loaders and sase-macro-lsp onto snipstop-core
+  size: medium
+  depends_on:
+  - core-engine
+  description: 'core-loaders-lsp: rewire macro_catalog::loader_sources::load_user_snippets
+    and load_editor_snippet_catalog exclusively onto snipstop-core plus opt-in project
+    .snipstop.yml and read-only macro overlay, replace sase_macro_lsp::catalog_cache
+    with atomic (context, revision) snapshots, switch lsp_convert.rs to to_vscode_snippet_body,
+    add suffix trigger completion, and pass sase tool run check.'
+- id: sase-catalog-cli-doctor
+  title: Cut over sase Python catalog, session, CLI, and sase doctor
+  size: medium
+  depends_on:
+  - core-loaders-lsp
+  description: 'sase-catalog-cli-doctor: ratchet sase-core-revision.txt, update validate_sase_core_rs,
+    delete snippet_config_yaml.py and duplicate Python parsers, rewire snippet catalog/mutation/session/watcher/prompt-bar
+    expansion onto snipstop-core, add --scope to sase snippet CLI, remove ace.snippets
+    and ace.snippet_config_path defaults/schema, add checks_config_retired.py check,
+    and pass sase tool run check.'
+- id: sase-tui-ux
+  title: Add TUI Scope toggle, capability badges, and conflict/retry UX
+  size: medium
+  depends_on:
+  - sase-catalog-cli-doctor
+  description: 'sase-tui-ux: upgrade gt, gT, and gX modals with a focusable Scope
+    toggle, smart Scope default preserving explicit overrides, plain-word capability
+    badges, stale-digest conflict recovery retaining body/caret/scope with Reload
+    and Review diff, targeted chezmoi apply partial-failure retry UX, preserved macro
+    authoring in gX, updated help popups, and refreshed TUI PNG snapshots.'
+- id: docs-nvim-parity
+  title: Update sase docs, cut over sase-nvim smoke tests, and prove parity
+  size: medium
+  depends_on:
+  - sase-tui-ux
+  description: 'docs-nvim-parity: update all sase snippet docs and regenerate generated
+    CLI/config/footprint docs, update sase-nvim README and headless LSP smoke fixtures
+    to seed Snipstop config instead of ace.snippets, verify headless Neovim smoke
+    tests and byte-for-byte parity across all three repos, and record verified SHAs
+    and digests for ROLLOUT MANIFEST · sase-cutover.'
 proposed_by: bbugyi200.athena.dev-q.3
 proposed_with: agy/gemini-4-neon-xhigh
 parent_bead: dev-q.3
 create_time: 2026-12-18 11:39:34
 status: wip
+bead_id: dev-q.3.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/sase_cutover.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/sase_cutover.md)
-- **PARENT:**
-  [202612/snipstop_migration_umbrella.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/snipstop_migration_umbrella.md)
+- **PROMPT:** [prompts/202612/sase_cutover.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/sase_cutover.md)
+- **PARENT:** [202612/snipstop_migration_umbrella.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/snipstop_migration_umbrella.md)
+- **BEAD:** [dev-q.3.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-q/dev-q.3.1.md)
 
 # Cut Over `sase-core`, `sase`, and `sase-nvim` onto `snipstop-core`
 
