@@ -1,9 +1,8 @@
 ---
 tier: tale
 title: Preserve numeric literals in Snipstop exports and finish dev-q.5.1
-goal:
-  Fix repeated-stop text loss, keep hook tests synthetic, prove the final patch and
-  close dev-q.5.1 and dev-q.5 with a reproducible rollout manifest.
+goal: Fix repeated-stop text loss, keep hook tests synthetic, prove the final patch
+  and close dev-q.5.1 and dev-q.5 with a reproducible rollout manifest.
 size: medium
 proposed_by: bbugyi200.athena.dev-q.5.1.land
 proposed_with: codex/gpt-6.3-astra
@@ -15,11 +14,6 @@ status: done
   [202612/neovim_cutover.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/neovim_cutover.md)
 - **BEAD:**
   [dev-q.5.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-q/dev-q.5.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.dev-q.5.1.land](https://github.com/bbugyi200/dev--agents/blob/main/sessions/bbugyi200.athena.dev-q.5.1.land.md)
-- **COMMITS:**
-  - [be532a5](https://github.com/bbugyi200/snipstop/commit/be532a5014c0695aa67bd875ac73cee590590ccc)
-    — fix(export): brace bare tabstops before numeric repeat digits
 
 # Preserve numeric literals in Snipstop exports and finish dev-q.5.1
 
