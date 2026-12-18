@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "memory_public_research_links",
+      "kind": "toggle",
+      "ask": "Update public_research_links.md to carve out dev's README companion link to bbugyi200/tailnet?",
+      "default": true,
+      "effective_default": true,
+      "memory": {
+        "selectors": [
+          "public_research_links.md"
+        ]
+      },
+      "corrects": "Public docs never link `bbugyi200/tailnet`, private runbooks, local paths, or `research:` references.",
+      "provenance": "correction",
+      "requested_verified": true,
+      "resolved": [
+        {
+          "selector": "public_research_links.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "public_research_links.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
