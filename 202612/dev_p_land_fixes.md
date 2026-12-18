@@ -2,17 +2,15 @@
 tier: tale
 size: medium
 title: Fix dev-p landing audit defects in bbugyi200/snipstop and close epic dev-p
-goal:
-  Resolve the remaining defects uncovered during the dev-p land audit in
-  bbugyi200/snipstop (coalesced exit-stop ordering bug, missing ZWJ and session
-  edit-trace golden vectors, CLI alias-expansion and doctor exit-code bugs,
-  documentation and link-check inaccuracies, and GitHub Actions release workflow bugs),
-  verify with just check and MSRV 1.89, and close epic bead dev-p.
+goal: Resolve the remaining defects uncovered during the dev-p land audit in bbugyi200/snipstop
+  (coalesced exit-stop ordering bug, missing ZWJ and session edit-trace golden vectors,
+  CLI alias-expansion and doctor exit-code bugs, documentation and link-check inaccuracies,
+  and GitHub Actions release workflow bugs), verify with just check and MSRV 1.89,
+  and close epic bead dev-p.
 proposed_by: bbugyi200.athena.dev-p.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: dev-p
-create_time: 2026-12-18 10:15:34
-status: wip
+status: done
 ---
 
 - **PARENT:**
