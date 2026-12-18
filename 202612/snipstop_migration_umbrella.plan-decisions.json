@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "child_plans",
+      "kind": "choice",
+      "ask": "Should each xlarge phase's child epic plan auto-approve with its defaults under standard autonomy?",
+      "why": "No child epic can mutate live $HOME or global installs without a rollout gate, matching sase-1yx.",
+      "choices": [
+        {
+          "key": "auto",
+          "label": "Child epics start immediately and land inert; human review focuses on the four live rollout gates"
+        },
+        {
+          "key": "review",
+          "label": "Each xlarge planner narrows to %auto:tale so its child epic pauses at EpicApproval for review"
+        }
+      ],
+      "default": "auto",
+      "effective_default": "auto",
+      "requested_verified": false
+    },
+    {
+      "id": "sase_core_dep",
+      "kind": "choice",
+      "ask": "May sase-core pin snipstop-core by public HTTPS git revision if v0.1.0 is not yet on crates.io?",
+      "why": "sase-core has publish = false (git_only = true), keeping builds and Docker wheels unattended.",
+      "choices": [
+        {
+          "key": "auto_git_or_crates",
+          "label": "Use crates.io \"0.1\" when published, otherwise pin public HTTPS git rev at the contract SHA"
+        },
+        {
+          "key": "crates_io_only",
+          "label": "Pause sase-cutover behind a human gate until snipstop-core 0.1.0 is published on crates.io"
+        }
+      ],
+      "default": "auto_git_or_crates",
+      "effective_default": "auto_git_or_crates",
+      "requested_verified": false
+    },
+    {
+      "id": "mac_offline_policy",
+      "kind": "choice",
+      "ask": "If the Mac is asleep during rollout-sase, should ace.snippets remain in sase.yml until the Mac updates?",
+      "why": "Prevents a sleeping Mac from losing SASE snippets if chezmoi runs before sase upgrades.",
+      "choices": [
+        {
+          "key": "keep_fallback",
+          "label": "Keep ace.snippets (ignored by upgraded SASE) until Mac updates, then sweep in rollout-finish"
+        },
+        {
+          "key": "retire_now",
+          "label": "Remove ace.snippets from sase.yml as soon as athena and apollo pass 261-spelling parity"
+        }
+      ],
+      "default": "keep_fallback",
+      "effective_default": "keep_fallback",
+      "requested_verified": false
+    }
+  ]
+}
