@@ -193,3 +193,14 @@ repositories' understated Markdown aesthetic:
 
 3. Commit both repositories (`dev` and `tailnet`) through `/sase_final` with clear
    Conventional Commit messages.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                  | Why                                                       | Uses |
+| -------- | ------------------------- | --------------------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.apollo.jw | prompt reference @plan:202612/dev_tailnet_readme_links.md |    1 |
+| read-by  | agent:jw--code            | Implement approved tailnet readme links plan              |    1 |
+
+<!-- sase:referenced-by:end -->
