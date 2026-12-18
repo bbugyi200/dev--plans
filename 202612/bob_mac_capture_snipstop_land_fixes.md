@@ -2,9 +2,10 @@
 tier: tale
 size: medium
 title: Fix Bob Mac Capture Snipstop direct-Tab defects and land dev-q.4.1 / dev-q.4
-goal: Fix four direct-Tab snippet defects discovered during dev-q.4.1 land verification
-  in gh:bobs-org/bob-mac-capture, verify green portable/docs/macos-26 precommit CI,
-  post ROLLOUT MANIFEST on dev-q.4, and close dev-q.4.1 and dev-q.4.
+goal:
+  Fix four direct-Tab snippet defects discovered during dev-q.4.1 land verification in
+  gh:bobs-org/bob-mac-capture, verify green portable/docs/macos-26 precommit CI, post
+  ROLLOUT MANIFEST on dev-q.4, and close dev-q.4.1 and dev-q.4.
 proposed_by: bbugyi200.athena.dev-q.4.1.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: dev-q.4.1
@@ -15,6 +16,12 @@ status: done
   [202612/bob_mac_capture_snipstop.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/bob_mac_capture_snipstop.md)
 - **BEAD:**
   [dev-q.4.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-q/dev-q.4.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.dev-q.4.1.land](https://github.com/bbugyi200/dev--agents/blob/main/sessions/bbugyi200.athena.dev-q.4.1.land.md)
+- **COMMITS:**
+  - [ec94f7f](https://github.com/bobs-org/bob-mac-capture/commit/ec94f7f13033226acc3b8a4262c34c90798bf888)
+    — fix(snippets): repair nested direct-Tab, prose boundary, shadow fallback, and
+    selection sync
 
 # Fix Bob Mac Capture Snipstop Direct-Tab Defects and Land `dev-q.4.1` / `dev-q.4`
 
