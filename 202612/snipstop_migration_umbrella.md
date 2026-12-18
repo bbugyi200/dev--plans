@@ -1,178 +1,155 @@
 ---
 tier: epic
 title: Complete the Snipstop migration across SASE, Bob Mac Capture, and Neovim
-goal:
-  One shared ~/.config/snipstop/snippets.yml catalog powers SASE, Bob Mac Capture, and
-  Neovim LuaSnip with zero snippet downtime; three parallel xlarge child epics land
-  tested, inert code unattended and four cumulative rollout gates own every host install
-  and live chezmoi cutover
+goal: One shared ~/.config/snipstop/snippets.yml catalog powers SASE, Bob Mac Capture,
+  and Neovim LuaSnip with zero snippet downtime; three parallel xlarge child epics
+  land tested, inert code unattended and four cumulative rollout gates own every host
+  install and live chezmoi cutover
 decisions:
   child_plans:
-    ask:
-      Should each xlarge phase's child epic plan auto-approve with its defaults under
-      standard autonomy?
+    ask: Should each xlarge phase's child epic plan auto-approve with its defaults
+      under standard autonomy?
     choices:
-      auto:
-        Child epics start immediately and land inert; human review focuses on the four
-        live rollout gates
-      review:
-        Each xlarge planner narrows to %auto:tale so its child epic pauses at
+      auto: Child epics start immediately and land inert; human review focuses on
+        the four live rollout gates
+      review: Each xlarge planner narrows to %auto:tale so its child epic pauses at
         EpicApproval for review
     default: auto
-    why:
-      No child epic can mutate live $HOME or global installs without a rollout gate,
-      matching sase-1yx.
+    why: No child epic can mutate live $HOME or global installs without a rollout
+      gate, matching sase-1yx.
     answer: auto
   sase_core_dep:
-    ask:
-      May sase-core pin snipstop-core by public HTTPS git revision if v0.1.0 is not yet
-      on crates.io?
+    ask: May sase-core pin snipstop-core by public HTTPS git revision if v0.1.0 is
+      not yet on crates.io?
     choices:
-      auto_git_or_crates:
-        Use crates.io "0.1" when published, otherwise pin public HTTPS git rev at the
-        contract SHA
-      crates_io_only:
-        Pause sase-cutover behind a human gate until snipstop-core 0.1.0 is published on
-        crates.io
+      auto_git_or_crates: Use crates.io "0.1" when published, otherwise pin public
+        HTTPS git rev at the contract SHA
+      crates_io_only: Pause sase-cutover behind a human gate until snipstop-core 0.1.0
+        is published on crates.io
     default: auto_git_or_crates
-    why:
-      sase-core has publish = false (git_only = true), keeping builds and Docker wheels
-      unattended.
+    why: sase-core has publish = false (git_only = true), keeping builds and Docker
+      wheels unattended.
     answer: auto_git_or_crates
   mac_offline_policy:
-    ask:
-      If the Mac is asleep during rollout-sase, should ace.snippets remain in sase.yml
+    ask: If the Mac is asleep during rollout-sase, should ace.snippets remain in sase.yml
       until the Mac updates?
     choices:
-      keep_fallback:
-        Keep ace.snippets (ignored by upgraded SASE) until Mac updates, then sweep in
-        rollout-finish
-      retire_now:
-        Remove ace.snippets from sase.yml as soon as athena and apollo pass 261-spelling
-        parity
+      keep_fallback: Keep ace.snippets (ignored by upgraded SASE) until Mac updates,
+        then sweep in rollout-finish
+      retire_now: Remove ace.snippets from sase.yml as soon as athena and apollo pass
+        261-spelling parity
     default: keep_fallback
-    why:
-      Prevents a sleeping Mac from losing SASE snippets if chezmoi runs before sase
-      upgrades.
+    why: Prevents a sleeping Mac from losing SASE snippets if chezmoi runs before
+      sase upgrades.
     answer: retire_now
 phases:
-  - id: contract
-    title: Contract · wait for dev-p, harden snipstop-core, and freeze contract manifest
-    depends_on: []
-    size: medium
-    expect_commit: false
-    description:
-      "contract: wait for dev-p to close via /sase_monitor, verify or patch the
-      out-of-order $2/$1 exit-coalescing bug and interactive UTF-16 session + ZWJ golden
-      vectors in snipstop, dry-run live corpus parity (261 SASE / 209 Capture
-      spellings), probe crates.io and host reachability, and post CONTRACT MANIFEST."
-  - id: rollout-seed
-    title: Go live 1 · install snipstop and seed additive snippets.yml
-    depends_on:
-      - contract
-    size: small
-    expect_commit: false
-    description:
-      "rollout-seed: generate and verify home/dot_config/snipstop/snippets.yml in a
-      scratch chezmoi clone, gate installing snipstop across reachable hosts and
-      committing snippets.yml additively (leaving sase.yml untouched), and post SEED
-      MANIFEST."
-  - id: sase-cutover
-    title: Epic 1 · cut over sase-core, sase, and sase-nvim onto snipstop-core
-    depends_on:
-      - contract
-    size: xlarge
-    description:
-      "sase-cutover: plan and land a child epic across sase-core, sase, and sase-nvim
-      only; embed snipstop-core, replace legacy Rust/LSP/Python snippet engines and
-      parsers, add TUI Scope toggle + Capture-eligibility badge + stale-digest safety,
-      add sase doctor retired-config check, update docs and sase-nvim smoke fixtures,
-      and emit ROLLOUT MANIFEST."
-  - id: capture-integration
-    title: Epic 2 · integrate snipstop into bob-mac-capture (Swift and AppKit)
-    depends_on:
-      - contract
-    size: xlarge
-    description:
-      "capture-integration: plan and land a child epic in bob-mac-capture only; build
-      pure-Swift CaptureCore resolver, background UTF-16 snapshot store, and
-      CaptureSnippetSession replaying golden_vectors.json, wire prose-safe Tab/Shift-Tab
-      with bob capture-parse veto, single-step Undo, 1/N footer pill, Ctrl-G S card,
-      signposts, docs, green macos-26 CI, and emit ROLLOUT MANIFEST."
-  - id: neovim-cutover
-    title: Epic 3 · upgrade VS Code export and prepare Neovim LuaSnip cutover
-    depends_on:
-      - contract
-    size: xlarge
-    description:
-      "neovim-cutover: plan and land a child epic upgrading snipstop export --format
-      vscode (--vscode-scope, --exclude, default suffix omission, single-visit repeated
-      stops, atomic --output), verifying LuaSnip load_standalone + _snip_utils.lua prune
-      (keeping cb/cbb visual wrap and --) + 5-shim deletion in a scratch chezmoi clone,
-      registering a git format-patch artifact, and emitting ROLLOUT MANIFEST."
-  - id: public-links
-    title: Public links · publish synthetic public research edition and reciprocal links
-    depends_on:
-      - sase-cutover
-      - capture-integration
-      - neovim-cutover
-    size: medium
-    description:
-      "public-links: author a sanitized synthetic public research edition in
-      dev--research, register bbugyi200/snipstop in 202612/public_repositories.md, add
-      reciprocal links in snipstop README/docs and dev README, and pass all four
-      public_research_links.md checks."
-  - id: rollout-sase
-    title: Go live 2 · upgrade SASE onto snipstop and retire ace.snippets
-    depends_on:
-      - sase-cutover
-      - rollout-seed
-    size: medium
-    expect_commit: false
-    description:
-      "rollout-sase: cumulative gate reconciling any post-seed sase.yml edits into
-      snippets.yml, upgrading sase, sase-core, sase-macro-lsp, and sase-nvim across
-      reachable hosts, verifying 261-spelling parity, and retiring ace.snippets plus the
-      5 promoted prose macros (or retaining fallback if Mac is asleep under
-      mac_offline_policy)."
-  - id: rollout-capture
-    title: Go live 3 · sign and install Bob Mac Capture with snipstop on Mac
-    depends_on:
-      - capture-integration
-      - rollout-seed
-    size: small
-    expect_commit: false
-    description:
-      "rollout-capture: cumulative Mac-only gate (parallel-safe with rollout-sase)
-      preflighting install.sh --check-signing, ensuring snipstop and snippets.yml on
-      Mac, building/signing/installing Bob Mac Capture.app, and verifying signpost
-      latency budgets and missing-binary em-dash fallback with graceful sleep/keychain
-      deferral."
-  - id: rollout-finish
-    title: Go live 4 · activate Neovim export, remove 5 shims, and run end-to-end proof
-    depends_on:
-      - neovim-cutover
-      - public-links
-      - rollout-sase
-      - rollout-capture
-    size: medium
-    expect_commit: false
-    description:
-      "rollout-finish: cumulative final gate refreshing installed snipstop to the
-      neovim-cutover SHA, applying the verified chezmoi patch artifact (LuaSnip
-      load_standalone, _snip_utils.lua prune, 5-shim deletion) plus any deferred Mac or
-      sase.yml sweep, and executing the cross-host create/edit/scope/delete acceptance
-      proof."
+- id: contract
+  title: Contract · wait for dev-p, harden snipstop-core, and freeze contract manifest
+  depends_on: []
+  size: medium
+  expect_commit: false
+  description: 'contract: wait for dev-p to close via /sase_monitor, verify or patch
+    the out-of-order $2/$1 exit-coalescing bug and interactive UTF-16 session + ZWJ
+    golden vectors in snipstop, dry-run live corpus parity (261 SASE / 209 Capture
+    spellings), probe crates.io and host reachability, and post CONTRACT MANIFEST.'
+- id: rollout-seed
+  title: Go live 1 · install snipstop and seed additive snippets.yml
+  depends_on:
+  - contract
+  size: small
+  expect_commit: false
+  description: 'rollout-seed: generate and verify home/dot_config/snipstop/snippets.yml
+    in a scratch chezmoi clone, gate installing snipstop across reachable hosts and
+    committing snippets.yml additively (leaving sase.yml untouched), and post SEED
+    MANIFEST.'
+- id: sase-cutover
+  title: Epic 1 · cut over sase-core, sase, and sase-nvim onto snipstop-core
+  depends_on:
+  - contract
+  size: xlarge
+  description: 'sase-cutover: plan and land a child epic across sase-core, sase, and
+    sase-nvim only; embed snipstop-core, replace legacy Rust/LSP/Python snippet engines
+    and parsers, add TUI Scope toggle + Capture-eligibility badge + stale-digest safety,
+    add sase doctor retired-config check, update docs and sase-nvim smoke fixtures,
+    and emit ROLLOUT MANIFEST.'
+- id: capture-integration
+  title: Epic 2 · integrate snipstop into bob-mac-capture (Swift and AppKit)
+  depends_on:
+  - contract
+  size: xlarge
+  description: 'capture-integration: plan and land a child epic in bob-mac-capture
+    only; build pure-Swift CaptureCore resolver, background UTF-16 snapshot store,
+    and CaptureSnippetSession replaying golden_vectors.json, wire prose-safe Tab/Shift-Tab
+    with bob capture-parse veto, single-step Undo, 1/N footer pill, Ctrl-G S card,
+    signposts, docs, green macos-26 CI, and emit ROLLOUT MANIFEST.'
+- id: neovim-cutover
+  title: Epic 3 · upgrade VS Code export and prepare Neovim LuaSnip cutover
+  depends_on:
+  - contract
+  size: xlarge
+  description: 'neovim-cutover: plan and land a child epic upgrading snipstop export
+    --format vscode (--vscode-scope, --exclude, default suffix omission, single-visit
+    repeated stops, atomic --output), verifying LuaSnip load_standalone + _snip_utils.lua
+    prune (keeping cb/cbb visual wrap and --) + 5-shim deletion in a scratch chezmoi
+    clone, registering a git format-patch artifact, and emitting ROLLOUT MANIFEST.'
+- id: public-links
+  title: Public links · publish synthetic public research edition and reciprocal links
+  depends_on:
+  - sase-cutover
+  - capture-integration
+  - neovim-cutover
+  size: medium
+  description: 'public-links: author a sanitized synthetic public research edition
+    in dev--research, register bbugyi200/snipstop in 202612/public_repositories.md,
+    add reciprocal links in snipstop README/docs and dev README, and pass all four
+    public_research_links.md checks.'
+- id: rollout-sase
+  title: Go live 2 · upgrade SASE onto snipstop and retire ace.snippets
+  depends_on:
+  - sase-cutover
+  - rollout-seed
+  size: medium
+  expect_commit: false
+  description: 'rollout-sase: cumulative gate reconciling any post-seed sase.yml edits
+    into snippets.yml, upgrading sase, sase-core, sase-macro-lsp, and sase-nvim across
+    reachable hosts, verifying 261-spelling parity, and retiring ace.snippets plus
+    the 5 promoted prose macros (or retaining fallback if Mac is asleep under mac_offline_policy).'
+- id: rollout-capture
+  title: Go live 3 · sign and install Bob Mac Capture with snipstop on Mac
+  depends_on:
+  - capture-integration
+  - rollout-seed
+  size: small
+  expect_commit: false
+  description: 'rollout-capture: cumulative Mac-only gate (parallel-safe with rollout-sase)
+    preflighting install.sh --check-signing, ensuring snipstop and snippets.yml on
+    Mac, building/signing/installing Bob Mac Capture.app, and verifying signpost latency
+    budgets and missing-binary em-dash fallback with graceful sleep/keychain deferral.'
+- id: rollout-finish
+  title: Go live 4 · activate Neovim export, remove 5 shims, and run end-to-end proof
+  depends_on:
+  - neovim-cutover
+  - public-links
+  - rollout-sase
+  - rollout-capture
+  size: medium
+  expect_commit: false
+  description: 'rollout-finish: cumulative final gate refreshing installed snipstop
+    to the neovim-cutover SHA, applying the verified chezmoi patch artifact (LuaSnip
+    load_standalone, _snip_utils.lua prune, 5-shim deletion) plus any deferred Mac
+    or sase.yml sweep, and executing the cross-host create/edit/scope/delete acceptance
+    proof.'
 proposed_by: bbugyi200.athena.research.79.plan
 proposed_with: agy/gemini-4-neon-xhigh
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-18 09:48:37
 status: wip
+bead_id: dev-q
 ---
 
-- **PROMPT:**
-  [prompts/202612/snipstop_migration_umbrella.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/snipstop_migration_umbrella.md)
+- **PROMPT:** [prompts/202612/snipstop_migration_umbrella.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/snipstop_migration_umbrella.md)
+- **BEAD:** [dev-q](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-q/README.md)
 
 <!-- sase:links:start -->
 
