@@ -2,11 +2,12 @@
 tier: tale
 size: medium
 title: Fix dev-p landing audit defects in bbugyi200/snipstop and close epic dev-p
-goal: Resolve the remaining defects uncovered during the dev-p land audit in bbugyi200/snipstop
-  (coalesced exit-stop ordering bug, missing ZWJ and session edit-trace golden vectors,
-  CLI alias-expansion and doctor exit-code bugs, documentation and link-check inaccuracies,
-  and GitHub Actions release workflow bugs), verify with just check and MSRV 1.89,
-  and close epic bead dev-p.
+goal:
+  Resolve the remaining defects uncovered during the dev-p land audit in
+  bbugyi200/snipstop (coalesced exit-stop ordering bug, missing ZWJ and session
+  edit-trace golden vectors, CLI alias-expansion and doctor exit-code bugs,
+  documentation and link-check inaccuracies, and GitHub Actions release workflow bugs),
+  verify with just check and MSRV 1.89, and close epic bead dev-p.
 proposed_by: bbugyi200.athena.dev-p.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: dev-p
@@ -17,6 +18,11 @@ status: done
   [202612/snipstop_v0_1_0.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/snipstop_v0_1_0.md)
 - **BEAD:**
   [dev-p](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-p/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.dev-p.land](https://github.com/bbugyi200/dev--agents/blob/main/sessions/bbugyi200.athena.dev-p.land.md)
+- **COMMITS:**
+  - [c33ded0](https://github.com/bbugyi200/dev--plans/commit/c33ded013d81ff8cdd0774b942843b6f2b83505e)
+    — chore(plans): mark snipstop v0.1.0 epic plan done
 
 # Plan: Fix `dev-p` Landing Audit Defects in `bbugyi200/snipstop` and Close Epic `dev-p`
 
