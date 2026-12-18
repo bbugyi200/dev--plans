@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "package_name",
+      "kind": "choice",
+      "ask": "Which public repository, crate, and binary name should this project use?",
+      "why": "snipstop and snipstop-core are clear on crates.io, PyPI, Homebrew, and macOS snippet apps",
+      "choices": [
+        {
+          "key": "snipstop",
+          "label": "Publish bbugyi200/snipstop (snipstop-core + snipstop) to crates.io, Homebrew, and GitHub"
+        },
+        {
+          "key": "snippy",
+          "label": "Publish bbugyi200/snippy (snippy-core + snippy) on GitHub only, skipping crates.io and Homebrew"
+        }
+      ],
+      "default": "snipstop",
+      "effective_default": "snipstop",
+      "requested_verified": false
+    },
+    {
+      "id": "config_format",
+      "kind": "choice",
+      "ask": "Which configuration file format should store the shared snippet catalog?",
+      "why": "YAML 1.2 matches sase.yml and bob/config.yml and prevents n/no/on/off boolean coercion",
+      "choices": [
+        {
+          "key": "yaml",
+          "label": "Store ~/.config/<name>/snippets.yml as YAML 1.2 (serde-saphyr), keeping keep-sorted markers"
+        },
+        {
+          "key": "toml",
+          "label": "Store ~/.config/<name>/snippets.toml via toml_edit, converting YAML templates on migration"
+        }
+      ],
+      "default": "yaml",
+      "effective_default": "yaml",
+      "requested_verified": false
+    },
+    {
+      "id": "sase_scope_location",
+      "kind": "choice",
+      "ask": "Where should SASE-only triggers live in the shared schema and migrate --from-sase output?",
+      "why": "keeps every static snippet in one call graph while isolating SASE triggers under --scope sase",
+      "choices": [
+        {
+          "key": "scopes_sase",
+          "label": "Put SASE-only triggers under scopes.sase in snippets.yml so zero static snippets stay in sase.yml"
+        },
+        {
+          "key": "keep_in_sase",
+          "label": "Migrate only portable global triggers into snippets.yml and leave SASE-only triggers in sase.yml"
+        }
+      ],
+      "default": "scopes_sase",
+      "effective_default": "scopes_sase",
+      "requested_verified": false
+    },
+    {
+      "id": "macro_promotion",
+      "kind": "toggle",
+      "ask": "Promote zero-input prose macros (bea, beau, nvim, perf, rchat) during migrate --from-sase?",
+      "why": "shares prose prompts with Capture and CLI while keeping parameterized macros in SASE overlay",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "capture_tab_mode",
+      "kind": "choice",
+      "ask": "What default settings.capture.tab_mode should snippets.yml and Capture JSON export declare?",
+      "why": "preserves SASE Tab muscle memory while sigil and single-letter guards prevent Bob collisions",
+      "choices": [
+        {
+          "key": "all",
+          "label": "Enable prose-guarded direct Tab for eligible multi-char triggers by default, plus Ctrl-G S"
+        },
+        {
+          "key": "allowlist",
+          "label": "Require explicit per-trigger allowlisting for Capture Tab so Ctrl-G S is the primary entry"
+        }
+      ],
+      "default": "all",
+      "effective_default": "all",
+      "requested_verified": false
+    }
+  ]
+}
