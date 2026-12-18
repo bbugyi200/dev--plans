@@ -1,82 +1,72 @@
 ---
 tier: epic
 title: Integrate Snipstop into Bob Mac Capture
-goal:
-  Integrate Snipstop UTF-16 JSON exports, pure-Swift CaptureCore tabstop sessions and
-  prose-safe direct-Tab guard, background snapshot store and watcher, AppKit key chain,
-  single-step Undo, 1/N footer capsule, Ctrl-G S searchable card, signposts, docs, and
-  verified macos-26 CI into bobs-org/bob-mac-capture.
+goal: Integrate Snipstop UTF-16 JSON exports, pure-Swift CaptureCore tabstop sessions
+  and prose-safe direct-Tab guard, background snapshot store and watcher, AppKit key
+  chain, single-step Undo, 1/N footer capsule, Ctrl-G S searchable card, signposts,
+  docs, and verified macos-26 CI into bobs-org/bob-mac-capture.
 phases:
-  - id: core-catalog
-    title:
-      Pure-Swift CaptureCore Snipstop wire models, resolver, process client, ranker, and
-      vendored golden vectors
-    size: medium
-    depends_on: []
-    description:
-      "core-catalog: add pure-Swift CaptureCore Snipstop schema v1 models with strict
-      UTF-16/surrogate validation, built-in em-dash fallback snapshot, executable and
-      config-path resolvers, bounded SnipstopProcessClient, refresh state machine,
-      CaptureSnippetPickerRanker, vendored golden_vectors.json, and portable tests."
-  - id: session-guard
-    title:
-      Pure-Swift CaptureSnippetSession, golden-vector replay, prose-safe guard, and
-      moved CaptureSnippetResolver
-    size: medium
-    depends_on:
-      - core-catalog
-    description:
-      "session-guard: implement CaptureSnippetSession and SnipstopExpansionPlanner
-      replaying 100% of vendored golden_vectors.json expansion and UTF-16 session
-      traces, add CaptureSnippetProseGuard with bob capture-parse UTF-8 to UTF-16
-      semantic-span veto, move CaptureSnippetResolver into CaptureCore, and pass
-      portable-check plus scratch Mac typecheck."
-  - id: store-and-session
-    title:
-      Background SnipstopCatalogStore, Settings section, AppKit Tab/Shift-Tab key chain,
-      Undo, Escape retention, and 1/N footer capsule
-    size: medium
-    depends_on:
-      - session-guard
-    description:
-      "store-and-session: add main-actor SnipstopCatalogStore with parent-dir watcher,
-      Settings Snippets section and Recheck wiring, strict Tab/Shift-Tab priority
-      routing with nested expansion, single-step Cmd-Z Undo, Escape session retention vs
-      discard/stash/submit clearing, quiet 1/N footer capsule with VoiceOver
-      announcements, and integration tests."
-  - id: snippet-picker-card
-    title: Ctrl-G S and Edit -> Insert Snippet 5-row searchable auxiliary card
-    size: medium
-    depends_on:
-      - store-and-session
-    description:
-      "snippet-picker-card: add Ctrl-G S leader binding, Edit -> Insert Snippet menu
-      item, updated editorLeaderStatusHint, 5-row CaptureSnippetPickerView in the
-      existing auxiliary slot preserving panel height and draft eye line, Return/Tab
-      insertion without submitting (including nested fields), Escape restore, and macOS
-      unit tests."
-  - id: signposts-docs-ci
-    title: Signposts, Capture docs updates, and precommit macos-26 CI verification
-    size: medium
-    depends_on:
-      - snippet-picker-card
-    description:
-      "signposts-docs-ci: add metadata-only snippet os_signpost intervals and
-      capture-perf-report test coverage, update keyboard/capture-panel/settings/
-      typing-tips/diagnostics docs with synthetic examples only, and pass
-      portable-check, check-scripts, docs-check, scratch Mac check, and
-      Scripts/macos-ci-check to green."
+- id: core-catalog
+  title: Pure-Swift CaptureCore Snipstop wire models, resolver, process client, ranker,
+    and vendored golden vectors
+  size: medium
+  depends_on: []
+  description: 'core-catalog: add pure-Swift CaptureCore Snipstop schema v1 models
+    with strict UTF-16/surrogate validation, built-in em-dash fallback snapshot, executable
+    and config-path resolvers, bounded SnipstopProcessClient, refresh state machine,
+    CaptureSnippetPickerRanker, vendored golden_vectors.json, and portable tests.'
+- id: session-guard
+  title: Pure-Swift CaptureSnippetSession, golden-vector replay, prose-safe guard,
+    and moved CaptureSnippetResolver
+  size: medium
+  depends_on:
+  - core-catalog
+  description: 'session-guard: implement CaptureSnippetSession and SnipstopExpansionPlanner
+    replaying 100% of vendored golden_vectors.json expansion and UTF-16 session traces,
+    add CaptureSnippetProseGuard with bob capture-parse UTF-8 to UTF-16 semantic-span
+    veto, move CaptureSnippetResolver into CaptureCore, and pass portable-check plus
+    scratch Mac typecheck.'
+- id: store-and-session
+  title: Background SnipstopCatalogStore, Settings section, AppKit Tab/Shift-Tab key
+    chain, Undo, Escape retention, and 1/N footer capsule
+  size: medium
+  depends_on:
+  - session-guard
+  description: 'store-and-session: add main-actor SnipstopCatalogStore with parent-dir
+    watcher, Settings Snippets section and Recheck wiring, strict Tab/Shift-Tab priority
+    routing with nested expansion, single-step Cmd-Z Undo, Escape session retention
+    vs discard/stash/submit clearing, quiet 1/N footer capsule with VoiceOver announcements,
+    and integration tests.'
+- id: snippet-picker-card
+  title: Ctrl-G S and Edit -> Insert Snippet 5-row searchable auxiliary card
+  size: medium
+  depends_on:
+  - store-and-session
+  description: 'snippet-picker-card: add Ctrl-G S leader binding, Edit -> Insert Snippet
+    menu item, updated editorLeaderStatusHint, 5-row CaptureSnippetPickerView in the
+    existing auxiliary slot preserving panel height and draft eye line, Return/Tab
+    insertion without submitting (including nested fields), Escape restore, and macOS
+    unit tests.'
+- id: signposts-docs-ci
+  title: Signposts, Capture docs updates, and precommit macos-26 CI verification
+  size: medium
+  depends_on:
+  - snippet-picker-card
+  description: 'signposts-docs-ci: add metadata-only snippet os_signpost intervals
+    and capture-perf-report test coverage, update keyboard/capture-panel/settings/
+    typing-tips/diagnostics docs with synthetic examples only, and pass portable-check,
+    check-scripts, docs-check, scratch Mac check, and Scripts/macos-ci-check to green.'
 proposed_by: bbugyi200.athena.dev-q.4
 proposed_with: agy/gemini-4-neon-xhigh
 parent_bead: dev-q.4
 create_time: 2026-12-18 11:29:24
 status: wip
+bead_id: dev-q.4.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_mac_capture_snipstop.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/bob_mac_capture_snipstop.md)
-- **PARENT:**
-  [202612/snipstop_migration_umbrella.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/snipstop_migration_umbrella.md)
+- **PROMPT:** [prompts/202612/bob_mac_capture_snipstop.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/bob_mac_capture_snipstop.md)
+- **PARENT:** [202612/snipstop_migration_umbrella.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/snipstop_migration_umbrella.md)
+- **BEAD:** [dev-q.4.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-q/dev-q.4.1.md)
 
 # Integrate Snipstop into Bob Mac Capture (`dev-q.4`)
 
