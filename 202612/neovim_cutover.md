@@ -1,63 +1,57 @@
 ---
 tier: epic
 title: Upgrade Snipstop VS Code Export and Prepare Neovim LuaSnip Cutover
-goal:
-  bbugyi200/snipstop exports scoped, suffix-safe, single-visit VS Code snippets
-  atomically, and an immutable git format-patch artifact proven in headless Neovim cuts
-  LuaSnip over to snippets.yml, retires the 5 legacy chezmoi SASE mirror shims, and
-  hands ROLLOUT MANIFEST · neovim-cutover to dev-q.9 without mutating live chezmoi or
-  host installs.
+goal: bbugyi200/snipstop exports scoped, suffix-safe, single-visit VS Code snippets
+  atomically, and an immutable git format-patch artifact proven in headless Neovim
+  cuts LuaSnip over to snippets.yml, retires the 5 legacy chezmoi SASE mirror shims,
+  and hands ROLLOUT MANIFEST · neovim-cutover to dev-q.9 without mutating live chezmoi
+  or host installs.
 phases:
-  - id: vscode-exporter
-    title: Upgrade snipstop VS Code exporter and atomic --output
-    size: medium
-    depends_on: []
-    description:
-      "vscode-exporter: extend VsCodeSnippet, VsCodeExportOptions,
-      to_vscode_snippet_body, and snipstop export --format vscode in bbugyi200/snipstop
-      with --vscode-scope, --exclude, default MatchMode::Suffix omission (+
-      --include-suffix opt-in), single-visit repeated placeholder normalization, atomic
-      --output via write_text_atomic, tests, and regenerated CLI docs; pass just check
-      and commit snipstop."
-  - id: chezmoi-cutover
-    title: Prepare scratch chezmoi LuaSnip cutover and 5-shim cleanup patch
-    size: medium
-    expect_commit: false
-    depends_on:
-      - vscode-exporter
-    description:
-      "chezmoi-cutover: verify and export the chezmoi LuaSnip cutover and 5-shim
-      deletion inside a disposable scratch clone (no repo commit on the Build Track),
-      adding config.snipstop load_standalone + debounced async regeneration + ghost-free
-      reload + sase-macro-lsp cmp_entry_filter,
-      run_onchange_after_export_snipstop_nvim.sh.tmpl, _snip_utils.lua pruning,
-      .chezmoiremove updates, and busted/bashunit tests; pass chezmoi just check and
-      register the verified git format-patch artifact."
-  - id: headless-proof
-    title: Run headless Neovim + sase-macro-lsp proof and finalize patch
-    size: small
-    expect_commit: false
-    depends_on:
-      - chezmoi-cutover
-    description:
-      "headless-proof: verification-only phase (no repo commit) that applies the
-      registered chezmoi patch with git am --3way in a fresh disposable clone and
-      isolated $HOME, reruns chezmoi just check, and proves scoped loading, zero
-      code-filetype leakage, multi-generation atomic reload + empty {} clearing without
-      duplicates or ghosts, cb/cbb visual wrap + -- (---/---), missing-binary safety,
-      sase-macro-lsp non-duplication, and 5-shim removal via chezmoi apply; refines and
-      supersedes the patch artifact only if proof uncovers a gap."
+- id: vscode-exporter
+  title: Upgrade snipstop VS Code exporter and atomic --output
+  size: medium
+  depends_on: []
+  description: 'vscode-exporter: extend VsCodeSnippet, VsCodeExportOptions, to_vscode_snippet_body,
+    and snipstop export --format vscode in bbugyi200/snipstop with --vscode-scope,
+    --exclude, default MatchMode::Suffix omission (+ --include-suffix opt-in), single-visit
+    repeated placeholder normalization, atomic --output via write_text_atomic, tests,
+    and regenerated CLI docs; pass just check and commit snipstop.'
+- id: chezmoi-cutover
+  title: Prepare scratch chezmoi LuaSnip cutover and 5-shim cleanup patch
+  size: medium
+  expect_commit: false
+  depends_on:
+  - vscode-exporter
+  description: 'chezmoi-cutover: verify and export the chezmoi LuaSnip cutover and
+    5-shim deletion inside a disposable scratch clone (no repo commit on the Build
+    Track), adding config.snipstop load_standalone + debounced async regeneration
+    + ghost-free reload + sase-macro-lsp cmp_entry_filter, run_onchange_after_export_snipstop_nvim.sh.tmpl,
+    _snip_utils.lua pruning, .chezmoiremove updates, and busted/bashunit tests; pass
+    chezmoi just check and register the verified git format-patch artifact.'
+- id: headless-proof
+  title: Run headless Neovim + sase-macro-lsp proof and finalize patch
+  size: small
+  expect_commit: false
+  depends_on:
+  - chezmoi-cutover
+  description: 'headless-proof: verification-only phase (no repo commit) that applies
+    the registered chezmoi patch with git am --3way in a fresh disposable clone and
+    isolated $HOME, reruns chezmoi just check, and proves scoped loading, zero code-filetype
+    leakage, multi-generation atomic reload + empty {} clearing without duplicates
+    or ghosts, cb/cbb visual wrap + -- (---/---), missing-binary safety, sase-macro-lsp
+    non-duplication, and 5-shim removal via chezmoi apply; refines and supersedes
+    the patch artifact only if proof uncovers a gap.'
 proposed_by: bbugyi200.athena.dev-q.5
 proposed_with: agy/gemini-4-neon-xhigh
 parent_bead: dev-q.5
 create_time: 2026-12-18 11:35:14
 status: wip
+bead_id: dev-q.5.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/neovim_cutover.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/neovim_cutover.md)
-- **PARENT:**
-  [202612/snipstop_migration_umbrella.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/snipstop_migration_umbrella.md)
+- **PROMPT:** [prompts/202612/neovim_cutover.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/neovim_cutover.md)
+- **PARENT:** [202612/snipstop_migration_umbrella.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/snipstop_migration_umbrella.md)
+- **BEAD:** [dev-q.5.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-q/dev-q.5.1.md)
 
 # Upgrade Snipstop VS Code Export and Prepare Neovim `LuaSnip` Cutover
 
