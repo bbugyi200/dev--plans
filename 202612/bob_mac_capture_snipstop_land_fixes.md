@@ -2,15 +2,13 @@
 tier: tale
 size: medium
 title: Fix Bob Mac Capture Snipstop direct-Tab defects and land dev-q.4.1 / dev-q.4
-goal:
-  Fix four direct-Tab snippet defects discovered during dev-q.4.1 land verification in
-  gh:bobs-org/bob-mac-capture, verify green portable/docs/macos-26 precommit CI, post
-  ROLLOUT MANIFEST on dev-q.4, and close dev-q.4.1 and dev-q.4.
+goal: Fix four direct-Tab snippet defects discovered during dev-q.4.1 land verification
+  in gh:bobs-org/bob-mac-capture, verify green portable/docs/macos-26 precommit CI,
+  post ROLLOUT MANIFEST on dev-q.4, and close dev-q.4.1 and dev-q.4.
 proposed_by: bbugyi200.athena.dev-q.4.1.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: dev-q.4.1
-create_time: 2026-12-18 18:04:05
-status: wip
+status: done
 ---
 
 - **PARENT:**
