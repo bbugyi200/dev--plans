@@ -1,154 +1,129 @@
 ---
 tier: legend
-title: "Migrate Bob tasks from #agent_* tags to task-owned sase blocks"
-goal:
-  "Retire #agent_plan and #agent_research in favor of plain #agent plus a reusable Zone
-  3 sase code block with resident sase lsp parity across Obsidian and Bob Mac Capture,
-  declarative task_dispatch compilation with {{ bead_id }} and +project overrides, and
-  scoped Snipstop expansion."
+title: 'Migrate Bob tasks from #agent_* tags to task-owned sase blocks'
+goal: 'Retire #agent_plan and #agent_research in favor of plain #agent plus a reusable
+  Zone 3 sase code block with resident sase lsp parity across Obsidian and Bob Mac
+  Capture, declarative task_dispatch compilation with {{ bead_id }} and +project overrides,
+  and scoped Snipstop expansion.'
 research: file:explicit:36a4181de244f1effd8b84b5
 phases:
-  - id: sase-core-dispatch
-    title:
-      SASE core language, LSP context, static analyzer, and task_dispatch compilation
-    depends_on: []
-    size: xlarge
-    description:
-      "sase-core-dispatch: Deliver Phase 1 across sase-core, sase, and
-      sase-research-artifacts — add {{ bead_id }} (RunNeedsBead + SaseBlock),
-      per-document project/bob_block context in sase_macro_lsp, task_dispatch
-      frontmatter validation, analyze_sase_block + PyO3 binding, sase-core ratchet, sase
-      bead work sase_block compilation, and declarative task_dispatch + bead_id on
-      research_swarm.md."
-  - id: bob-cli-foundation
-    title:
-      Bob CLI container fence scanner, Zone 3 SaseBlock anatomy, requests v2, write
-      guard, capture rev 52, and glossary
-    depends_on: []
-    size: xlarge
-    description:
-      "bob-cli-foundation: Deliver Phase 2 in bob-cli — replace markdown.rs fenced_lines
-      with a container-aware scanner, add SaseBlock as Zone 3 across
-      anatomy/layout/tidy/move/split/merge with shared fixtures, bump agents requests to
-      emit sase_block + exact digests, extend refuse_added_for_agent, add capture rev 52
-      (%sase:, child fence, %sase!, @route+id), and author the glossary:sase-block
-      strand."
-  - id: sase-bob-bridge
-    title:
-      sase-bob reader, static +project/exposure checks, $(...) policy, and dual-read
-      rollout
-    depends_on:
-      - sase-core-dispatch
-      - bob-cli-foundation
-    size: large
-    description:
-      "sase-bob-bridge: Deliver Phase 3 in sase-bob — upgrade BobClient for sase_block
-      requests (fail-closed on mismatch), add optional sase_block field on bob beads,
-      run analyze_sase_block before qualify_exposure to resolve +project overrides and
-      dynamic output stores, enforce the $(...) policy, verify exact block digests at
-      launch admission, and retain #agent_plan/#agent_research as deprecated dual-read
-      fallbacks."
-  - id: obsidian-surfaces
-    title:
-      "Obsidian bob-sase LSP plugin, #agent capsule mark, bob-snippets sase scope, and
-      chezmoi config"
-    depends_on:
-      - sase-bob-bridge
-    size: xlarge
-    description:
-      "obsidian-surfaces: Deliver Phase 4a across bob-plugins and chezmoi — build the
-      bob-sase plugin (resident sase lsp peer, per-fence virtual documents, CM6
-      tokens/completion/diagnostics/hover, at-rest recipe card, mobile fallback), add
-      the violet #agent capsule mark and Task Card actions in bob-ledger-tools, activate
-      sase-scope Snipstop expansion in bob-snippets, fix forw and register bob-sase in
-      chezmoi, and deploy via bob plugins sync."
-  - id: mac-capture-sase
-    title: Bob Mac Capture resident sase lsp, preload/diff UX, and sase-scope Snipstop
-    depends_on:
-      - sase-bob-bridge
-    size: xlarge
-    description:
-      "mac-capture-sase: Deliver Phase 4b in bob-mac-capture — gate capture grammar rev
-      52, run lazy resident SaseLspClient over bob SaseBlockPayload spans, add Cmd+E/Tab
-      existing-block preload, Shift+Enter fence promotion, BlockDiffCard Zone 3 preview,
-      and sase-scope Snipstop expansion, benchmarked against capture latency budgets and
-      verified via exact-SHA macOS CI."
-  - id: migrate-and-retire
-    title:
-      "Dry-run vault migration and hard retirement of #agent_plan and #agent_research"
-    depends_on:
-      - obsidian-surfaces
-      - mac-capture-sase
-    size: large
-    description:
-      "migrate-and-retire: Deliver Phase 5 across the vault, bob-cli, chezmoi,
-      bob-plugins, sase-bob, and sase — run a gated dry-run-first vault migration of
-      open #agent_plan/#agent_research tasks preserving linker=true and history
-      suppression, then replace both tags with teaching refusals and delete the legacy
-      work_research.py regex rewriter."
+- id: sase-core-dispatch
+  title: SASE core language, LSP context, static analyzer, and task_dispatch compilation
+  depends_on: []
+  size: xlarge
+  description: 'sase-core-dispatch: Deliver Phase 1 across sase-core, sase, and sase-research-artifacts
+    — add {{ bead_id }} (RunNeedsBead + SaseBlock), per-document project/bob_block
+    context in sase_macro_lsp, task_dispatch frontmatter validation, analyze_sase_block
+    + PyO3 binding, sase-core ratchet, sase bead work sase_block compilation, and
+    declarative task_dispatch + bead_id on research_swarm.md.'
+- id: bob-cli-foundation
+  title: Bob CLI container fence scanner, Zone 3 SaseBlock anatomy, requests v2, write
+    guard, capture rev 52, and glossary
+  depends_on: []
+  size: xlarge
+  description: 'bob-cli-foundation: Deliver Phase 2 in bob-cli — replace markdown.rs
+    fenced_lines with a container-aware scanner, add SaseBlock as Zone 3 across anatomy/layout/tidy/move/split/merge
+    with shared fixtures, bump agents requests to emit sase_block + exact digests,
+    extend refuse_added_for_agent, add capture rev 52 (%sase:, child fence, %sase!,
+    @route+id), and author the glossary:sase-block strand.'
+- id: sase-bob-bridge
+  title: sase-bob reader, static +project/exposure checks, $(...) policy, and dual-read
+    rollout
+  depends_on:
+  - sase-core-dispatch
+  - bob-cli-foundation
+  size: large
+  description: 'sase-bob-bridge: Deliver Phase 3 in sase-bob — upgrade BobClient for
+    sase_block requests (fail-closed on mismatch), add optional sase_block field on
+    bob beads, run analyze_sase_block before qualify_exposure to resolve +project
+    overrides and dynamic output stores, enforce the $(...) policy, verify exact block
+    digests at launch admission, and retain #agent_plan/#agent_research as deprecated
+    dual-read fallbacks.'
+- id: obsidian-surfaces
+  title: 'Obsidian bob-sase LSP plugin, #agent capsule mark, bob-snippets sase scope,
+    and chezmoi config'
+  depends_on:
+  - sase-bob-bridge
+  size: xlarge
+  description: 'obsidian-surfaces: Deliver Phase 4a across bob-plugins and chezmoi
+    — build the bob-sase plugin (resident sase lsp peer, per-fence virtual documents,
+    CM6 tokens/completion/diagnostics/hover, at-rest recipe card, mobile fallback),
+    add the violet #agent capsule mark and Task Card actions in bob-ledger-tools,
+    activate sase-scope Snipstop expansion in bob-snippets, fix forw and register
+    bob-sase in chezmoi, and deploy via bob plugins sync.'
+- id: mac-capture-sase
+  title: Bob Mac Capture resident sase lsp, preload/diff UX, and sase-scope Snipstop
+  depends_on:
+  - sase-bob-bridge
+  size: xlarge
+  description: 'mac-capture-sase: Deliver Phase 4b in bob-mac-capture — gate capture
+    grammar rev 52, run lazy resident SaseLspClient over bob SaseBlockPayload spans,
+    add Cmd+E/Tab existing-block preload, Shift+Enter fence promotion, BlockDiffCard
+    Zone 3 preview, and sase-scope Snipstop expansion, benchmarked against capture
+    latency budgets and verified via exact-SHA macOS CI.'
+- id: migrate-and-retire
+  title: 'Dry-run vault migration and hard retirement of #agent_plan and #agent_research'
+  depends_on:
+  - obsidian-surfaces
+  - mac-capture-sase
+  size: large
+  description: 'migrate-and-retire: Deliver Phase 5 across the vault, bob-cli, chezmoi,
+    bob-plugins, sase-bob, and sase — run a gated dry-run-first vault migration of
+    open #agent_plan/#agent_research tasks preserving linker=true and history suppression,
+    then replace both tags with teaching refusals and delete the legacy work_research.py
+    regex rewriter.'
 decisions:
   fence_syntax:
-    ask:
-      Which Markdown fence shape should bob-cli emit canonically for Zone 3 sase blocks?
+    ask: Which Markdown fence shape should bob-cli emit canonically for Zone 3 sase
+      blocks?
     choices:
-      bare:
-        Emit bare tab-indented fences, reading bullet fences tolerantly and normalizing
+      bare: Emit bare tab-indented fences, reading bullet fences tolerantly and normalizing
         in tidy
-      bullet:
-        Emit bullet-prefixed fences and preserve the bullet prefix through bob task tidy
+      bullet: Emit bullet-prefixed fences and preserve the bullet prefix through bob
+        task tidy
     default: bare
     why: Matches bob-chips's bob-copy/bob-run idiom and keeps pure tab indentation.
     answer: bare
   snipstop_sase_scope:
-    ask:
-      How should the 17 scopes.sase Snipstop snippets work in Obsidian and Bob Mac
-      Capture?
+    ask: How should the 17 scopes.sase Snipstop snippets work in Obsidian and Bob
+      Mac Capture?
     choices:
-      keep_scoped:
-        "Keep all 17 in scopes.sase, fix forw, and load --scope sase with #{project} in
-        sase blocks"
-      promote_non_project:
-        "Move 12 non-#{project} triggers to global scope and keep 5 #{project} triggers
-        in scopes.sase"
+      keep_scoped: 'Keep all 17 in scopes.sase, fix forw, and load --scope sase with
+        #{project} in sase blocks'
+      promote_non_project: 'Move 12 non-#{project} triggers to global scope and keep
+        5 #{project} triggers in scopes.sase'
     default: keep_scoped
-    why:
-      Enables all 17 on Tab inside sase blocks without polluting global prose pickers.
+    why: Enables all 17 on Tab inside sase blocks without polluting global prose pickers.
     answer: keep_scoped
   obsidian_block_fold:
-    ask:
-      How should bob-sase render at-rest sase blocks in Obsidian Reading View and
+    ask: How should bob-sase render at-rest sase blocks in Obsidian Reading View and
       unfocused Live Preview?
     choices:
-      inline_short:
-        Show 1-6 line blocks inline in a compact highlighted card; fold blocks over 6
-        lines
-      always_collapsed:
-        Collapse every at-rest block to one summary bar; expand on click or caret entry
+      inline_short: Show 1-6 line blocks inline in a compact highlighted card; fold
+        blocks over 6 lines
+      always_collapsed: Collapse every at-rest block to one summary bar; expand on
+        click or caret entry
     default: inline_short
-    why:
-      Keeps 1-line recipes glanceable at one row while folding long multi-line prompts.
+    why: Keeps 1-line recipes glanceable at one row while folding long multi-line
+      prompts.
     answer: inline_short
   command_substitution_policy:
-    ask:
-      How should sase-bob handle $(...) shell command substitution inside a task's sase
-      block?
+    ask: How should sase-bob handle $(...) shell command substitution inside a task's
+      sase block?
     choices:
-      gate_confirm:
-        Refuse unattended auto-launch and require explicit human launch-gate
+      gate_confirm: Refuse unattended auto-launch and require explicit human launch-gate
         confirmation
-      forbid:
-        Refuse any sase block containing $(...) at intake with an actionable diagnostic
+      forbid: Refuse any sase block containing $(...) at intake with an actionable
+        diagnostic
     default: gate_confirm
-    why:
-      Blocks silent shell execution from synced vault edits while allowing gated opt-in.
+    why: Blocks silent shell execution from synced vault edits while allowing gated
+      opt-in.
     answer: gate_confirm
   bob_cli_decision_records:
-    ask:
-      Record superseding bob-cli decision records for Zone 3 sase blocks and @route+id
+    ask: Record superseding bob-cli decision records for Zone 3 sase blocks and @route+id
       capture mutation?
     default: false
-    why:
-      Original task asked for glossary:sase-block only; off files memory task beads
+    why: Original task asked for glossary:sase-block only; off files memory task beads
       instead.
     answer: true
 proposed_by: bbugyi200.athena.research.7c.plan
@@ -157,10 +132,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-19 15:50:02
 status: wip
+bead_id: dev-z
 ---
 
-- **PROMPT:**
-  [prompts/202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/sase_macro_code_blocks.md)
+- **PROMPT:** [prompts/202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/sase_macro_code_blocks.md)
+- **BEAD:** [dev-z](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-z/README.md)
 
 <!-- sase:links:start -->
 
