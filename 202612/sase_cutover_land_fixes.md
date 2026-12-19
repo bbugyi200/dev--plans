@@ -1,50 +1,46 @@
 ---
 tier: epic
 title: Fix remaining sase-core and sase cutover defects for dev-q.3.1
-goal:
-  Fix composed capture_field_count, LSP single-visit repeated-stop parity, and deletion
-  freshness in sase-core, then ratchet sase-core-revision.txt in sase, verify or
-  register snippet.apply_retry in the ACE proc-producer inventory, wire gX stale-digest
+goal: Fix composed capture_field_count, LSP single-visit repeated-stop parity, and
+  deletion freshness in sase-core, then ratchet sase-core-revision.txt in sase, verify
+  or register snippet.apply_retry in the ACE proc-producer inventory, wire gX stale-digest
   and gt conflict-reload digest refresh, update prompt-completion-panels.md, and prove
   3-layer parity and headless sase-nvim smoke tests so dev-q.3.1 can land with exact
   committed SHAs.
 parent_bead: dev-q.3.1
 phases:
-  - id: core-fixes
-    title:
-      Fix sase-core capture_field_count, LSP single-visit parity, and deletion freshness
-    size: small
-    depends_on: []
-    description:
-      "core-fixes: fix snipstop_bridge.rs composed capture_field_count and
-      SNIPSTOP_WIRE_SCHEMA_VERSION, add single-visit repeated-stop normalization with
-      numeric-repeat bracing and braced_tabstop_span boundary check in lsp_convert.rs
-      while keeping snipstop-core pinned at 021c9fcc, replace catalog_cache.rs
-      mtime-only freshness with a deletion-safe stat snapshot, and pass sase tool run
-      check."
-  - id: sase-fixes-parity
-    title: Ratchet sase-core, fix sase TUI/proc/doc gaps, and prove parity
-    size: small
-    depends_on:
-      - core-fixes
-    description:
-      "sase-fixes-parity: ratchet sase-core-revision.txt to Phase 1 landed sase-core
-      SHA, verify or register snippet.apply_retry in _proc_producer_sites_actions.py and
-      inventory tests, wire gX source_digest conflict guard and gt conflict-reload
-      digest refresh, preserve unguarded_variable diagnostics and existing sase scope in
-      SnippetNameModal, update docs/reference/tui/prompt-completion-panels.md, pass sase
-      tool run check and docs-check, and prove 3-layer parity plus headless sase-nvim
-      smoke tests."
+- id: core-fixes
+  title: Fix sase-core capture_field_count, LSP single-visit parity, and deletion
+    freshness
+  size: small
+  depends_on: []
+  description: 'core-fixes: fix snipstop_bridge.rs composed capture_field_count and
+    SNIPSTOP_WIRE_SCHEMA_VERSION, add single-visit repeated-stop normalization with
+    numeric-repeat bracing and braced_tabstop_span boundary check in lsp_convert.rs
+    while keeping snipstop-core pinned at 021c9fcc, replace catalog_cache.rs mtime-only
+    freshness with a deletion-safe stat snapshot, and pass sase tool run check.'
+- id: sase-fixes-parity
+  title: Ratchet sase-core, fix sase TUI/proc/doc gaps, and prove parity
+  size: small
+  depends_on:
+  - core-fixes
+  description: 'sase-fixes-parity: ratchet sase-core-revision.txt to Phase 1 landed
+    sase-core SHA, verify or register snippet.apply_retry in _proc_producer_sites_actions.py
+    and inventory tests, wire gX source_digest conflict guard and gt conflict-reload
+    digest refresh, preserve unguarded_variable diagnostics and existing sase scope
+    in SnippetNameModal, update docs/reference/tui/prompt-completion-panels.md, pass
+    sase tool run check and docs-check, and prove 3-layer parity plus headless sase-nvim
+    smoke tests.'
 proposed_by: bbugyi200.athena.dev-q.3.1.land
 proposed_with: agy/gemini-4-neon-xhigh
 create_time: 2026-12-19 00:42:53
 status: wip
+bead_id: dev-q.3.1.6
 ---
 
-- **PROMPT:**
-  [prompts/202612/sase_cutover_land_fixes.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/sase_cutover_land_fixes.md)
-- **PARENT:**
-  [202612/sase_cutover.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_cutover.md)
+- **PROMPT:** [prompts/202612/sase_cutover_land_fixes.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/sase_cutover_land_fixes.md)
+- **PARENT:** [202612/sase_cutover.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_cutover.md)
+- **BEAD:** [dev-q.3.1.6](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-q/dev-q.3.1.6.md)
 
 # Fix Remaining `sase-core` and `sase` Cutover Defects for `dev-q.3.1`
 
