@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Preserve snippet save state and finish the SASE cutover landing
-goal: Protect concurrent saves, retain draft scope and managed apply recovery across
-  ACE snippet flows, then complete the nested landing through dev-q.3.
+goal:
+  Protect concurrent saves, retain draft scope and managed apply recovery across ACE
+  snippet flows, then complete the nested landing through dev-q.3.
 size: medium
 proposed_by: bbugyi200.athena.dev-q.3.1.6.land
 proposed_with: codex/gpt-6.3-astra
@@ -14,6 +15,11 @@ status: done
   [202612/sase_cutover_land_fixes.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_cutover_land_fixes.md)
 - **BEAD:**
   [dev-q.3.1.6](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-q/dev-q.3.1.6.md)
+- **AGENTS:**
+  - [bbugyi200.athena.dev-q.3.1.6.land](https://github.com/bbugyi200/dev--agents/blob/main/sessions/bbugyi200.athena.dev-q.3.1.6.land.md)
+- **COMMITS:**
+  - [71c84d4](https://github.com/bbugyi200/dev--plans/commit/71c84d40b2eca12e87529dc3ffd2a75697f80bf8)
+    — docs(plans): complete snippet recovery and cutover plans
 
 # Preserve snippet save state and finish the SASE cutover landing
 
