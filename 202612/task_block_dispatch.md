@@ -1,108 +1,99 @@
 ---
 tier: epic
 title: Compile task-owned SASE blocks into bead-bound launches
-goal:
-  Give editors, intake and bead work one static block contract and launch direct tasks
-  and declared research swarms with deterministic owners.
+goal: Give editors, intake and bead work one static block contract and launch direct
+  tasks and declared research swarms with deterministic owners.
 parent_bead: dev-z.1
 phases:
-  - id: bead-scope
-    title: Add bead-aware Jinja assistance to the Rust editor
-    size: small
-    depends_on: []
-    description:
-      "bead-scope: Implement RunNeedsBead and SaseBlock in sase-core, including
-      completion priority, hover, scope variables and wire tests."
-  - id: dispatch-schema
-    title: Validate and retain task_dispatch in Rust
-    size: medium
-    depends_on: []
-    description:
-      "dispatch-schema: Validate task_dispatch against macro inputs, expose its schema
-      to editor consumers and retain the contract through Rust catalog loading and
-      resolution."
-  - id: block-scan
-    title: Scan executable block syntax and preserve source ranges
-    size: medium
-    depends_on:
-      - dispatch-schema
-    description:
-      "block-scan: Build the pure Rust block scanner for top-level projects, calls,
-      arguments, directives, fan-out and command substitution, with literal-zone and
-      Unicode fixtures."
-  - id: block-api
-    title: Resolve block semantics and publish analyze_sase_block
-    size: medium
-    depends_on:
-      - block-scan
-    description:
-      "block-api: Resolve calls against supplied project and macro catalogs, validate
-      dispatch and work roles, and test diagnostics through the registered PyO3 binding."
-  - id: virtual-documents
-    title: Isolate block scope and project catalogs per LSP document
-    size: medium
-    depends_on:
-      - bead-scope
-      - block-api
-    description:
-      "virtual-documents: Thread URI and leading project context through sase_macro_lsp,
-      use the block analyzer and scope for virtual documents, and test interleaved
-      projects in one server."
-  - id: segment-boundaries
-    title: Keep fenced separators inert throughout bead launch
-    size: small
-    depends_on: []
-    description:
-      "segment-boundaries: Align sase bead preview, cleanup and launch with fence-aware
-      segment boundaries, including forced reuse and preservation of literal examples."
-  - id: host-contract
-    title: Pin landed core and carry dispatch metadata into the host
-    size: medium
-    depends_on:
-      - virtual-documents
-      - segment-boundaries
-    description:
-      "host-contract: Ratchet sase to the landed core, propagate task_dispatch through
-      frontmatter, plugin, macro and workflow loaders, and bind bead_id in the actual
-      Jinja execution context."
-  - id: swarm-template
-    title: Render bead-bound research identities and delivery in the template
-    size: medium
-    depends_on:
-      - host-contract
-    description:
-      "swarm-template: Declare task_dispatch and append optional bead_id in
-      sase-research-artifacts, render owned members and report delivery, and test
-      expansion and the installed wheel."
-  - id: task-compiler
-    title: Compile single-worker blocks and expose the Python analysis API
-    size: medium
-    depends_on:
-      - host-contract
-    description:
-      "task-compiler: Add the shared Rust-backed Python adapter, render only the block,
-      validate its effective project and launch intent, and integrate implicit and
-      explicit workers into sase bead work."
-  - id: swarm-launch
-    title: Connect declared swarms to task preflight and launch
-    size: medium
-    depends_on:
-      - task-compiler
-      - swarm-template
-    description:
-      "swarm-launch: Compile task_dispatch calls by contract, preserve authoritative
-      ownership through selection and rollback, and verify the real plugin with the
-      pinned host alongside legacy research."
+- id: bead-scope
+  title: Add bead-aware Jinja assistance to the Rust editor
+  size: small
+  depends_on: []
+  description: 'bead-scope: Implement RunNeedsBead and SaseBlock in sase-core, including
+    completion priority, hover, scope variables and wire tests.'
+- id: dispatch-schema
+  title: Validate and retain task_dispatch in Rust
+  size: medium
+  depends_on: []
+  description: 'dispatch-schema: Validate task_dispatch against macro inputs, expose
+    its schema to editor consumers and retain the contract through Rust catalog loading
+    and resolution.'
+- id: block-scan
+  title: Scan executable block syntax and preserve source ranges
+  size: medium
+  depends_on:
+  - dispatch-schema
+  description: 'block-scan: Build the pure Rust block scanner for top-level projects,
+    calls, arguments, directives, fan-out and command substitution, with literal-zone
+    and Unicode fixtures.'
+- id: block-api
+  title: Resolve block semantics and publish analyze_sase_block
+  size: medium
+  depends_on:
+  - block-scan
+  description: 'block-api: Resolve calls against supplied project and macro catalogs,
+    validate dispatch and work roles, and test diagnostics through the registered
+    PyO3 binding.'
+- id: virtual-documents
+  title: Isolate block scope and project catalogs per LSP document
+  size: medium
+  depends_on:
+  - bead-scope
+  - block-api
+  description: 'virtual-documents: Thread URI and leading project context through
+    sase_macro_lsp, use the block analyzer and scope for virtual documents, and test
+    interleaved projects in one server.'
+- id: segment-boundaries
+  title: Keep fenced separators inert throughout bead launch
+  size: small
+  depends_on: []
+  description: 'segment-boundaries: Align sase bead preview, cleanup and launch with
+    fence-aware segment boundaries, including forced reuse and preservation of literal
+    examples.'
+- id: host-contract
+  title: Pin landed core and carry dispatch metadata into the host
+  size: medium
+  depends_on:
+  - virtual-documents
+  - segment-boundaries
+  description: 'host-contract: Ratchet sase to the landed core, propagate task_dispatch
+    through frontmatter, plugin, macro and workflow loaders, and bind bead_id in the
+    actual Jinja execution context.'
+- id: swarm-template
+  title: Render bead-bound research identities and delivery in the template
+  size: medium
+  depends_on:
+  - host-contract
+  description: 'swarm-template: Declare task_dispatch and append optional bead_id
+    in sase-research-artifacts, render owned members and report delivery, and test
+    expansion and the installed wheel.'
+- id: task-compiler
+  title: Compile single-worker blocks and expose the Python analysis API
+  size: medium
+  depends_on:
+  - host-contract
+  description: 'task-compiler: Add the shared Rust-backed Python adapter, render only
+    the block, validate its effective project and launch intent, and integrate implicit
+    and explicit workers into sase bead work.'
+- id: swarm-launch
+  title: Connect declared swarms to task preflight and launch
+  size: medium
+  depends_on:
+  - task-compiler
+  - swarm-template
+  description: 'swarm-launch: Compile task_dispatch calls by contract, preserve authoritative
+    ownership through selection and rollback, and verify the real plugin with the
+    pinned host alongside legacy research.'
 proposed_by: bbugyi200.athena.dev-z.1
 proposed_with: codex/gpt-6.3-astra
 create_time: 2026-12-19 16:01:25
 status: wip
+bead_id: dev-z.1.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/task_block_dispatch.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/task_block_dispatch.md)
-- **PARENT:**
-  [202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_macro_code_blocks.md)
+- **PROMPT:** [prompts/202612/task_block_dispatch.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/task_block_dispatch.md)
+- **PARENT:** [202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_macro_code_blocks.md)
+- **BEAD:** [dev-z.1.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-z/dev-z.1.1.md)
 
 # Compile task-owned SASE blocks into bead-bound launches
 
