@@ -1,138 +1,128 @@
 ---
 tier: epic
 title: Give Bob tasks one reusable SASE block and protect it across reads and writes
-goal: "Bob CLI recognizes and preserves one opaque Zone 3 recipe per task, refuses
+goal: 'Bob CLI recognizes and preserves one opaque Zone 3 recipe per task, refuses
   unsafe changes, exports exact requests v2, and supports new and existing tasks in
   capture grammar 52. The bridge and desktop teams can consume tested contracts without
   guessing at Markdown or capture syntax.
 
-  "
+  '
 phases:
-  - id: fences
-    title: Scan physical Markdown lines and assign fence ownership
-    depends_on: []
-    size: medium
-    description:
-      "fences: Replace the shared marker loop with container-aware ranges, compatible
-      masks, task boundaries and per-owner payload, diagnostic and revision facts. Pin
-      indentation, closer, unclosed sibling recovery and byte fidelity in Rust."
-  - id: masked-readers
-    title: Give task readers the same view of literal content
-    depends_on:
-      - fences
-    size: medium
-    description:
-      "masked-readers: Share the raw-line index across note tasks, IDs, requirements,
-      direct children, anatomy, request facts and tag scans. Remove lossy list
-      stripping, invalidate affected facts and pin decoys plus real siblings."
-  - id: protect
-    title: Protect task recipes during signed Markdown writes
-    depends_on:
-      - masked-readers
-    size: medium
-    description:
-      "protect: Extend both signed-agent guards across complete before/after batches.
-      Refuse additions, changes, deletions and swaps even on unarmed tasks while
-      allowing exact task moves and authorized dispatch consumption. Exercise previews."
-  - id: requests
-    title: Version agent requests and bind claims to the exact recipe
-    depends_on:
-      - masked-readers
-    size: medium
-    description:
-      "requests: Ship only agents requests at schema 2, including targeted, image and
-      error paths. Emit structured state, protect both digests, isolate snapshots,
-      preserve bind and refusal behavior, and commit the breaking change with !."
-  - id: anatomy
-    title: Register the SASE block as a single child in the third writer zone
-    depends_on:
-      - protect
-      - requests
-    size: medium
-    description:
-      "anatomy: Represent the opener and bounded extent in task children, anatomy,
-      layout and insertion slots. Add code-bracket glyph metadata and shared anatomy and
-      requirement vectors. Preserve note homes and first-req scoop behavior."
-  - id: zone-writers
-    title: Write bare fences and normalize them safely in tidy
-    depends_on:
-      - anatomy
-    size: medium
-    description:
-      "zone-writers: Provide one lossless Zone 3 set, replace and clear operation for
-      later writers. Fix tidy ordering, tolerant bullet normalization and new-task
-      canonicalization. Prove idempotence, empty omission and malformed-input safety."
-  - id: transfers
-    title: Keep recipes on the right task during move, archive and split
-    depends_on:
-      - zone-writers
-    size: medium
-    description:
-      "transfers: Protect fence bytes from fragment reindentation, link and ID repairs,
-      archive transforms and split candidate selection. Verify real transfers, nested
-      owners, dry-run parity and signed moves."
-  - id: merge
-    title: Resolve recipe ownership before copying merge payloads
-    depends_on:
-      - transfers
-    size: medium
-    description:
-      "merge: Reuse the protected transfer ranges. Keep, adopt or coalesce a single
-      recipe for task destinations and reject conflicts atomically across all sources.
-      Cover CLI and capture merge paths, retained history and non-task destinations."
-  - id: capture-syntax
-    title: Isolate raw capture payloads before parsing Bob markers
-    depends_on:
-      - anatomy
-    size: medium
-    description:
-      "capture-syntax: Carry one typed set or clear intent per eligible item through
-      shared draft, directive and editor parsing. Protect raw line tails and child
-      fences from tokenization, global declarations and item splitting. Test original
-      UTF-8 ranges, collisions and incomplete input before enabling writes."
-  - id: capture-edits
-    title: Plan capture writes and return the original target for editing
-    depends_on:
-      - capture-syntax
-      - zone-writers
-      - merge
-    size: medium
-    description:
-      "capture-edits: Connect new tasks and explicit @route+id edits to Zone 3 and the
-      staged tag editor, bypass Ensure Next for recipe edits and expose
-      existing_sase_block, inferred_route and exact before/after rows in dry runs. Prove
-      rollback and guard parity."
-  - id: grammar
-    title: Publish capture grammar 52 and test the client contract
-    depends_on:
-      - capture-edits
-    size: medium
-    description:
-      "grammar: Finish capture-parse spans, completion and rewrite isolation. Advertise
-      revision 52 only with the full writer and preview contract. Update help, JSON
-      examples, goldens and cross-command tests, and compare keystroke costs."
-  - id: records
-    title: Coordinate Bob CLI memory publication and verify the result
-    depends_on:
-      - grammar
-    size: medium
-    expect_commit: false
-    description:
-      "records: Obtain a Bob CLI project plan for the commissioned glossary:sase-block
-      and the two approved supersessions. Verify the landed records, links and generated
-      docs. This phase runs the handoff and verification commands only. The Bob CLI
-      worker owns the publication commit because dev cannot resolve those memory webs."
+- id: fences
+  title: Scan physical Markdown lines and assign fence ownership
+  depends_on: []
+  size: medium
+  description: 'fences: Replace the shared marker loop with container-aware ranges,
+    compatible masks, task boundaries and per-owner payload, diagnostic and revision
+    facts. Pin indentation, closer, unclosed sibling recovery and byte fidelity in
+    Rust.'
+- id: masked-readers
+  title: Give task readers the same view of literal content
+  depends_on:
+  - fences
+  size: medium
+  description: 'masked-readers: Share the raw-line index across note tasks, IDs, requirements,
+    direct children, anatomy, request facts and tag scans. Remove lossy list stripping,
+    invalidate affected facts and pin decoys plus real siblings.'
+- id: protect
+  title: Protect task recipes during signed Markdown writes
+  depends_on:
+  - masked-readers
+  size: medium
+  description: 'protect: Extend both signed-agent guards across complete before/after
+    batches. Refuse additions, changes, deletions and swaps even on unarmed tasks
+    while allowing exact task moves and authorized dispatch consumption. Exercise
+    previews.'
+- id: requests
+  title: Version agent requests and bind claims to the exact recipe
+  depends_on:
+  - masked-readers
+  size: medium
+  description: 'requests: Ship only agents requests at schema 2, including targeted,
+    image and error paths. Emit structured state, protect both digests, isolate snapshots,
+    preserve bind and refusal behavior, and commit the breaking change with !.'
+- id: anatomy
+  title: Register the SASE block as a single child in the third writer zone
+  depends_on:
+  - protect
+  - requests
+  size: medium
+  description: 'anatomy: Represent the opener and bounded extent in task children,
+    anatomy, layout and insertion slots. Add code-bracket glyph metadata and shared
+    anatomy and requirement vectors. Preserve note homes and first-req scoop behavior.'
+- id: zone-writers
+  title: Write bare fences and normalize them safely in tidy
+  depends_on:
+  - anatomy
+  size: medium
+  description: 'zone-writers: Provide one lossless Zone 3 set, replace and clear operation
+    for later writers. Fix tidy ordering, tolerant bullet normalization and new-task
+    canonicalization. Prove idempotence, empty omission and malformed-input safety.'
+- id: transfers
+  title: Keep recipes on the right task during move, archive and split
+  depends_on:
+  - zone-writers
+  size: medium
+  description: 'transfers: Protect fence bytes from fragment reindentation, link and
+    ID repairs, archive transforms and split candidate selection. Verify real transfers,
+    nested owners, dry-run parity and signed moves.'
+- id: merge
+  title: Resolve recipe ownership before copying merge payloads
+  depends_on:
+  - transfers
+  size: medium
+  description: 'merge: Reuse the protected transfer ranges. Keep, adopt or coalesce
+    a single recipe for task destinations and reject conflicts atomically across all
+    sources. Cover CLI and capture merge paths, retained history and non-task destinations.'
+- id: capture-syntax
+  title: Isolate raw capture payloads before parsing Bob markers
+  depends_on:
+  - anatomy
+  size: medium
+  description: 'capture-syntax: Carry one typed set or clear intent per eligible item
+    through shared draft, directive and editor parsing. Protect raw line tails and
+    child fences from tokenization, global declarations and item splitting. Test original
+    UTF-8 ranges, collisions and incomplete input before enabling writes.'
+- id: capture-edits
+  title: Plan capture writes and return the original target for editing
+  depends_on:
+  - capture-syntax
+  - zone-writers
+  - merge
+  size: medium
+  description: 'capture-edits: Connect new tasks and explicit @route+id edits to Zone
+    3 and the staged tag editor, bypass Ensure Next for recipe edits and expose existing_sase_block,
+    inferred_route and exact before/after rows in dry runs. Prove rollback and guard
+    parity.'
+- id: grammar
+  title: Publish capture grammar 52 and test the client contract
+  depends_on:
+  - capture-edits
+  size: medium
+  description: 'grammar: Finish capture-parse spans, completion and rewrite isolation.
+    Advertise revision 52 only with the full writer and preview contract. Update help,
+    JSON examples, goldens and cross-command tests, and compare keystroke costs.'
+- id: records
+  title: Coordinate Bob CLI memory publication and verify the result
+  depends_on:
+  - grammar
+  size: medium
+  expect_commit: false
+  description: 'records: Obtain a Bob CLI project plan for the commissioned glossary:sase-block
+    and the two approved supersessions. Verify the landed records, links and generated
+    docs. This phase runs the handoff and verification commands only. The Bob CLI
+    worker owns the publication commit because dev cannot resolve those memory webs.'
 proposed_by: bbugyi200.athena.dev-z.2
 proposed_with: codex/gpt-6.3-astra
 parent_bead: dev-z.2
 create_time: 2026-12-19 16:09:22
 status: wip
+bead_id: dev-z.2.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_cli_sase_blocks.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/bob_cli_sase_blocks.md)
-- **PARENT:**
-  [202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_macro_code_blocks.md)
+- **PROMPT:** [prompts/202612/bob_cli_sase_blocks.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/bob_cli_sase_blocks.md)
+- **PARENT:** [202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_macro_code_blocks.md)
+- **BEAD:** [dev-z.2.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-z/dev-z.2.1.md)
 
 # Task-owned SASE blocks in Bob CLI
 
