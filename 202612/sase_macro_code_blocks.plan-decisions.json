@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "fence_syntax",
+      "kind": "choice",
+      "ask": "Which Markdown fence shape should bob-cli emit canonically for Zone 3 sase blocks?",
+      "why": "Matches bob-chips's bob-copy/bob-run idiom and keeps pure tab indentation.",
+      "choices": [
+        {
+          "key": "bare",
+          "label": "Emit bare tab-indented fences, reading bullet fences tolerantly and normalizing in tidy"
+        },
+        {
+          "key": "bullet",
+          "label": "Emit bullet-prefixed fences and preserve the bullet prefix through bob task tidy"
+        }
+      ],
+      "default": "bare",
+      "effective_default": "bare",
+      "requested_verified": false
+    },
+    {
+      "id": "snipstop_sase_scope",
+      "kind": "choice",
+      "ask": "How should the 17 scopes.sase Snipstop snippets work in Obsidian and Bob Mac Capture?",
+      "why": "Enables all 17 on Tab inside sase blocks without polluting global prose pickers.",
+      "choices": [
+        {
+          "key": "keep_scoped",
+          "label": "Keep all 17 in scopes.sase, fix forw, and load --scope sase with #{project} in sase blocks"
+        },
+        {
+          "key": "promote_non_project",
+          "label": "Move 12 non-#{project} triggers to global scope and keep 5 #{project} triggers in scopes.sase"
+        }
+      ],
+      "default": "keep_scoped",
+      "effective_default": "keep_scoped",
+      "requested_verified": false
+    },
+    {
+      "id": "obsidian_block_fold",
+      "kind": "choice",
+      "ask": "How should bob-sase render at-rest sase blocks in Obsidian Reading View and unfocused Live Preview?",
+      "why": "Keeps 1-line recipes glanceable at one row while folding long multi-line prompts.",
+      "choices": [
+        {
+          "key": "inline_short",
+          "label": "Show 1-6 line blocks inline in a compact highlighted card; fold blocks over 6 lines"
+        },
+        {
+          "key": "always_collapsed",
+          "label": "Collapse every at-rest block to one summary bar; expand on click or caret entry"
+        }
+      ],
+      "default": "inline_short",
+      "effective_default": "inline_short",
+      "requested_verified": false
+    },
+    {
+      "id": "command_substitution_policy",
+      "kind": "choice",
+      "ask": "How should sase-bob handle $(...) shell command substitution inside a task's sase block?",
+      "why": "Blocks silent shell execution from synced vault edits while allowing gated opt-in.",
+      "choices": [
+        {
+          "key": "gate_confirm",
+          "label": "Refuse unattended auto-launch and require explicit human launch-gate confirmation"
+        },
+        {
+          "key": "forbid",
+          "label": "Refuse any sase block containing $(...) at intake with an actionable diagnostic"
+        }
+      ],
+      "default": "gate_confirm",
+      "effective_default": "gate_confirm",
+      "requested_verified": false
+    },
+    {
+      "id": "bob_cli_decision_records",
+      "kind": "toggle",
+      "ask": "Record superseding bob-cli decision records for Zone 3 sase blocks and @route+id capture mutation?",
+      "why": "Original task asked for glossary:sase-block only; off files memory task beads instead.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
