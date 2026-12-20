@@ -87,7 +87,7 @@ phases:
 proposed_by: bbugyi200.athena.dev-z.1
 proposed_with: codex/gpt-6.3-astra
 create_time: 2026-12-19 16:01:25
-status: wip
+status: done
 bead_id: dev-z.1.1
 ---
 
