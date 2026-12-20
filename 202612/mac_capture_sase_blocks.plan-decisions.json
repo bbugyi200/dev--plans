@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "lsp_project_context",
+      "kind": "choice",
+      "ask": "How should Capture pick the sase lsp project context for an existing @route+id target?",
+      "why": "Matches sase-bob dispatch and Obsidian bob-sase; the 5-7 s spawn stays off keystroke lanes.",
+      "choices": [
+        {
+          "key": "preview_backfill",
+          "label": "Probe the route now, then reopen with a cached background sase bob preview route.project"
+        },
+        {
+          "key": "route_probe",
+          "label": "Probe the route only; parent-note or override routes stay unbound until a leading +project"
+        }
+      ],
+      "default": "preview_backfill",
+      "effective_default": "preview_backfill",
+      "requested_verified": false
+    },
+    {
+      "id": "preload_key",
+      "kind": "choice",
+      "ask": "Which shortcut should preload a target's existing sase block into the draft?",
+      "why": "Command-E is documented to open Event notes from any draft; a key should not flip by draft text.",
+      "choices": [
+        {
+          "key": "shift_cmd_e",
+          "label": "Shift-Command-E preloads; Command-E keeps opening Event notes from every draft as documented"
+        },
+        {
+          "key": "cmd_e_on_target",
+          "label": "Command-E preloads on a target with a recipe; Event notes keep Command-E elsewhere"
+        }
+      ],
+      "default": "shift_cmd_e",
+      "effective_default": "shift_cmd_e",
+      "requested_verified": false
+    }
+  ]
+}
