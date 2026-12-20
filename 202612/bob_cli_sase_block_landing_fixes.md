@@ -1,18 +1,15 @@
 ---
 tier: tale
-title:
-  Isolate SASE block payloads from Gmail and capture-parse enrichment, then close
+title: Isolate SASE block payloads from Gmail and capture-parse enrichment, then close
   dev-z.2.1 and dev-z.2
-goal:
-  Protect SASE block payloads from Gmail URL scanning, Gmail sync fence stripping, and
-  unmasked capture-parse enrichment in bob-cli, verify the full suite and docs, record
-  legend handoff notes, and close dev-z.2.1 and dev-z.2.
+goal: Protect SASE block payloads from Gmail URL scanning, Gmail sync fence stripping,
+  and unmasked capture-parse enrichment in bob-cli, verify the full suite and docs,
+  record legend handoff notes, and close dev-z.2.1 and dev-z.2.
 size: medium
 proposed_by: bbugyi200.athena.dev-z.2.1.land
 proposed_with: agy/gemini-4-neon-xhigh
 bead: dev-z.2.1
-create_time: 2026-12-20 06:16:21
-status: wip
+status: done
 ---
 
 - **PARENT:**
