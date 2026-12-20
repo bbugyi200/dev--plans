@@ -1,10 +1,12 @@
 ---
 tier: tale
-title: Isolate SASE block payloads from Gmail and capture-parse enrichment, then close
+title:
+  Isolate SASE block payloads from Gmail and capture-parse enrichment, then close
   dev-z.2.1 and dev-z.2
-goal: Protect SASE block payloads from Gmail URL scanning, Gmail sync fence stripping,
-  and unmasked capture-parse enrichment in bob-cli, verify the full suite and docs,
-  record legend handoff notes, and close dev-z.2.1 and dev-z.2.
+goal:
+  Protect SASE block payloads from Gmail URL scanning, Gmail sync fence stripping, and
+  unmasked capture-parse enrichment in bob-cli, verify the full suite and docs, record
+  legend handoff notes, and close dev-z.2.1 and dev-z.2.
 size: medium
 proposed_by: bbugyi200.athena.dev-z.2.1.land
 proposed_with: agy/gemini-4-neon-xhigh
@@ -16,6 +18,11 @@ status: done
   [202612/bob_cli_sase_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/bob_cli_sase_blocks.md)
 - **BEAD:**
   [dev-z.2.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-z/dev-z.2.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.dev-z.2.1.land](https://github.com/bbugyi200/dev--agents/blob/main/sessions/bbugyi200.athena.dev-z.2.1.land.md)
+- **COMMITS:**
+  - [746677a](https://github.com/bobs-org/bob-cli/commit/746677ae1dd64fb0379ba893fe1b519b84a5d8df)
+    — fix(gmail): keep SASE payloads opaque to capture enrichment
 
 # Isolate SASE block payloads from Gmail and capture-parse enrichment, then land `dev-z.2.1`
 
