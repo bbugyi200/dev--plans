@@ -1,131 +1,116 @@
 ---
 tier: epic
 title: Author, read and delegate task sase blocks in Obsidian
-goal:
-  "Obsidian understands the Zone 3 sase block Bob CLI now writes: plugin twins agree
-  with bob-cli on fence ownership and placement, a new bob-sase plugin gives sase blocks
-  resident sase lsp highlighting, completion, diagnostics, hover and a compact at-rest
-  recipe card (lexical fallback on mobile), #agent renders as a violet capsule, Task
-  Card Delegate edits recipes without clobbering them, and Snipstop sase-scope snippets
-  expand inside sase blocks. Everything ships through bob plugins sync with chezmoi
-  registering bob-sase and fixing forw."
+goal: 'Obsidian understands the Zone 3 sase block Bob CLI now writes: plugin twins
+  agree with bob-cli on fence ownership and placement, a new bob-sase plugin gives
+  sase blocks resident sase lsp highlighting, completion, diagnostics, hover and a
+  compact at-rest recipe card (lexical fallback on mobile), #agent renders as a violet
+  capsule, Task Card Delegate edits recipes without clobbering them, and Snipstop
+  sase-scope snippets expand inside sase blocks. Everything ships through bob plugins
+  sync with chezmoi registering bob-sase and fixing forw.'
 phases:
-  - id: fence-twins
-    title: Teach the shared requirement twins container-aware fence ownership
-    depends_on: []
-    size: medium
-    description:
-      "fence-twins: Refresh every req_instants and task_reqs vectors.json mirror from
-      landed bob-cli and port its container-aware fence scanner into the byte-identical
-      task-reqs and req-instants twins so fenced decoys never become tasks or reqs while
-      real siblings survive (RF2, RQ6, RQ29-RQ31)."
-  - id: zone3-twins
-    title: Place, tidy and set the sase block in the layout and writer twins
-    depends_on:
-      - fence-twins
-    size: medium
-    description:
-      "zone3-twins: Refresh the task_reqs layout.json and writes.json mirrors and add
-      Zone 3 SaseBlock to the block-layout, block-tidy and reqs-writers twins: slots,
-      violations, tidy moves, note homes and a lossless set-sase writer with bare fences
-      and fence lengthening (RL76-RL86, RW100-RW108)."
-  - id: anatomy-twin
-    title: Give the Ledger Tools anatomy model and marks the sase-block role
-    depends_on:
-      - fence-twins
-    size: medium
-    description:
-      "anatomy-twin: Refresh the task_anatomy mirror and teach the bob-ledger-tools
-      anatomy model the sase-block row role (TA13, TA25-TA30), then render it in anatomy
-      marks with the code-bracket stroke glyph while keeping fenced lines out of every
-      other row role."
-  - id: agent-mark
-    title: Render
-    depends_on:
-      - anatomy-twin
-    size: medium
-    description:
-      "agent-mark: Extend bob-task-tag-marks so an exact #agent on a task line renders
-      as a violet-washed capsule with the existing robot mask, legible on every lane
-      tint and faded on closed tasks, with Live Preview reveal, Reading View in-place
-      styling and the bob-cli task-tag-marks display contract updated to match."
-  - id: sase-client
-    title:
-      Scaffold bob-sase with a lazy resident sase lsp client and per-fence documents
-    depends_on:
-      - fence-twins
-    size: medium
-    description:
-      "sase-client: Create the bob-sase plugin (fragments build, docs page, settings,
-      mobile-safe loading), a lazy stdio LSP client with bounded restart, and per-fence
-      sase-block:// virtual documents with exact UTF-16 mapping. Register bob-sase in
-      chezmoi plugins.sync and deploy it."
-  - id: sase-tokens
-    title: Highlight sase blocks and show diagnostics and hover
-    depends_on:
-      - sase-client
-    size: medium
-    description:
-      "sase-tokens: Turn semantic tokens and the 18-slot project palette into CM6
-      decorations inside sase fences, add the zero-dependency lexical fallback for
-      mobile or no-sase hosts, and show diagnostics underlines and hover cards within
-      the editor performance budgets."
-  - id: sase-completion
-    title: Complete, format and quick-fix inside sase blocks
-    depends_on:
-      - sase-tokens
-    size: medium
-    description:
-      "sase-completion: Add the floating CM6 completion popover with server trigger
-      characters and Ctrl+Space, snippet tabstops and fence re-indentation, Tab/Enter
-      accept, Ctrl+N/Ctrl+P navigation, Esc/Ctrl+[ dismissal, onTypeFormatting spacer
-      collapse and codeAction quick fixes."
-  - id: sase-card
-    title: Show at-rest sase blocks as a compact recipe card
-    depends_on:
-      - sase-completion
-    size: medium
-    description:
-      "sase-card: Render Reading View and unfocused Live Preview sase blocks as the
-      inline_short recipe card: highlighted 1-6 line bodies, a folded chevron over 6
-      lines, effective project, Public, launch-gate and diagnostic badges from sase bob
-      preview, and click-to-caret mapping."
-  - id: task-card-sase
-    title: Edit and preset task recipes from Task Card Delegate
-    depends_on:
-      - zone3-twins
-    size: medium
-    description:
-      "task-card-sase: Add Edit sase block to Task Card Delegate, implement the
-      delegate_presets choice with one undoable transaction and an explicit merge
-      preview that never clobbers authored recipe text, show the current recipe in
-      Delegate, and keep g toggling #agent in Task Card Tags."
-  - id: snippets-sase
-    title: Expand sase-scope Snipstop snippets inside sase blocks
-    depends_on:
-      - sase-completion
-    size: medium
-    description:
-      "snippets-sase: Lift bob-snippets code vetoes only inside direct-child sase
-      payloads, load a cached --scope sase snapshot there with #{project} bound from the
-      leading +project or bob-sase, yield Tab to the sase completion popover, and fix
-      forw in chezmoi so all 17 sase snippets expand."
+- id: fence-twins
+  title: Teach the shared requirement twins container-aware fence ownership
+  depends_on: []
+  size: medium
+  description: 'fence-twins: Refresh every req_instants and task_reqs vectors.json
+    mirror from landed bob-cli and port its container-aware fence scanner into the
+    byte-identical task-reqs and req-instants twins so fenced decoys never become
+    tasks or reqs while real siblings survive (RF2, RQ6, RQ29-RQ31).'
+- id: zone3-twins
+  title: Place, tidy and set the sase block in the layout and writer twins
+  depends_on:
+  - fence-twins
+  size: medium
+  description: 'zone3-twins: Refresh the task_reqs layout.json and writes.json mirrors
+    and add Zone 3 SaseBlock to the block-layout, block-tidy and reqs-writers twins:
+    slots, violations, tidy moves, note homes and a lossless set-sase writer with
+    bare fences and fence lengthening (RL76-RL86, RW100-RW108).'
+- id: anatomy-twin
+  title: Give the Ledger Tools anatomy model and marks the sase-block role
+  depends_on:
+  - fence-twins
+  size: medium
+  description: 'anatomy-twin: Refresh the task_anatomy mirror and teach the bob-ledger-tools
+    anatomy model the sase-block row role (TA13, TA25-TA30), then render it in anatomy
+    marks with the code-bracket stroke glyph while keeping fenced lines out of every
+    other row role.'
+- id: agent-mark
+  title: Render
+  depends_on:
+  - anatomy-twin
+  size: medium
+  description: 'agent-mark: Extend bob-task-tag-marks so an exact #agent on a task
+    line renders as a violet-washed capsule with the existing robot mask, legible
+    on every lane tint and faded on closed tasks, with Live Preview reveal, Reading
+    View in-place styling and the bob-cli task-tag-marks display contract updated
+    to match.'
+- id: sase-client
+  title: Scaffold bob-sase with a lazy resident sase lsp client and per-fence documents
+  depends_on:
+  - fence-twins
+  size: medium
+  description: 'sase-client: Create the bob-sase plugin (fragments build, docs page,
+    settings, mobile-safe loading), a lazy stdio LSP client with bounded restart,
+    and per-fence sase-block:// virtual documents with exact UTF-16 mapping. Register
+    bob-sase in chezmoi plugins.sync and deploy it.'
+- id: sase-tokens
+  title: Highlight sase blocks and show diagnostics and hover
+  depends_on:
+  - sase-client
+  size: medium
+  description: 'sase-tokens: Turn semantic tokens and the 18-slot project palette
+    into CM6 decorations inside sase fences, add the zero-dependency lexical fallback
+    for mobile or no-sase hosts, and show diagnostics underlines and hover cards within
+    the editor performance budgets.'
+- id: sase-completion
+  title: Complete, format and quick-fix inside sase blocks
+  depends_on:
+  - sase-tokens
+  size: medium
+  description: 'sase-completion: Add the floating CM6 completion popover with server
+    trigger characters and Ctrl+Space, snippet tabstops and fence re-indentation,
+    Tab/Enter accept, Ctrl+N/Ctrl+P navigation, Esc/Ctrl+[ dismissal, onTypeFormatting
+    spacer collapse and codeAction quick fixes.'
+- id: sase-card
+  title: Show at-rest sase blocks as a compact recipe card
+  depends_on:
+  - sase-completion
+  size: medium
+  description: 'sase-card: Render Reading View and unfocused Live Preview sase blocks
+    as the inline_short recipe card: highlighted 1-6 line bodies, a folded chevron
+    over 6 lines, effective project, Public, launch-gate and diagnostic badges from
+    sase bob preview, and click-to-caret mapping.'
+- id: task-card-sase
+  title: Edit and preset task recipes from Task Card Delegate
+  depends_on:
+  - zone3-twins
+  size: medium
+  description: 'task-card-sase: Add Edit sase block to Task Card Delegate, implement
+    the delegate_presets choice with one undoable transaction and an explicit merge
+    preview that never clobbers authored recipe text, show the current recipe in Delegate,
+    and keep g toggling #agent in Task Card Tags.'
+- id: snippets-sase
+  title: Expand sase-scope Snipstop snippets inside sase blocks
+  depends_on:
+  - sase-completion
+  size: medium
+  description: 'snippets-sase: Lift bob-snippets code vetoes only inside direct-child
+    sase payloads, load a cached --scope sase snapshot there with #{project} bound
+    from the leading +project or bob-sase, yield Tab to the sase completion popover,
+    and fix forw in chezmoi so all 17 sase snippets expand.'
 decisions:
   delegate_presets:
-    ask:
-      "Should Delegate's Plan and Research presets arm #agent with a Zone 3 recipe
-      instead of legacy tags?"
+    ask: 'Should Delegate''s Plan and Research presets arm #agent with a Zone 3 recipe
+      instead of legacy tags?'
     choices:
-      block_recipes:
-        "Plan and Research write #agent plus a #plan or #research_swarm recipe; no new
-        legacy tags"
-      legacy_until_retire:
-        "Recipe-less tasks keep legacy tags; only tasks with a block get #agent plus a
-        merged recipe"
+      block_recipes: 'Plan and Research write #agent plus a #plan or #research_swarm
+        recipe; no new legacy tags'
+      legacy_until_retire: 'Recipe-less tasks keep legacy tags; only tasks with a
+        block get #agent plus a merged recipe'
     default: block_recipes
-    why:
-      The bridge refuses a legacy tag beside a block, and one write path shrinks the
-      Phase 5 migration.
+    why: The bridge refuses a legacy tag beside a block, and one write path shrinks
+      the Phase 5 migration.
     answer: block_recipes
 proposed_by: bbugyi200.athena.dev-z.4
 proposed_with: claude/opus
@@ -133,12 +118,12 @@ parent_bead: dev-z.4
 decided_by: auto
 create_time: 2026-12-20 14:19:10
 status: wip
+bead_id: dev-z.4.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/obsidian_sase_surfaces.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/obsidian_sase_surfaces.md)
-- **PARENT:**
-  [202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_macro_code_blocks.md)
+- **PROMPT:** [prompts/202612/obsidian_sase_surfaces.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/obsidian_sase_surfaces.md)
+- **PARENT:** [202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_macro_code_blocks.md)
+- **BEAD:** [dev-z.4.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-z/dev-z.4.1.md)
 
 # Task-owned sase blocks in Obsidian
 
