@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "delegate_presets",
+      "kind": "choice",
+      "ask": "Should Delegate's Plan and Research presets arm #agent with a Zone 3 recipe instead of legacy tags?",
+      "why": "The bridge refuses a legacy tag beside a block, and one write path shrinks the Phase 5 migration.",
+      "choices": [
+        {
+          "key": "block_recipes",
+          "label": "Plan and Research write #agent plus a #plan or #research_swarm recipe; no new legacy tags"
+        },
+        {
+          "key": "legacy_until_retire",
+          "label": "Recipe-less tasks keep legacy tags; only tasks with a block get #agent plus a merged recipe"
+        }
+      ],
+      "default": "block_recipes",
+      "effective_default": "block_recipes",
+      "requested_verified": false
+    }
+  ]
+}
