@@ -1,82 +1,74 @@
 ---
 tier: epic
-title:
-  sase-bob sase_block reader, static exposure checks, $(...) gate, and dual-read rollout
-goal:
-  "Deliver Phase 3 (dev-z.3) in sase-bob so BobClient reads v2 sase_block requests
+title: sase-bob sase_block reader, static exposure checks, $(...) gate, and dual-read
+  rollout
+goal: 'Deliver Phase 3 (dev-z.3) in sase-bob so BobClient reads v2 sase_block requests
   fail-closed, static analysis resolves +project overrides and dynamic output stores
-  before qualify_exposure, $(...) blocks require explicit human gate confirmation even
-  under approved launch authority, launch admission verifies exact block digests, and
-  legacy #agent_plan/#agent_research tags keep working as deprecated dual-read
-  fallbacks."
+  before qualify_exposure, $(...) blocks require explicit human gate confirmation
+  even under approved launch authority, launch admission verifies exact block digests,
+  and legacy #agent_plan/#agent_research tags keep working as deprecated dual-read
+  fallbacks.'
 phases:
-  - id: sase-bob-contracts-and-schema
-    title:
-      Upgrade BobClient v2 requests, SaseBlock models, bob bead fields, and analyzer
-      adapter
-    size: medium
-    depends_on: []
-    description:
-      'sase-bob-contracts-and-schema: Upgrade BobClient CONTRACTS["agents requests"] to
-      accept schema versions (1, 2) with fail-closed validation on v2 sase_block fields
-      and unsupported versions, add SaseBlock/SaseBlockDiagnostic models with exact
-      sha256 verification, add optional sase_block and sase_block_digest data fields on
-      bob task_type_spec and bob_task_fields, add the lazy sase.macro.sase_block adapter
-      and capability check in sase_api.py and health.py, and update fixtures and unit
-      tests.'
-  - id: sase-bob-static-analysis-and-routing
-    title:
-      Add sase_block static analysis, +project override, dynamic stores, and exposure
-      checks
-    size: medium
-    depends_on:
-      - sase-bob-contracts-and-schema
-    description:
-      "sase-bob-static-analysis-and-routing: Add bob_sase.sase_block two-pass static
-      analysis over analyze_sase_block before qualify_exposure, enforce dual-read
-      exclusivity against #agent_plan/#agent_research, fail closed on invalid blocks or
-      unknown/disabled/multi +project overrides, generalize VisibilityResolver for
-      dynamic output_stores tuples, wire derived mode/size/stores/cmdsub flags through
-      scan, intake, commands (scan/preview), and claim, and add full unit test coverage."
-  - id: sase-bob-draft-gate-and-admission
-    title:
-      Persist sase_block on beads, gate $(...) confirmation, and verify digests at
-      launch
-    size: medium
-    depends_on:
-      - sase-bob-static-analysis-and-routing
-    description:
-      "sase-bob-draft-gate-and-admission: Add dispatch ledger v10 columns
-      (sase_block_digest, requires_cmdsub_gate, bead_size), persist sase_block and
-      sase_block_digest on drafted/redo bob beads with derived size and research_linker,
-      enforce command_substitution_policy = gate_confirm by routing $(...) blocks
-      through individual human launch gates with a role:preview raw-block resource even
-      under approved launch authority, verify exact vault and bead block digests at both
-      gate launch and approved-launch grant admission, and verify harvest privacy."
-  - id: sase-bob-e2e-privacy-and-docs
-    title:
-      Add real-binary E2E and privacy proofs for sase_block dispatch and update docs
-    size: medium
-    depends_on:
-      - sase-bob-draft-gate-and-admission
-    description:
-      "sase-bob-e2e-privacy-and-docs: Update e2e/privacy.py for v2 sase_block envelopes,
-      add real-bob and real-sase E2E tests covering modifier/plan/research_swarm
-      sase_blocks, +project private-to-public refusal, malformed blocks, $(...) gate
-      confirmation, post-approval edit race refusal, and dual-read fallbacks, run both
-      sase tool run check and debug-bob just e2e, and update docs/bob-contracts.md,
-      docs/dispatch.md, and docs/commands.md."
+- id: sase-bob-contracts-and-schema
+  title: Upgrade BobClient v2 requests, SaseBlock models, bob bead fields, and analyzer
+    adapter
+  size: medium
+  depends_on: []
+  description: 'sase-bob-contracts-and-schema: Upgrade BobClient CONTRACTS["agents
+    requests"] to accept schema versions (1, 2) with fail-closed validation on v2
+    sase_block fields and unsupported versions, add SaseBlock/SaseBlockDiagnostic
+    models with exact sha256 verification, add optional sase_block and sase_block_digest
+    data fields on bob task_type_spec and bob_task_fields, add the lazy sase.macro.sase_block
+    adapter and capability check in sase_api.py and health.py, and update fixtures
+    and unit tests.'
+- id: sase-bob-static-analysis-and-routing
+  title: Add sase_block static analysis, +project override, dynamic stores, and exposure
+    checks
+  size: medium
+  depends_on:
+  - sase-bob-contracts-and-schema
+  description: 'sase-bob-static-analysis-and-routing: Add bob_sase.sase_block two-pass
+    static analysis over analyze_sase_block before qualify_exposure, enforce dual-read
+    exclusivity against #agent_plan/#agent_research, fail closed on invalid blocks
+    or unknown/disabled/multi +project overrides, generalize VisibilityResolver for
+    dynamic output_stores tuples, wire derived mode/size/stores/cmdsub flags through
+    scan, intake, commands (scan/preview), and claim, and add full unit test coverage.'
+- id: sase-bob-draft-gate-and-admission
+  title: Persist sase_block on beads, gate $(...) confirmation, and verify digests
+    at launch
+  size: medium
+  depends_on:
+  - sase-bob-static-analysis-and-routing
+  description: 'sase-bob-draft-gate-and-admission: Add dispatch ledger v10 columns
+    (sase_block_digest, requires_cmdsub_gate, bead_size), persist sase_block and sase_block_digest
+    on drafted/redo bob beads with derived size and research_linker, enforce command_substitution_policy
+    = gate_confirm by routing $(...) blocks through individual human launch gates
+    with a role:preview raw-block resource even under approved launch authority, verify
+    exact vault and bead block digests at both gate launch and approved-launch grant
+    admission, and verify harvest privacy.'
+- id: sase-bob-e2e-privacy-and-docs
+  title: Add real-binary E2E and privacy proofs for sase_block dispatch and update
+    docs
+  size: medium
+  depends_on:
+  - sase-bob-draft-gate-and-admission
+  description: 'sase-bob-e2e-privacy-and-docs: Update e2e/privacy.py for v2 sase_block
+    envelopes, add real-bob and real-sase E2E tests covering modifier/plan/research_swarm
+    sase_blocks, +project private-to-public refusal, malformed blocks, $(...) gate
+    confirmation, post-approval edit race refusal, and dual-read fallbacks, run both
+    sase tool run check and debug-bob just e2e, and update docs/bob-contracts.md,
+    docs/dispatch.md, and docs/commands.md.'
 proposed_by: bbugyi200.athena.dev-z.3
 proposed_with: agy/gemini-4-neon-high
 parent_bead: dev-z.3
 create_time: 2026-12-20 06:52:53
 status: wip
+bead_id: dev-z.3.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/sase_bob_bridge.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/sase_bob_bridge.md)
-- **PARENT:**
-  [202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_macro_code_blocks.md)
+- **PROMPT:** [prompts/202612/sase_bob_bridge.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/sase_bob_bridge.md)
+- **PARENT:** [202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_macro_code_blocks.md)
+- **BEAD:** [dev-z.3.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-z/dev-z.3.1.md)
 
 # Epic Plan: `sase-bob` Bridge for Task-Owned `sase` Blocks (`dev-z.3`)
 
