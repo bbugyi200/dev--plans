@@ -1,121 +1,107 @@
 ---
 tier: epic
 title: Author and edit task sase blocks from Bob Mac Capture
-goal:
-  "Bob Mac Capture understands capture grammar 52: it decodes Bob's opaque sase payload
-  spans and existing-block previews, runs one lazy resident sase lsp peer for
-  highlighting, diagnostics and completion inside payloads, preloads, promotes and diffs
-  a task's Zone 3 sase block, and expands sase-scope Snipstop snippets inside payloads,
-  all inside the frozen capture latency budgets and verified by exact-SHA macOS CI."
+goal: 'Bob Mac Capture understands capture grammar 52: it decodes Bob''s opaque sase
+  payload spans and existing-block previews, runs one lazy resident sase lsp peer
+  for highlighting, diagnostics and completion inside payloads, preloads, promotes
+  and diffs a task''s Zone 3 sase block, and expands sase-scope Snipstop snippets
+  inside payloads, all inside the frozen capture latency budgets and verified by exact-SHA
+  macOS CI.'
 phases:
-  - id: grammar-contract
-    title: Gate grammar 52 and decode Bob's sase payload spans and existing-block fields
-    size: medium
-    depends_on: []
-    description:
-      "grammar-contract: Add CaptureGrammarGate.saseBlockRevision = 52, decode
-      sase_payload_source spans plus existing_sase_block and inferred_route, add a pure
-      payload model that rebuilds each item's dedented recipe and maps draft UTF-16
-      offsets to LSP positions, give payloads a quiet recipe tint without vetoing
-      snippets, and record grammar-52 fixtures."
-  - id: lsp-transport
-    title:
-      Portable resident sase lsp client, virtual documents, typed decoders, and bench
-      tool
-    size: medium
-    depends_on: []
-    description:
-      "lsp-transport: Add a Foundation-only CaptureCore sase executable resolver and
-      resident stdio JSON-RPC sase lsp client (lazy initialize, bounded restart, clean
-      shutdown), sase-block:// virtual documents with invalid_virtual_project fallback,
-      typed token, completion, hover and diagnostic decoders, an LSP snippet parser, a
-      fake-server harness, and a capture-sase-lsp-bench tool."
-  - id: lsp-paint
-    title:
-      Paint semantic tokens and diagnostics over sase payloads in the capture editor
-    size: medium
-    depends_on:
-      - grammar-contract
-      - lsp-transport
-    description:
-      "lsp-paint: Add a main-actor SaseLspStore that starts sase lsp on the first
-      grammar-52 payload span, syncs one virtual document per payload item on its own
-      latest-wins lane, paints semantic tokens with the 18-hue project palette, shows
-      diagnostics, binds the project per lsp_project_context, adds Settings and
-      signposts, and proves zero cost on payload-free drafts."
-  - id: lsp-completion
-    title: Serve sase lsp completion rows in the Capture menu inside payloads
-    size: medium
-    depends_on:
-      - lsp-paint
-    description:
-      "lsp-completion: Request sase lsp completion on server trigger characters and
-      continued typing inside payloads, show rows with resolved docs in the Capture
-      menu, accept with Tab/Return (textEdit, snippet tabstops, fence re-indent,
-      single-line filter on %sase: tails), navigate with Ctrl-N/P and arrows, dismiss
-      with Esc/Ctrl-[, and bench the menu lane."
-  - id: preload-diff
-    title: Preload, promote, and diff a task's sase block from Capture
-    size: medium
-    depends_on:
-      - lsp-paint
-    description:
-      "preload-diff: Show a resolved @route+id target's existing highlighted sase block
-      with a quiet preload hint, preload it with the preload_key shortcut or Tab on an
-      empty %sase: tail, promote %sase: to a child fence on Shift-Return, and render
-      exact Zone 3 before/after rows in BlockDiffCard, including %sase! clears."
-  - id: snippets-sase
-    title: Expand sase-scope Snipstop snippets inside sase payloads
-    size: medium
-    depends_on:
-      - lsp-completion
-    description:
-      "snippets-sase: Load a cached snipstop export --scope sase snapshot, lift the code
-      and span vetoes only inside sase payload spans, expand single-line entries on
-      %sase: tails and multiline entries inside fences with structural re-indent, bind
-      #{project} through sase lsp or keep it quarantined, and yield Tab to an open sase
-      menu."
-  - id: guide-acceptance
-    title: SASE recipes guide, docs reconciliation, and final reference-Mac latency A/B
-    size: small
-    depends_on:
-      - preload-diff
-      - snippets-sase
-    description:
-      "guide-acceptance: Write the SASE recipes guide page and nav entry, reconcile
-      keyboard, previews, settings, protocol, diagnostics and architecture docs across
-      all phases, and run the final reference-Mac latency A/B from base 44d257aa
-      covering bob lanes, the sase lsp lane, and zero overhead on payload-free drafts."
+- id: grammar-contract
+  title: Gate grammar 52 and decode Bob's sase payload spans and existing-block fields
+  size: medium
+  depends_on: []
+  description: 'grammar-contract: Add CaptureGrammarGate.saseBlockRevision = 52, decode
+    sase_payload_source spans plus existing_sase_block and inferred_route, add a pure
+    payload model that rebuilds each item''s dedented recipe and maps draft UTF-16
+    offsets to LSP positions, give payloads a quiet recipe tint without vetoing snippets,
+    and record grammar-52 fixtures.'
+- id: lsp-transport
+  title: Portable resident sase lsp client, virtual documents, typed decoders, and
+    bench tool
+  size: medium
+  depends_on: []
+  description: 'lsp-transport: Add a Foundation-only CaptureCore sase executable resolver
+    and resident stdio JSON-RPC sase lsp client (lazy initialize, bounded restart,
+    clean shutdown), sase-block:// virtual documents with invalid_virtual_project
+    fallback, typed token, completion, hover and diagnostic decoders, an LSP snippet
+    parser, a fake-server harness, and a capture-sase-lsp-bench tool.'
+- id: lsp-paint
+  title: Paint semantic tokens and diagnostics over sase payloads in the capture editor
+  size: medium
+  depends_on:
+  - grammar-contract
+  - lsp-transport
+  description: 'lsp-paint: Add a main-actor SaseLspStore that starts sase lsp on the
+    first grammar-52 payload span, syncs one virtual document per payload item on
+    its own latest-wins lane, paints semantic tokens with the 18-hue project palette,
+    shows diagnostics, binds the project per lsp_project_context, adds Settings and
+    signposts, and proves zero cost on payload-free drafts.'
+- id: lsp-completion
+  title: Serve sase lsp completion rows in the Capture menu inside payloads
+  size: medium
+  depends_on:
+  - lsp-paint
+  description: 'lsp-completion: Request sase lsp completion on server trigger characters
+    and continued typing inside payloads, show rows with resolved docs in the Capture
+    menu, accept with Tab/Return (textEdit, snippet tabstops, fence re-indent, single-line
+    filter on %sase: tails), navigate with Ctrl-N/P and arrows, dismiss with Esc/Ctrl-[,
+    and bench the menu lane.'
+- id: preload-diff
+  title: Preload, promote, and diff a task's sase block from Capture
+  size: medium
+  depends_on:
+  - lsp-paint
+  description: 'preload-diff: Show a resolved @route+id target''s existing highlighted
+    sase block with a quiet preload hint, preload it with the preload_key shortcut
+    or Tab on an empty %sase: tail, promote %sase: to a child fence on Shift-Return,
+    and render exact Zone 3 before/after rows in BlockDiffCard, including %sase! clears.'
+- id: snippets-sase
+  title: Expand sase-scope Snipstop snippets inside sase payloads
+  size: medium
+  depends_on:
+  - lsp-completion
+  description: 'snippets-sase: Load a cached snipstop export --scope sase snapshot,
+    lift the code and span vetoes only inside sase payload spans, expand single-line
+    entries on %sase: tails and multiline entries inside fences with structural re-indent,
+    bind #{project} through sase lsp or keep it quarantined, and yield Tab to an open
+    sase menu.'
+- id: guide-acceptance
+  title: SASE recipes guide, docs reconciliation, and final reference-Mac latency
+    A/B
+  size: small
+  depends_on:
+  - preload-diff
+  - snippets-sase
+  description: 'guide-acceptance: Write the SASE recipes guide page and nav entry,
+    reconcile keyboard, previews, settings, protocol, diagnostics and architecture
+    docs across all phases, and run the final reference-Mac latency A/B from base
+    44d257aa covering bob lanes, the sase lsp lane, and zero overhead on payload-free
+    drafts.'
 decisions:
   lsp_project_context:
-    ask:
-      How should Capture pick the sase lsp project context for an existing @route+id
+    ask: How should Capture pick the sase lsp project context for an existing @route+id
       target?
     choices:
-      preview_backfill:
-        Probe the route now, then reopen with a cached background sase bob preview
-        route.project
-      route_probe:
-        Probe the route only; parent-note or override routes stay unbound until a
-        leading +project
+      preview_backfill: Probe the route now, then reopen with a cached background
+        sase bob preview route.project
+      route_probe: Probe the route only; parent-note or override routes stay unbound
+        until a leading +project
     default: preview_backfill
-    why:
-      Matches sase-bob dispatch and Obsidian bob-sase; the 5-7 s spawn stays off
+    why: Matches sase-bob dispatch and Obsidian bob-sase; the 5-7 s spawn stays off
       keystroke lanes.
     answer: preview_backfill
   preload_key:
     ask: Which shortcut should preload a target's existing sase block into the draft?
     choices:
-      shift_cmd_e:
-        Shift-Command-E preloads; Command-E keeps opening Event notes from every draft
-        as documented
-      cmd_e_on_target:
-        Command-E preloads on a target with a recipe; Event notes keep Command-E
-        elsewhere
+      shift_cmd_e: Shift-Command-E preloads; Command-E keeps opening Event notes from
+        every draft as documented
+      cmd_e_on_target: Command-E preloads on a target with a recipe; Event notes keep
+        Command-E elsewhere
     default: shift_cmd_e
-    why:
-      Command-E is documented to open Event notes from any draft; a key should not flip
-      by draft text.
+    why: Command-E is documented to open Event notes from any draft; a key should
+      not flip by draft text.
     answer: shift_cmd_e
 proposed_by: bbugyi200.athena.dev-z.5
 proposed_with: claude/opus
@@ -123,12 +109,12 @@ parent_bead: dev-z.5
 decided_by: auto
 create_time: 2026-12-20 14:36:00
 status: wip
+bead_id: dev-z.5.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/mac_capture_sase_blocks.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/mac_capture_sase_blocks.md)
-- **PARENT:**
-  [202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_macro_code_blocks.md)
+- **PROMPT:** [prompts/202612/mac_capture_sase_blocks.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/mac_capture_sase_blocks.md)
+- **PARENT:** [202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_macro_code_blocks.md)
+- **BEAD:** [dev-z.5.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-z/dev-z.5.1.md)
 
 # Author and edit task `sase` blocks from Bob Mac Capture
 
