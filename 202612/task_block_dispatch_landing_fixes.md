@@ -1,55 +1,48 @@
 ---
 tier: epic
-title:
-  Fix block-scan, block-analysis and host-compile gaps left by the task block dispatch
-  epic
-goal:
-  Make the landed SASE block analyzer, LSP and bead-work compiler agree with the macro
-  grammar, never panic, use core task_dispatch validation, and refuse every rendered
-  change to approved launch controls.
+title: Fix block-scan, block-analysis and host-compile gaps left by the task block
+  dispatch epic
+goal: Make the landed SASE block analyzer, LSP and bead-work compiler agree with the
+  macro grammar, never panic, use core task_dispatch validation, and refuse every
+  rendered change to approved launch controls.
 parent_bead: dev-z.1.1
 phases:
-  - id: core-fixes
-    title:
-      Fix block scan payloads, call validation and override diagnostics in sase-core
-    size: medium
-    depends_on: []
-    description:
-      "core-fixes: Make parse_tag_at check for its + precondition, validate block calls
-      with their : and :: payloads, require #bob to resolve, flag repeated leading
-      overrides, and expose validate_task_dispatch through PyO3, with Rust, LSP and
-      binding tests."
-  - id: host-dispatch
-    title: Re-pin sase to the fixed core and validate task_dispatch through it
-    size: medium
-    depends_on:
-      - core-fixes
-    description:
-      "host-dispatch: Ratchet sase-core-revision.txt past core-fixes, replace the Python
-      task_dispatch validator with a thin adapter over the core binding, fix invalid
-      fixtures, add loader-level plugin, override and absence tests, and extend
-      jinja_assist scope typing and catalog parity for bead_id."
-  - id: host-block-compile
-    title:
-      Align bead-work block compilation with the analyzer and lock rendered controls
-    size: medium
-    depends_on:
-      - host-dispatch
-    description:
-      "host-block-compile: Bind worker framing as the bead argument, reconcile analyzer
-      and macro-grammar call extents in the swarm and single-worker paths, reject
-      rendered directive changes, add the plan's literal example and preservation tests,
-      and rerun the host and plugin checks."
+- id: core-fixes
+  title: Fix block scan payloads, call validation and override diagnostics in sase-core
+  size: medium
+  depends_on: []
+  description: 'core-fixes: Make parse_tag_at check for its + precondition, validate
+    block calls with their : and :: payloads, require #bob to resolve, flag repeated
+    leading overrides, and expose validate_task_dispatch through PyO3, with Rust,
+    LSP and binding tests.'
+- id: host-dispatch
+  title: Re-pin sase to the fixed core and validate task_dispatch through it
+  size: medium
+  depends_on:
+  - core-fixes
+  description: 'host-dispatch: Ratchet sase-core-revision.txt past core-fixes, replace
+    the Python task_dispatch validator with a thin adapter over the core binding,
+    fix invalid fixtures, add loader-level plugin, override and absence tests, and
+    extend jinja_assist scope typing and catalog parity for bead_id.'
+- id: host-block-compile
+  title: Align bead-work block compilation with the analyzer and lock rendered controls
+  size: medium
+  depends_on:
+  - host-dispatch
+  description: 'host-block-compile: Bind worker framing as the bead argument, reconcile
+    analyzer and macro-grammar call extents in the swarm and single-worker paths,
+    reject rendered directive changes, add the plan''s literal example and preservation
+    tests, and rerun the host and plugin checks.'
 proposed_by: bbugyi200.athena.dev-z.1.1.land
 proposed_with: claude/opus
 create_time: 2026-12-19 21:50:50
 status: wip
+bead_id: dev-z.1.1.11
 ---
 
-- **PROMPT:**
-  [prompts/202612/task_block_dispatch_landing_fixes.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/task_block_dispatch_landing_fixes.md)
-- **PARENT:**
-  [202612/task_block_dispatch.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/task_block_dispatch.md)
+- **PROMPT:** [prompts/202612/task_block_dispatch_landing_fixes.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/task_block_dispatch_landing_fixes.md)
+- **PARENT:** [202612/task_block_dispatch.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/task_block_dispatch.md)
+- **BEAD:** [dev-z.1.1.11](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-z/dev-z.1.1.11.md)
 
 # Fix block-scan, block-analysis and host-compile gaps left by the task block dispatch epic
 
