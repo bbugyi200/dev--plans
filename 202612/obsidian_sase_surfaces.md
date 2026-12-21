@@ -117,7 +117,7 @@ proposed_with: claude/opus
 parent_bead: dev-z.4
 decided_by: auto
 create_time: 2026-12-20 14:19:10
-status: wip
+status: done
 bead_id: dev-z.4.1
 ---
 

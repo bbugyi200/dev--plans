@@ -29,7 +29,7 @@ proposed_with: claude/opus
 bead: dev-z.4.1
 decided_by: auto
 create_time: 2026-12-20 18:10:31
-status: wip
+status: done
 ---
 
 - **PARENT:**
