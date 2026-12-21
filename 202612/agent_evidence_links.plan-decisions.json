@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "pinned_links",
+      "kind": "toggle",
+      "ask": "Pin each verified document link to the commit where it was verified, instead of blob/HEAD?",
+      "why": "Reports move right after they are cited (F8), so HEAD links die; a pin keeps working (R5).",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "cross_project",
+      "kind": "toggle",
+      "ask": "Link a ref absent from the run's project when it is a unique hit in one other hosted project?",
+      "why": "3 of 7 sampled refs live in another project (F3); requiring a unique hosted hit prevents guessing.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "suffix_form",
+      "kind": "choice",
+      "ask": "How should a resolved evidence item render in the note?",
+      "why": "One rule covers refs and free text, a Vim yank never navigates, and the label stays honest.",
+      "choices": [
+        {
+          "key": "suffix",
+          "label": "Agent text first, then one renderer-owned link suffix; free text works too"
+        },
+        {
+          "key": "label",
+          "label": "The ref span itself becomes the link; only whole-ref items can link"
+        }
+      ],
+      "default": "suffix",
+      "effective_default": "suffix",
+      "requested_verified": false
+    },
+    {
+      "id": "backfill",
+      "kind": "toggle",
+      "ask": "Give Bryan a one-time dry-run-first relink backfill of existing agent notes in rollout?",
+      "why": "Only 7 notes carry evidence and relink is idempotent; Bryan runs the live write himself.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "link_hosts",
+      "kind": "toggle",
+      "ask": "Restrict stored evidence links to github.com by default, extensible through bob config?",
+      "why": "Every hosted SASE store is on GitHub; a resolver bug then yields text, not an arbitrary link.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
