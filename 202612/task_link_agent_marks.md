@@ -69,7 +69,7 @@ parent_bead: dev-1d
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 13:40:08
-status: wip
+status: done
 bead_id: dev-1d.1
 ---
 
