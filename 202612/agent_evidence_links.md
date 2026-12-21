@@ -1,108 +1,95 @@
 ---
 tier: epic
 title: Host-resolved links for agent evidence in Bob notes (v1)
-goal:
-  Every SASE reference or commit in an agent note's Evidence list that the dispatch host
-  can verify becomes a plain Markdown link stored in the note's bytes, so it is
-  clickable in Live Preview and Reading view, with plugins off, and on every synced
-  machine. Every other item keeps the agent's exact text and gets an honest status. A
-  relink command backfills and repairs old notes.
+goal: Every SASE reference or commit in an agent note's Evidence list that the dispatch
+  host can verify becomes a plain Markdown link stored in the note's bytes, so it
+  is clickable in Live Preview and Reading view, with plugins off, and on every synced
+  machine. Every other item keeps the agent's exact text and gets an honest status.
+  A relink command backfills and repairs old notes.
 phases:
-  - id: resolve-cli
-    title: Read-only `sase artifact resolve` batch command (sase)
-    depends_on: []
-    size: medium
-    description:
-      "resolve-cli: add `sase artifact resolve -p <project> -j -- <item>...`, which
-      turns evidence strings into verified, commit-pinned GitHub URLs with a per-item
-      status (linked, linked_other, unverified, missing, local_only, text), checking a
-      fetched remote. It never creates clones and never reads artifact bodies."
-  - id: note-links
-    title: Renderer-owned evidence links in agent notes (bob-cli)
-    depends_on: []
-    size: medium
-    description:
-      "note-links: `--evidence-json` items may be {text, link} objects. bob checks the
-      URL against a policy and appends one renderer-owned suffix after the inert text.
-      The parser strips the suffix, `show -f json` adds evidence_links[], every writer
-      keeps the links, and a new links-only `bob agents relink` verb rewrites them."
-  - id: harvest-links
-    title: Enrich evidence at harvest and record time (sase-bob)
-    depends_on:
-      - resolve-cli
-      - note-links
-    size: medium
-    description:
-      "harvest-links: before every evidence write (dispatch harvest, the #bob macro
-      post-step, sase bob bind/refresh, and harvest's bind refresh), call `sase artifact
-      resolve` with the run's project key and send {text, link} objects. Fail open to
-      today's plain strings on any error, timeout, old sase, or old bob."
-  - id: relink
-    title: sase bob evidence relink for backfill and repair (sase-bob)
-    depends_on:
-      - harvest-links
-    size: small
-    description:
-      "relink: add `sase bob evidence relink (-a STEM | -A) [-n] [-j]`. It re-resolves
-      stored evidence through the harvest-links helper and rewrites only link suffixes,
-      through `bob agents relink` with expect guards. It is idempotent, and --dry-run
-      shows the diff."
-  - id: rollout
-    title: Install gate, research links, and Bryan's check list (dev + docs)
-    depends_on:
-      - relink
-    size: small
-    description:
-      "rollout: propose the human-only sase and sase-bob reinstalls through /sase_gate,
-      and add the public research links that public_research_links.md requires (index
-      row plus contextual links in the bob-cli and sase-bob docs). Hand Bryan the
-      backfill and Obsidian check commands."
+- id: resolve-cli
+  title: Read-only `sase artifact resolve` batch command (sase)
+  depends_on: []
+  size: medium
+  description: 'resolve-cli: add `sase artifact resolve -p <project> -j -- <item>...`,
+    which turns evidence strings into verified, commit-pinned GitHub URLs with a per-item
+    status (linked, linked_other, unverified, missing, local_only, text), checking
+    a fetched remote. It never creates clones and never reads artifact bodies.'
+- id: note-links
+  title: Renderer-owned evidence links in agent notes (bob-cli)
+  depends_on: []
+  size: medium
+  description: 'note-links: `--evidence-json` items may be {text, link} objects. bob
+    checks the URL against a policy and appends one renderer-owned suffix after the
+    inert text. The parser strips the suffix, `show -f json` adds evidence_links[],
+    every writer keeps the links, and a new links-only `bob agents relink` verb rewrites
+    them.'
+- id: harvest-links
+  title: Enrich evidence at harvest and record time (sase-bob)
+  depends_on:
+  - resolve-cli
+  - note-links
+  size: medium
+  description: 'harvest-links: before every evidence write (dispatch harvest, the
+    #bob macro post-step, sase bob bind/refresh, and harvest''s bind refresh), call
+    `sase artifact resolve` with the run''s project key and send {text, link} objects.
+    Fail open to today''s plain strings on any error, timeout, old sase, or old bob.'
+- id: relink
+  title: sase bob evidence relink for backfill and repair (sase-bob)
+  depends_on:
+  - harvest-links
+  size: small
+  description: 'relink: add `sase bob evidence relink (-a STEM | -A) [-n] [-j]`. It
+    re-resolves stored evidence through the harvest-links helper and rewrites only
+    link suffixes, through `bob agents relink` with expect guards. It is idempotent,
+    and --dry-run shows the diff.'
+- id: rollout
+  title: Install gate, research links, and Bryan's check list (dev + docs)
+  depends_on:
+  - relink
+  size: small
+  description: 'rollout: propose the human-only sase and sase-bob reinstalls through
+    /sase_gate, and add the public research links that public_research_links.md requires
+    (index row plus contextual links in the bob-cli and sase-bob docs). Hand Bryan
+    the backfill and Obsidian check commands.'
 decisions:
   pinned_links:
-    ask:
-      Pin each verified document link to the commit where it was verified, instead of
-      blob/HEAD?
+    ask: Pin each verified document link to the commit where it was verified, instead
+      of blob/HEAD?
     default: true
-    why:
-      Reports move right after they are cited (F8), so HEAD links die; a pin keeps
+    why: Reports move right after they are cited (F8), so HEAD links die; a pin keeps
       working (R5).
     answer: true
   cross_project:
-    ask:
-      Link a ref absent from the run's project when it is a unique hit in one other
+    ask: Link a ref absent from the run's project when it is a unique hit in one other
       hosted project?
     default: true
-    why:
-      3 of 7 sampled refs live in another project (F3); requiring a unique hosted hit
-      prevents guessing.
+    why: 3 of 7 sampled refs live in another project (F3); requiring a unique hosted
+      hit prevents guessing.
     answer: true
   suffix_form:
     ask: How should a resolved evidence item render in the note?
     choices:
-      suffix: Agent text first, then one renderer-owned link suffix; free text works too
+      suffix: Agent text first, then one renderer-owned link suffix; free text works
+        too
       label: The ref span itself becomes the link; only whole-ref items can link
     default: suffix
-    why:
-      One rule covers refs and free text, a Vim yank never navigates, and the label
+    why: One rule covers refs and free text, a Vim yank never navigates, and the label
       stays honest.
     answer: suffix
   backfill:
-    ask:
-      Give Bryan a one-time dry-run-first relink backfill of existing agent notes in
-      rollout?
+    ask: Give Bryan a one-time dry-run-first relink backfill of existing agent notes
+      in rollout?
     default: true
-    why:
-      Only 7 notes carry evidence and relink is idempotent; Bryan runs the live write
-      himself.
+    why: Only 7 notes carry evidence and relink is idempotent; Bryan runs the live
+      write himself.
     answer: true
   link_hosts:
-    ask:
-      Restrict stored evidence links to github.com by default, extensible through bob
-      config?
+    ask: Restrict stored evidence links to github.com by default, extensible through
+      bob config?
     default: true
-    why:
-      Every hosted SASE store is on GitHub; a resolver bug then yields text, not an
-      arbitrary link.
+    why: Every hosted SASE store is on GitHub; a resolver bug then yields text, not
+      an arbitrary link.
     answer: true
 proposed_by: bbugyi200.athena.research.dev-1c.plan
 proposed_with: claude/opus
@@ -110,10 +97,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 13:45:03
 status: wip
+bead_id: dev-1f
 ---
 
-- **PROMPT:**
-  [prompts/202612/agent_evidence_links.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/agent_evidence_links.md)
+- **PROMPT:** [prompts/202612/agent_evidence_links.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/agent_evidence_links.md)
+- **BEAD:** [dev-1f](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-1f/README.md)
 
 <!-- sase:links:start -->
 
