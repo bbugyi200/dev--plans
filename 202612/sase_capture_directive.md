@@ -1,36 +1,34 @@
 ---
 tier: epic
 title: Highlight and complete the SASE recipe directive in Bob Mac Capture
-goal:
-  "Typing %sa on an eligible task line inserts %sase: followed by one space, highlights
+goal: 'Typing %sa on an eligible task line inserts %sase: followed by one space, highlights
   the marker and leaves the caret ready for a recipe. Schedule, clear, undo and recipe
-  editing keep working."
+  editing keep working.'
 phases:
-  - id: bob
-    title: Author SASE marker spans and the safe edit in bob-cli
-    size: medium
-    depends_on: []
-    description:
-      "bob: Have Bob identify the marker and validate one shared edit for typing and
-      menu completion. Publish tested JSON examples."
-  - id: mac
-    title: Apply the edit in the Mac capture panel
-    size: medium
-    depends_on:
-      - bob
-    description:
-      "mac: Use the landed Bob responses in Mac Capture, preserve native undo and
-      type-ahead, and verify the screenshot case, recipe assist and scheduling through
-      macOS CI."
+- id: bob
+  title: Author SASE marker spans and the safe edit in bob-cli
+  size: medium
+  depends_on: []
+  description: 'bob: Have Bob identify the marker and validate one shared edit for
+    typing and menu completion. Publish tested JSON examples.'
+- id: mac
+  title: Apply the edit in the Mac capture panel
+  size: medium
+  depends_on:
+  - bob
+  description: 'mac: Use the landed Bob responses in Mac Capture, preserve native
+    undo and type-ahead, and verify the screenshot case, recipe assist and scheduling
+    through macOS CI.'
 proposed_by: bbugyi200.athena.dev-1e
 proposed_with: codex/gpt-6.3-astra
 parent_bead: dev-1e
 create_time: 2026-12-21 13:16:26
 status: wip
+bead_id: dev-1e.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/sase_capture_directive.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/sase_capture_directive.md)
+- **PROMPT:** [prompts/202612/sase_capture_directive.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/sase_capture_directive.md)
+- **BEAD:** [dev-1e.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-1e/dev-1e.1.md)
 
 # Complete and highlight the SASE recipe marker in Bob Mac Capture
 
