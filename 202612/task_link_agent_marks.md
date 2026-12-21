@@ -1,20 +1,20 @@
 ---
 tier: epic
 title: Agent marks on Bob task links
-goal: "Every Bob task link (prose links and dedicated Pomodoro ledger rows) whose task
-  has an active SASE agent shows a quiet robot-head mark with a state pip right after
-  the link. Bryan can tell at a glance whether the agent is working, waiting on him,
-  ready for review, or failed. One click on an armed mark opens that run's Agent Card.
-  Nothing is written to the vault, and links whose task has no active agent look
-  unchanged.
+goal: 'Every Bob task link (prose links and dedicated Pomodoro ledger rows) whose
+  task has an active SASE agent shows a quiet robot-head mark with a state pip right
+  after the link. Bryan can tell at a glance whether the agent is working, waiting
+  on him, ready for review, or failed. One click on an armed mark opens that run''s
+  Agent Card. Nothing is written to the vault, and links whose task has no active
+  agent look unchanged.
 
-  "
+  '
 decisions:
   ledger_rows:
     ask: Should dedicated Pomodoro ledger Task Links get the agent mark too?
     choices:
-      show:
-        Ledger rows get the mark; that is where today's planned and logged tasks live
+      show: Ledger rows get the mark; that is where today's planned and logged tasks
+        live
       skip: Limit marks to ring-eligible links and leave ledger rows unchanged
     default: show
     why: Today is read from the ledger, so that is where Bryan checks his agents
@@ -25,45 +25,44 @@ decisions:
       every_run: Every mark opens the existing Agent Card, manual binds included
       dispatch_only: Only dispatch marks open the card. Manual marks stay plain labels
     default: every_run
-    why: The Open agent card command already serves manual binds, so the click can too
+    why: The Open agent card command already serves manual binds, so the click can
+      too
     answer: every_run
   palette:
     ask: How much color should the state pips use?
     choices:
       quiet: Tint only Needs you (accent), Failed (error), and thin review (warning)
-      vivid: Also tint Running with In Progress amber and Review with the success green
+      vivid: Also tint Running with In Progress amber and Review with the success
+        green
     default: quiet
-    why:
-      Matches agent chips, the Agents Dash, and the status bar, which are
-      monochrome-first
+    why: Matches agent chips, the Agents Dash, and the status bar, which are monochrome-first
     answer: quiet
 phases:
-  - id: contract
-    title: Display contract, pure core, resolver facts, and glyph family
-    depends_on: []
-    size: medium
-    description:
-      "contract: write the authoritative agent-mark contract and conformance vectors in
-      bob-plugins docs, then build the pure model, shared resolver output, span end
-      offsets, glyph CSS, and a Chromium preview, with node tests that run the vectors."
-  - id: live
-    title: Live Preview marks, interaction, and liveness
-    depends_on:
-      - contract
-    size: medium
-    description:
-      "live: render marks in Live Preview after prose links and ledger rows, wire click,
-      Mod+click, keyboard, and the Open agent card fallback, add refresh, minute-tick,
-      and toggle behavior, and prove it with unit, perf, and real-Obsidian e2e tests."
-  - id: reading
-    title: Reading view, query rows, docs cross-links, and rollout
-    depends_on:
-      - live
-    size: medium
-    description:
-      "reading: render marks in Reading view, embeds, popovers, and Tasks or Dataview
-      query rows, keep detached sections current, cross-link the bob-cli contracts, and
-      deploy with a final light and dark visual review."
+- id: contract
+  title: Display contract, pure core, resolver facts, and glyph family
+  depends_on: []
+  size: medium
+  description: 'contract: write the authoritative agent-mark contract and conformance
+    vectors in bob-plugins docs, then build the pure model, shared resolver output,
+    span end offsets, glyph CSS, and a Chromium preview, with node tests that run
+    the vectors.'
+- id: live
+  title: Live Preview marks, interaction, and liveness
+  depends_on:
+  - contract
+  size: medium
+  description: 'live: render marks in Live Preview after prose links and ledger rows,
+    wire click, Mod+click, keyboard, and the Open agent card fallback, add refresh,
+    minute-tick, and toggle behavior, and prove it with unit, perf, and real-Obsidian
+    e2e tests.'
+- id: reading
+  title: Reading view, query rows, docs cross-links, and rollout
+  depends_on:
+  - live
+  size: medium
+  description: 'reading: render marks in Reading view, embeds, popovers, and Tasks
+    or Dataview query rows, keep detached sections current, cross-link the bob-cli
+    contracts, and deploy with a final light and dark visual review.'
 proposed_by: bbugyi200.athena.dev-1d--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: dev-1d
@@ -71,10 +70,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 13:40:08
 status: wip
+bead_id: dev-1d.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/task_link_agent_marks.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/task_link_agent_marks.md)
+- **PROMPT:** [prompts/202612/task_link_agent_marks.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/task_link_agent_marks.md)
+- **BEAD:** [dev-1d.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-1d/dev-1d.1.md)
 
 # Plan: Agent marks on Bob task links
 
