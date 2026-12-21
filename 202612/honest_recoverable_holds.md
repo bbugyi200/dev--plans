@@ -172,3 +172,14 @@ sase bead close dev-1j --note "<what was verified>"
 
 The close note should also answer the original question in one or two sentences: the
 task never changed; new bridge code ran for about three minutes before its config.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                      | Why                                                       | Uses |
+| -------- | ----------------------------- | --------------------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.athena.dev-1j | prompt reference @plan:202612/honest_recoverable_holds.md |    1 |
+| read-by  | agent:dev-1j--code            | Implement the user-approved honest recoverable holds plan |    1 |
+
+<!-- sase:referenced-by:end -->
