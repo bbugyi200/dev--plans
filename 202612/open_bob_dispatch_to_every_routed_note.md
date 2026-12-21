@@ -375,3 +375,13 @@ behavior selected above. Keep legacy config, ledger and wire coverage.
   or bob-cli's generic `refuse` docs example.
 - Any change to caps, recipe modes, launch gate behavior, approved-launch authority or
   the Gmail, recurring, and `^prj` refusals.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                      | Why                                                                     | Uses |
+| -------- | ----------------------------- | ----------------------------------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.athena.dev-1g | prompt reference @plan:202612/open_bob_dispatch_to_every_routed_note.md |    1 |
+
+<!-- sase:referenced-by:end -->
