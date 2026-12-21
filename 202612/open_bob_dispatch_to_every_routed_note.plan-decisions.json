@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "public_ok",
+      "kind": "choice",
+      "ask": "Retire public_ok and authorize public task mirrors and attachments for all routed projects on athena?",
+      "why": "Covers every routed project while private_sources and unknown visibility still block exposure",
+      "choices": [
+        {
+          "key": "retire",
+          "label": "Set allow_public on athena for eligible dispatches, redos and claims, including untagged claims"
+        },
+        {
+          "key": "keep",
+          "label": "Only projects in public_ok may use public outputs. Others still refuse with public_store"
+        }
+      ],
+      "default": "retire",
+      "effective_default": "retire",
+      "requested_verified": false
+    },
+    {
+      "id": "private_sources",
+      "kind": "choice",
+      "ask": "List the private life areas (body, cash, job, love) in the shared bob_sase.private_sources?",
+      "why": "This lets life-area tasks run in their private projects and protects them across route changes",
+      "choices": [
+        {
+          "key": "add",
+          "label": "Keep these subtrees private even with a public override, and redact links to them in mirrors"
+        },
+        {
+          "key": "skip",
+          "label": "Leave them unprotected. A public route can publish life-area text and attachments"
+        }
+      ],
+      "default": "add",
+      "effective_default": "add",
+      "requested_verified": false
+    },
+    {
+      "id": "unrouted_notes",
+      "kind": "choice",
+      "ask": "Route tasks whose note chain names no SASE project (mind, gtd, inboxes) to a fallback project?",
+      "why": "The request covers routed notes. A missing mapping gives no evidence of the intended project",
+      "choices": [
+        {
+          "key": "refuse",
+          "label": "Keep no_route with its existing hint to add project_name_aliases or sase_project:"
+        },
+        {
+          "key": "tailnet",
+          "label": "Use tailnet only when the whole walk has no match and its required stores are private"
+        }
+      ],
+      "default": "refuse",
+      "effective_default": "refuse",
+      "requested_verified": false
+    }
+  ]
+}
