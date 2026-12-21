@@ -2,10 +2,11 @@
 tier: tale
 size: medium
 title: Make Shift-Command-E preload a bare resolved target, then land epic dev-z.5.1
-goal: 'Shift-Command-E preloads a resolved @route+id target''s existing sase block
-  even when the draft has no %sase: tail, its hint shows exactly when it acts, a multi-item
-  draft never rewrites another item''s payload, and epic dev-z.5.1 and its parent
-  phase dev-z.5 are closed with a posted rollout manifest.'
+goal:
+  "Shift-Command-E preloads a resolved @route+id target's existing sase block even when
+  the draft has no %sase: tail, its hint shows exactly when it acts, a multi-item draft
+  never rewrites another item's payload, and epic dev-z.5.1 and its parent phase dev-z.5
+  are closed with a posted rollout manifest."
 proposed_by: bbugyi200.athena.dev-z.5.1.land
 proposed_with: claude/opus
 bead: dev-z.5.1
@@ -16,6 +17,11 @@ status: done
   [202612/mac_capture_sase_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/mac_capture_sase_blocks.md)
 - **BEAD:**
   [dev-z.5.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-z/dev-z.5.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.dev-z.5.1.land](https://github.com/bbugyi200/dev--agents/blob/main/sessions/bbugyi200.athena.dev-z.5.1.land.md)
+- **COMMITS:**
+  - [b33726e](https://github.com/bbugyi200/dev--plans/commit/b33726e66205e95e4450ff446a1fe24df0406721)
+    — chore(plans): mark mac_capture_sase_blocks done (dev-z.5.1)
 
 # Make Shift-Command-E preload a bare resolved target, then land epic dev-z.5.1
 
