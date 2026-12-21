@@ -1,16 +1,14 @@
 ---
 tier: tale
 title: Keep Bob task-link agent marks current and finish landing dev-1d.1
-goal:
-  Robots survive refreshes, show current agent status when a view returns and open only
-  the selected active run. Verify and deploy the fixes, then close dev-1d.1 and its
-  sponsoring task dev-1d.
+goal: Robots survive refreshes, show current agent status when a view returns and
+  open only the selected active run. Verify and deploy the fixes, then close dev-1d.1
+  and its sponsoring task dev-1d.
 size: medium
 proposed_by: bbugyi200.athena.dev-1d.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: dev-1d.1
-create_time: 2026-12-21 16:53:36
-status: wip
+status: done
 ---
 
 - **PARENT:**
