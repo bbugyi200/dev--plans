@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "ledger_rows",
+      "kind": "choice",
+      "ask": "Should dedicated Pomodoro ledger Task Links get the agent mark too?",
+      "why": "Today is read from the ledger, so that is where Bryan checks his agents",
+      "choices": [
+        {
+          "key": "show",
+          "label": "Ledger rows get the mark; that is where today's planned and logged tasks live"
+        },
+        {
+          "key": "skip",
+          "label": "Limit marks to ring-eligible links and leave ledger rows unchanged"
+        }
+      ],
+      "default": "show",
+      "effective_default": "show",
+      "requested_verified": false
+    },
+    {
+      "id": "click",
+      "kind": "choice",
+      "ask": "Which agent marks should open the Agent Card on click?",
+      "why": "The Open agent card command already serves manual binds, so the click can too",
+      "choices": [
+        {
+          "key": "every_run",
+          "label": "Every mark opens the existing Agent Card, manual binds included"
+        },
+        {
+          "key": "dispatch_only",
+          "label": "Only dispatch marks open the card. Manual marks stay plain labels"
+        }
+      ],
+      "default": "every_run",
+      "effective_default": "every_run",
+      "requested_verified": false
+    },
+    {
+      "id": "palette",
+      "kind": "choice",
+      "ask": "How much color should the state pips use?",
+      "why": "Matches agent chips, the Agents Dash, and the status bar, which are monochrome-first",
+      "choices": [
+        {
+          "key": "quiet",
+          "label": "Tint only Needs you (accent), Failed (error), and thin review (warning)"
+        },
+        {
+          "key": "vivid",
+          "label": "Also tint Running with In Progress amber and Review with the success green"
+        }
+      ],
+      "default": "quiet",
+      "effective_default": "quiet",
+      "requested_verified": false
+    }
+  ]
+}
