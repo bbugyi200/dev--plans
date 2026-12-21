@@ -2,16 +2,14 @@
 tier: tale
 size: medium
 title: Make Shift-Command-E preload a bare resolved target, then land epic dev-z.5.1
-goal:
-  "Shift-Command-E preloads a resolved @route+id target's existing sase block even when
-  the draft has no %sase: tail, its hint shows exactly when it acts, a multi-item draft
-  never rewrites another item's payload, and epic dev-z.5.1 and its parent phase dev-z.5
-  are closed with a posted rollout manifest."
+goal: 'Shift-Command-E preloads a resolved @route+id target''s existing sase block
+  even when the draft has no %sase: tail, its hint shows exactly when it acts, a multi-item
+  draft never rewrites another item''s payload, and epic dev-z.5.1 and its parent
+  phase dev-z.5 are closed with a posted rollout manifest.'
 proposed_by: bbugyi200.athena.dev-z.5.1.land
 proposed_with: claude/opus
 bead: dev-z.5.1
-create_time: 2026-12-21 06:12:27
-status: wip
+status: done
 ---
 
 - **PARENT:**
