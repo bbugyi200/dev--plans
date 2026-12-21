@@ -1,10 +1,9 @@
 ---
 tier: tale
 title: Keep Bob task-link agent marks current and finish landing dev-1d.1
-goal:
-  Robots survive refreshes, show current agent status when a view returns and open only
-  the selected active run. Verify and deploy the fixes, then close dev-1d.1 and its
-  sponsoring task dev-1d.
+goal: Robots survive refreshes, show current agent status when a view returns and
+  open only the selected active run. Verify and deploy the fixes, then close dev-1d.1
+  and its sponsoring task dev-1d.
 size: medium
 proposed_by: bbugyi200.athena.dev-1d.1.land
 proposed_with: codex/gpt-6.3-astra
@@ -16,11 +15,6 @@ status: done
   [202612/task_link_agent_marks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/task_link_agent_marks.md)
 - **BEAD:**
   [dev-1d.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-1d/dev-1d.1.md)
-- **AGENTS:**
-  - [bbugyi200.athena.dev-1d.1.land](https://github.com/bbugyi200/dev--agents/blob/main/sessions/bbugyi200.athena.dev-1d.1.land.md)
-- **COMMITS:**
-  - [f2efd95](https://github.com/bobs-org/bob-plugins/commit/f2efd950e32a70c680f886f3bd7fbc05663e5db4)
-    — fix(ledger): keep task-link agent marks live and clickable
 
 # Keep task-link robots current and finish landing dev-1d.1
 
