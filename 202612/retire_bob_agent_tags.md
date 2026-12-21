@@ -1,107 +1,97 @@
 ---
 tier: epic
 title: Migrate open Bob delegations and retire the two legacy agent tags
-goal:
-  "Review and apply the exact vault conversion without relaunching history. Accept only
-  #agent for new requests, teach the recipe replacements for #agent_plan and
-  #agent_research, and verify declarative dispatch end to end."
+goal: 'Review and apply the exact vault conversion without relaunching history. Accept
+  only #agent for new requests, teach the recipe replacements for #agent_plan and
+  #agent_research, and verify declarative dispatch end to end.'
 phases:
-  - id: vault-cutover
-    title: Review the live vault diff and verify migration under the dual readers
-    size: medium
-    expect_commit: false
-    depends_on: []
-    description:
-      "vault-cutover: Run the dry run and exact-diff human gate, verify the approved
-      result and history suppression. Only Bob operations and disposable rehearsal data
-      are involved, so no source commit is expected."
-  - id: requests-v2
-    title: Require Bob requests v2 across the bridge and its test doubles
-    size: medium
-    depends_on:
-      - vault-cutover
-    description:
-      "requests-v2: Pin every agents requests path in sase-bob to schema 2, migrate
-      successful fixtures and retain explicit rejection coverage for other versions."
-  - id: retire-intake
-    title: Refuse retired tags at intake, claim and launch
-    size: medium
-    depends_on:
-      - requests-v2
-    description:
-      "retire-intake: Remove live legacy mode selection from sase-bob, keep recipe modes
-      and historical delivery, and port the real dispatch proofs."
-  - id: request-safety
-    title: Make Bob identify and refuse retired requests in either tag order
-    size: medium
-    depends_on:
-      - retire-intake
-    description:
-      "request-safety: Keep retired spellings visible to the v2 reader for refusal,
-      guard binding and prove mixed tags cannot launch as bare requests."
-  - id: retire-capture
-    title: Retire both tags from Bob capture and the writable catalog
-    size: medium
-    depends_on:
-      - request-safety
-    description:
-      "retire-capture: Teach both replacements across capture and config, update Rust
-      catalog vectors, help and docs, and verify capture performance."
-  - id: declarative-swarms
-    title: Remove SASE's legacy research prompt rewriter
-    size: medium
-    depends_on:
-      - retire-intake
-    description:
-      "declarative-swarms: Remove work_research.py's legacy launch path, keep shared
-      swarm data and validation, and verify task_dispatch through bead work."
-  - id: tag-config
-    title: Remove the obsolete entries from the managed Bob configuration
-    size: small
-    depends_on:
-      - retire-capture
-    description:
-      "tag-config: Update chezmoi's capture.tags and comments, check the resulting
-      catalog, and arrange the required post-commit apply before plugin deployment."
-  - id: obsidian-tags
-    title: Retire both tags in Task Card and deploy the updated plugins
-    size: medium
-    depends_on:
-      - tag-config
-    description:
-      "obsidian-tags: Confirm the committed config is applied, update bob-ledger-tools
-      and bob-navigation-hotkeys including cached catalogs and fixtures, and sync."
-  - id: mac-capture
-    title: Prove Mac Capture follows the new Bob catalog and teaching errors
-    size: medium
-    depends_on:
-      - retire-capture
-    description:
-      "mac-capture: Update the current Mac task-tag examples and add coverage from the
-      new Bob responses while keeping the app a thin client. Verify macOS CI."
-  - id: round-trip
-    title: Verify the deployed surfaces and the complete synthetic dispatch matrix
-    size: medium
-    expect_commit: false
-    depends_on:
-      - obsidian-tags
-      - mac-capture
-      - declarative-swarms
-    description:
-      "round-trip: Run the joined acceptance and final read-only vault checks on the
-      landed revisions. This is verification and evidence only, with no source commit
-      expected."
+- id: vault-cutover
+  title: Review the live vault diff and verify migration under the dual readers
+  size: medium
+  expect_commit: false
+  depends_on: []
+  description: 'vault-cutover: Run the dry run and exact-diff human gate, verify the
+    approved result and history suppression. Only Bob operations and disposable rehearsal
+    data are involved, so no source commit is expected.'
+- id: requests-v2
+  title: Require Bob requests v2 across the bridge and its test doubles
+  size: medium
+  depends_on:
+  - vault-cutover
+  description: 'requests-v2: Pin every agents requests path in sase-bob to schema
+    2, migrate successful fixtures and retain explicit rejection coverage for other
+    versions.'
+- id: retire-intake
+  title: Refuse retired tags at intake, claim and launch
+  size: medium
+  depends_on:
+  - requests-v2
+  description: 'retire-intake: Remove live legacy mode selection from sase-bob, keep
+    recipe modes and historical delivery, and port the real dispatch proofs.'
+- id: request-safety
+  title: Make Bob identify and refuse retired requests in either tag order
+  size: medium
+  depends_on:
+  - retire-intake
+  description: 'request-safety: Keep retired spellings visible to the v2 reader for
+    refusal, guard binding and prove mixed tags cannot launch as bare requests.'
+- id: retire-capture
+  title: Retire both tags from Bob capture and the writable catalog
+  size: medium
+  depends_on:
+  - request-safety
+  description: 'retire-capture: Teach both replacements across capture and config,
+    update Rust catalog vectors, help and docs, and verify capture performance.'
+- id: declarative-swarms
+  title: Remove SASE's legacy research prompt rewriter
+  size: medium
+  depends_on:
+  - retire-intake
+  description: 'declarative-swarms: Remove work_research.py''s legacy launch path,
+    keep shared swarm data and validation, and verify task_dispatch through bead work.'
+- id: tag-config
+  title: Remove the obsolete entries from the managed Bob configuration
+  size: small
+  depends_on:
+  - retire-capture
+  description: 'tag-config: Update chezmoi''s capture.tags and comments, check the
+    resulting catalog, and arrange the required post-commit apply before plugin deployment.'
+- id: obsidian-tags
+  title: Retire both tags in Task Card and deploy the updated plugins
+  size: medium
+  depends_on:
+  - tag-config
+  description: 'obsidian-tags: Confirm the committed config is applied, update bob-ledger-tools
+    and bob-navigation-hotkeys including cached catalogs and fixtures, and sync.'
+- id: mac-capture
+  title: Prove Mac Capture follows the new Bob catalog and teaching errors
+  size: medium
+  depends_on:
+  - retire-capture
+  description: 'mac-capture: Update the current Mac task-tag examples and add coverage
+    from the new Bob responses while keeping the app a thin client. Verify macOS CI.'
+- id: round-trip
+  title: Verify the deployed surfaces and the complete synthetic dispatch matrix
+  size: medium
+  expect_commit: false
+  depends_on:
+  - obsidian-tags
+  - mac-capture
+  - declarative-swarms
+  description: 'round-trip: Run the joined acceptance and final read-only vault checks
+    on the landed revisions. This is verification and evidence only, with no source
+    commit expected.'
 proposed_by: bbugyi200.athena.dev-z.6
 proposed_with: codex/gpt-6.3-astra
 parent_bead: dev-z.6
 create_time: 2026-12-21 07:31:49
 status: wip
+bead_id: dev-z.6.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/retire_bob_agent_tags.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/retire_bob_agent_tags.md)
-- **PARENT:**
-  [202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_macro_code_blocks.md)
+- **PROMPT:** [prompts/202612/retire_bob_agent_tags.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/retire_bob_agent_tags.md)
+- **PARENT:** [202612/sase_macro_code_blocks.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_macro_code_blocks.md)
+- **BEAD:** [dev-z.6.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-z/dev-z.6.1.md)
 
 # Retire Bob's two legacy agent tags
 
