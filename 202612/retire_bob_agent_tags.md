@@ -85,7 +85,7 @@ proposed_by: bbugyi200.athena.dev-z.6
 proposed_with: codex/gpt-6.3-astra
 parent_bead: dev-z.6
 create_time: 2026-12-21 07:31:49
-status: wip
+status: done
 bead_id: dev-z.6.1
 ---
 
