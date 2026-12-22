@@ -1,38 +1,37 @@
 ---
 tier: epic
 title: Repair SASE shortcut eligibility and Mac editing across machine configurations
-goal: "Typing %sa and picking the recipe row agree on valid locations. The Mac panel
-  applies Bob's edit, honors the configured machine menu, and preserves manual spelling,
+goal: 'Typing %sa and picking the recipe row agree on valid locations. The Mac panel
+  applies Bob''s edit, honors the configured machine menu, and preserves manual spelling,
   undo, and later lines.
 
-  "
+  '
 phases:
-  - id: eligibility
-    depends_on: []
-    title: Make Bob prove the actual caret and target before expanding
-    description:
-      "eligibility: Fix the rewrite and menu policy mismatch, require a complete
-      eligible target, and test the current machine-aware JSON contract."
-    size: medium
-  - id: editor
-    title: Apply both separator edits and preserve full spelling anywhere in a draft
-    description:
-      "editor: Record fixtures from the repaired Bob commit, fix the Mac shortcut and
-      undo behavior, integrate machine selection, and verify hosted typing and latency."
-    size: medium
-    depends_on:
-      - eligibility
+- id: eligibility
+  depends_on: []
+  title: Make Bob prove the actual caret and target before expanding
+  description: 'eligibility: Fix the rewrite and menu policy mismatch, require a complete
+    eligible target, and test the current machine-aware JSON contract.'
+  size: medium
+- id: editor
+  title: Apply both separator edits and preserve full spelling anywhere in a draft
+  description: 'editor: Record fixtures from the repaired Bob commit, fix the Mac
+    shortcut and undo behavior, integrate machine selection, and verify hosted typing
+    and latency.'
+  size: medium
+  depends_on:
+  - eligibility
 proposed_by: bbugyi200.athena.dev-1e.1.land
 proposed_with: codex/gpt-6.3-astra
 parent_bead: dev-1e.1
 create_time: 2026-12-21 23:34:49
 status: wip
+bead_id: dev-1e.1.3
 ---
 
-- **PROMPT:**
-  [prompts/202612/capture_shortcut_repairs.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/capture_shortcut_repairs.md)
-- **PARENT:**
-  [202612/sase_capture_directive.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_capture_directive.md)
+- **PROMPT:** [prompts/202612/capture_shortcut_repairs.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/capture_shortcut_repairs.md)
+- **PARENT:** [202612/sase_capture_directive.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/sase_capture_directive.md)
+- **BEAD:** [dev-1e.1.3](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-1e/dev-1e.1.3.md)
 
 # Finish the SASE shortcut in Bob Mac Capture
 
