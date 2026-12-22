@@ -1,9 +1,9 @@
 ---
 tier: tale
 title: Draw the SASE recipe mark as two separate brackets and close dev-z
-goal: The mark on a task's sase block reads as < > in Obsidian, bob-cli's contract
-  and both plugins use the same path, and epic dev-z is closed with its plan marked
-  done.
+goal:
+  The mark on a task's sase block reads as < > in Obsidian, bob-cli's contract and both
+  plugins use the same path, and epic dev-z is closed with its plan marked done.
 size: small
 decisions:
   correct_glyph_record:
@@ -20,6 +20,11 @@ status: done
 
 - **BEAD:**
   [dev-z](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-z/README.md)
+- **AGENTS:**
+  - [bbugyi200.athena.dev-z.land](https://github.com/bbugyi200/dev--agents/blob/main/sessions/bbugyi200.athena.dev-z.land.md)
+- **COMMITS:**
+  - [159e428](https://github.com/bbugyi200/dev--plans/commit/159e4281b8471d36080df3f2f0f727f4c0e02fc1)
+    — chore(plans): mark the SASE macro code blocks plan done
 
 # Plan: Draw the SASE recipe mark as two separate brackets and close dev-z
 
