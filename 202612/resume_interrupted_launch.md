@@ -1,44 +1,42 @@
 ---
 tier: epic
 title: Finish approved launches that a scheduler restart interrupts
-goal: "An approved Bob launch that is killed before its proc is submitted starts by
+goal: 'An approved Bob launch that is killed before its proc is submitted starts by
   itself on a later scheduler pass, exactly once, and Bryan is alerted only when a
   launch is truly uncertain.
 
-  "
+  '
 phases:
-  - id: core
-    title: Record submit progress and admit resumable reservations
-    depends_on: []
-    size: medium
-    description:
-      "core: record in the sase-core journal whether a submit was attempted, and admit
-      reservations that provably never reached one."
-  - id: host
-    title: Mark the submit attempt and resume interrupted launches
-    depends_on:
-      - core
-    size: medium
-    description:
-      "host: pin the core change, write the marker just before the proc submit, and let
-      the triage pass finish an interrupted launch once."
-  - id: bridge
-    title: Keep resumable launches Queued in Bob
-    depends_on:
-      - host
-    size: small
-    description:
-      "bridge: make sase-bob harvest show Queued while the host will resume a launch,
-      and keep the alert for real uncertainty."
+- id: core
+  title: Record submit progress and admit resumable reservations
+  depends_on: []
+  size: medium
+  description: 'core: record in the sase-core journal whether a submit was attempted,
+    and admit reservations that provably never reached one.'
+- id: host
+  title: Mark the submit attempt and resume interrupted launches
+  depends_on:
+  - core
+  size: medium
+  description: 'host: pin the core change, write the marker just before the proc submit,
+    and let the triage pass finish an interrupted launch once.'
+- id: bridge
+  title: Keep resumable launches Queued in Bob
+  depends_on:
+  - host
+  size: small
+  description: 'bridge: make sase-bob harvest show Queued while the host will resume
+    a launch, and keep the alert for real uncertainty.'
 proposed_by: bbugyi200.athena.dev-1l
 proposed_with: claude/opus
 parent_bead: dev-1l
 create_time: 2026-12-22 00:04:20
 status: wip
+bead_id: dev-1l.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/resume_interrupted_launch.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/resume_interrupted_launch.md)
+- **PROMPT:** [prompts/202612/resume_interrupted_launch.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/resume_interrupted_launch.md)
+- **BEAD:** [dev-1l.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-1l/dev-1l.1.md)
 
 # Finish approved launches that a scheduler restart interrupts
 
