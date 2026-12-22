@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Reject invalid SASE shortcut replies and finish the Mac Capture landing
-goal:
-  Mac Capture preserves the draft on failed or inconsistent replies and accepts all
-  three valid edits. Verify and close both epics and the sponsoring task.
+goal: Mac Capture preserves the draft on failed or inconsistent replies and accepts
+  all three valid edits. Verify and close both epics and the sponsoring task.
 size: medium
 proposed_by: bbugyi200.athena.dev-1e.1.3.land
 proposed_with: codex/gpt-6.3-astra
 bead: dev-1e.1.3
-create_time: 2026-12-22 06:00:15
-status: wip
+status: done
 ---
 
 - **PARENT:**
