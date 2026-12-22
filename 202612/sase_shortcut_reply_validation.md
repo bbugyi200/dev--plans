@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Reject invalid SASE shortcut replies and finish the Mac Capture landing
-goal: Mac Capture preserves the draft on failed or inconsistent replies and accepts
-  all three valid edits. Verify and close both epics and the sponsoring task.
+goal:
+  Mac Capture preserves the draft on failed or inconsistent replies and accepts all
+  three valid edits. Verify and close both epics and the sponsoring task.
 size: medium
 proposed_by: bbugyi200.athena.dev-1e.1.3.land
 proposed_with: codex/gpt-6.3-astra
@@ -14,6 +15,11 @@ status: done
   [202612/capture_shortcut_repairs.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/capture_shortcut_repairs.md)
 - **BEAD:**
   [dev-1e.1.3](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-1e/dev-1e.1.3.md)
+- **AGENTS:**
+  - [bbugyi200.athena.dev-1e.1.3.land](https://github.com/bbugyi200/dev--agents/blob/main/sessions/bbugyi200.athena.dev-1e.1.3.land.md)
+- **COMMITS:**
+  - [e1c7016](https://github.com/bobs-org/bob-mac-capture/commit/e1c7016717d5f001cf8d1049b7e8c57a79f68fc8)
+    — fix(capture): reject an inconsistent SASE shortcut reply before editing
 
 # Reject invalid SASE shortcut replies and finish the Mac Capture landing
 
