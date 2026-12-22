@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "correct_glyph_record",
+      "kind": "toggle",
+      "ask": "Correct the bracket path in bob-cli's task-owned-sase-blocks decision record?",
+      "why": "The record says the mark is < >, but the path it gives draws a crossed diamond.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
