@@ -96,7 +96,7 @@ proposed_with: claude/opus
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-21 13:45:03
-status: wip
+status: done
 bead_id: dev-1f
 ---
 
