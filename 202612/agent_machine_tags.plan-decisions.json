@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "manual_binds",
+      "kind": "toggle",
+      "ask": "Should manually bound agents name their machine too?",
+      "why": "Their notes already record the host; today's docs say manual binds never name one.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "bob_cli_glossary",
+      "kind": "toggle",
+      "ask": "Should bob-cli's \"Agent Machine\" glossary note describe the new Obsidian `@apollo` tags?",
+      "why": "This plan makes the note's current sentence false. It is a bob-cli memory note.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
