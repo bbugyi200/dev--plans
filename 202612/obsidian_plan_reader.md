@@ -1,15 +1,14 @@
 ---
 tier: epic
 title: Read and decide on a plan from its Agent Card in Obsidian
-goal:
-  A plan waiting for review can be read in full on its Agent Card, its decisions can be
-  changed there, and approving sends exactly the values on screen.
+goal: A plan waiting for review can be read in full on its Agent Card, its decisions
+  can be changed there, and approving sends exactly the values on screen.
 decisions:
   read_first:
     ask: When must the reader be opened before a plan can be approved from the card?
     choices:
-      with_decisions:
-        Only for plans with decisions; other plans keep approve on the compact card
+      with_decisions: Only for plans with decisions; other plans keep approve on the
+        compact card
       every_plan: For all plans; the compact card never offers approve
     default: with_decisions
     why: The compact card cannot show the decision values that approving would send
@@ -17,8 +16,8 @@ decisions:
   release:
     ask: When should finished steps be deployed to the vault?
     choices:
-      as_they_land:
-        After each step; only the answer fixes are visible before the reader arrives
+      as_they_land: After each step; only the answer fixes are visible before the
+        reader arrives
       all_at_once: Once, with the reader; the vault keeps today's card until then
     default: as_they_land
     why: The answer fixes help today and do not depend on the reader
@@ -29,9 +28,7 @@ decisions:
     why: The request is about plans, and the reader can widen later without rework
     answer: true
   snapshots:
-    ask:
-      Should kept note versions also get the new tables, callouts, and joined
-      paragraphs?
+    ask: Should kept note versions also get the new tables, callouts, and joined paragraphs?
     default: false
     why: It changes how existing sheets look, which nobody asked for here
     answer: false
@@ -41,50 +38,46 @@ decisions:
     why: It follows agent_card.gateway_answers, which is already off by default
     answer: false
 phases:
-  - id: model
-    title: Plan model, download, and reliable answers
-    size: medium
-    depends_on: []
-    description:
-      "model: Teach the Agent Card's gateway code to find, download, and parse the plan
-      under review and to send decision values, and fix the three answer bugs (lost
-      feedback, refusals shown as outages, slow approvals shown as outages)."
-  - id: renderer
-    title: Inert renderer options for long plans
-    size: medium
-    depends_on: []
-    description:
-      "renderer: Add opt-in tables, callouts, joined paragraphs, and the two text-loss
-      fixes to the existing inert Markdown renderer, leaving note snapshots unchanged by
-      default."
-  - id: panel
-    title: Decision controls and answer bar
-    size: medium
-    depends_on:
-      - model
-    description:
-      "panel: Build the reader's side panel as a tested component that is not mounted
-      yet: decision controls, answer buttons that state what they send, and the feedback
-      box."
-  - id: reader
-    title: Card row, reader, keys, styles, and docs
-    size: medium
-    depends_on:
-      - model
-      - renderer
-      - panel
-    description:
-      "reader: Put the Read plan row on the card and widen the card into the reader,
-      with every loading and failure state, keyboard control, a screenshot preview, and
-      the docs."
-  - id: verify
-    title: End-to-end checks in a real gateway and real Obsidian
-    size: medium
-    depends_on:
-      - reader
-    description:
-      "verify: Prove the finished reader against a private SASE gateway and in a real
-      Obsidian with a scratch vault, commit those checks, and fix what they find."
+- id: model
+  title: Plan model, download, and reliable answers
+  size: medium
+  depends_on: []
+  description: 'model: Teach the Agent Card''s gateway code to find, download, and
+    parse the plan under review and to send decision values, and fix the three answer
+    bugs (lost feedback, refusals shown as outages, slow approvals shown as outages).'
+- id: renderer
+  title: Inert renderer options for long plans
+  size: medium
+  depends_on: []
+  description: 'renderer: Add opt-in tables, callouts, joined paragraphs, and the
+    two text-loss fixes to the existing inert Markdown renderer, leaving note snapshots
+    unchanged by default.'
+- id: panel
+  title: Decision controls and answer bar
+  size: medium
+  depends_on:
+  - model
+  description: 'panel: Build the reader''s side panel as a tested component that is
+    not mounted yet: decision controls, answer buttons that state what they send,
+    and the feedback box.'
+- id: reader
+  title: Card row, reader, keys, styles, and docs
+  size: medium
+  depends_on:
+  - model
+  - renderer
+  - panel
+  description: 'reader: Put the Read plan row on the card and widen the card into
+    the reader, with every loading and failure state, keyboard control, a screenshot
+    preview, and the docs.'
+- id: verify
+  title: End-to-end checks in a real gateway and real Obsidian
+  size: medium
+  depends_on:
+  - reader
+  description: 'verify: Prove the finished reader against a private SASE gateway and
+    in a real Obsidian with a scratch vault, commit those checks, and fix what they
+    find.'
 proposed_by: bbugyi200.apollo.research.dev-1t.plan
 proposed_with: claude/opus
 parent_bead: dev-1t
@@ -92,10 +85,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-23 15:30:21
 status: wip
+bead_id: dev-1t.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/obsidian_plan_reader.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/obsidian_plan_reader.md)
+- **PROMPT:** [prompts/202612/obsidian_plan_reader.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/obsidian_plan_reader.md)
+- **BEAD:** [dev-1t.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-1t/dev-1t.1.md)
 
 <!-- sase:links:start -->
 
