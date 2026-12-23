@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "read_first",
+      "kind": "choice",
+      "ask": "When must the reader be opened before a plan can be approved from the card?",
+      "why": "The compact card cannot show the decision values that approving would send",
+      "choices": [
+        {
+          "key": "with_decisions",
+          "label": "Only for plans with decisions; other plans keep approve on the compact card"
+        },
+        {
+          "key": "every_plan",
+          "label": "For all plans; the compact card never offers approve"
+        }
+      ],
+      "default": "with_decisions",
+      "effective_default": "with_decisions",
+      "requested_verified": false
+    },
+    {
+      "id": "release",
+      "kind": "choice",
+      "ask": "When should finished steps be deployed to the vault?",
+      "why": "The answer fixes help today and do not depend on the reader",
+      "choices": [
+        {
+          "key": "as_they_land",
+          "label": "After each step; only the answer fixes are visible before the reader arrives"
+        },
+        {
+          "key": "all_at_once",
+          "label": "Once, with the reader; the vault keeps today's card until then"
+        }
+      ],
+      "default": "as_they_land",
+      "effective_default": "as_they_land",
+      "requested_verified": false
+    },
+    {
+      "id": "other_gates",
+      "kind": "toggle",
+      "ask": "Should other gates with one Markdown attachment also open in the reader?",
+      "why": "The request is about plans, and the reader can widen later without rework",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "snapshots",
+      "kind": "toggle",
+      "ask": "Should kept note versions also get the new tables, callouts, and joined paragraphs?",
+      "why": "It changes how existing sheets look, which nobody asked for here",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "own_setting",
+      "kind": "toggle",
+      "ask": "Should the reader get its own on/off setting?",
+      "why": "It follows agent_card.gateway_answers, which is already off by default",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
