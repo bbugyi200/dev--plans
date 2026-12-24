@@ -1,0 +1,17 @@
+{
+  "artifact_ref": "plan:202612/agent_refusal_row_loop.md",
+  "rows": [
+    {
+      "created_at": "2026-12-24T15:26:09Z",
+      "created_by": "bbugyi200.athena.dev-25",
+      "description": "prompt reference @plan:202612/agent_refusal_row_loop.md",
+      "origin": "prompt_ref",
+      "relation": "cites",
+      "schema_version": 2,
+      "source_ref": "agent:bbugyi200.athena.dev-25",
+      "target_ref": "plan:202612/agent_refusal_row_loop.md",
+      "uses": 1
+    }
+  ],
+  "schema_version": 2
+}

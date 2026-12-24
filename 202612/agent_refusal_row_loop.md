@@ -281,3 +281,14 @@ If the bead changed in the meantime, read it before continuing.
   and the task still launches by itself once it is unblocked.
 - sase-bob. Its intake is correct once the digest stops changing.
 - Gmail and Keep route rows still count toward `intent_digest`, as they do today.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                      | Why                                                     | Uses |
+| -------- | ----------------------------- | ------------------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.athena.dev-25 | prompt reference @plan:202612/agent_refusal_row_loop.md |    1 |
+| read-by  | agent:dev-25--code            | Re-reading Part 2 before the plugin edits               |    2 |
+
+<!-- sase:referenced-by:end -->
