@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "hold_without_agent",
+      "kind": "toggle",
+      "ask": "Should an open task that has no agent yet hold the agents that start after it?",
+      "why": "The label then means one thing, whoever does the work; \"not started\" shows on the chip.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "thin_review_releases",
+      "kind": "toggle",
+      "ask": "Should a done return that lists no evidence release the next agent?",
+      "why": "It is still a done return, and 16 of 109 done returns look like this.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "cancel_releases",
+      "kind": "toggle",
+      "ask": "Should canceling a task with no replacement release the agents waiting for it?",
+      "why": "B probably relied on that work; a warning row names the fix, and unlinking starts B.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "correct_relation_term",
+      "kind": "toggle",
+      "ask": "Correct bob-cli's memory note \"Task Relation\", which says such a label never blocks?",
+      "why": "This plan makes that sentence misleading. It is a bob-cli glossary memory note.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "record_wait_decision",
+      "kind": "toggle",
+      "ask": "Add a bob-cli memory decision record for where a waiting agent is held, and why?",
+      "why": "It is new guidance, not a correction, and nobody asked for it. The docs own the rule.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
