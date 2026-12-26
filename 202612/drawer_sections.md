@@ -1,55 +1,53 @@
 ---
 tier: epic
 title: Give every task drawer its own section in Bob task beads
-goal: "Every drawer on a Bob task reads as a section of its own, beside Requirements, on
-  every surface that shows the bead, and JSON readers get the same sections as data.
+goal: 'Every drawer on a Bob task reads as a section of its own, beside Requirements,
+  on every surface that shows the bead, and JSON readers get the same sections as
+  data.
 
-  "
+  '
 phases:
-  - id: core-parts
-    title: Split headed section fields into parts in sase-core
-    depends_on: []
-    size: medium
-    description:
-      "core-parts: in sase-core, add the headed field mark and the parts list on
-      rendered task-type sections, with the splitting rule, validation, mobile contract,
-      and tests."
-  - id: bob-mirror
-    title: Render drawers as sections in sase-bob
-    depends_on: []
-    size: medium
-    description:
-      "bob-mirror: in sase-bob, render each drawer as a peer of Requirements, read that
-      text back for live updates, mark bob_task as headed, add parts to the mirror
-      command's JSON, and update the docs."
-  - id: sase-surfaces
-    title: Show section parts on every sase surface
-    depends_on:
-      - core-parts
-    size: medium
-    description:
-      "sase-surfaces: in sase, carry parts through bead JSON, the bead CLI, the TUI rail
-      and clan card, the Markdown surfaces, bead pages, and gate previews, with docs and
-      PNG goldens."
-  - id: proof
-    title: Prove the sections end to end against real sase and bob
-    depends_on:
-      - bob-mirror
-      - sase-surfaces
-    size: small
-    description:
-      "proof: in sase-bob, test that sase-core splits every rendered task exactly as the
-      renderer built it, extend the real-sase end-to-end proofs with drawers, and check
-      the result on real tasks read-only."
+- id: core-parts
+  title: Split headed section fields into parts in sase-core
+  depends_on: []
+  size: medium
+  description: 'core-parts: in sase-core, add the headed field mark and the parts
+    list on rendered task-type sections, with the splitting rule, validation, mobile
+    contract, and tests.'
+- id: bob-mirror
+  title: Render drawers as sections in sase-bob
+  depends_on: []
+  size: medium
+  description: 'bob-mirror: in sase-bob, render each drawer as a peer of Requirements,
+    read that text back for live updates, mark bob_task as headed, add parts to the
+    mirror command''s JSON, and update the docs.'
+- id: sase-surfaces
+  title: Show section parts on every sase surface
+  depends_on:
+  - core-parts
+  size: medium
+  description: 'sase-surfaces: in sase, carry parts through bead JSON, the bead CLI,
+    the TUI rail and clan card, the Markdown surfaces, bead pages, and gate previews,
+    with docs and PNG goldens.'
+- id: proof
+  title: Prove the sections end to end against real sase and bob
+  depends_on:
+  - bob-mirror
+  - sase-surfaces
+  size: small
+  description: 'proof: in sase-bob, test that sase-core splits every rendered task
+    exactly as the renderer built it, extend the real-sase end-to-end proofs with
+    drawers, and check the result on real tasks read-only.'
 proposed_by: bbugyi200.apollo.dev-29--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: dev-29
 create_time: 2026-12-26 13:35:00
 status: wip
+bead_id: dev-29.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/drawer_sections.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/drawer_sections.md)
+- **PROMPT:** [prompts/202612/drawer_sections.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/drawer_sections.md)
+- **BEAD:** [dev-29.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-29/dev-29.1.md)
 
 # Plan: Give every task drawer its own section in Bob task beads
 
