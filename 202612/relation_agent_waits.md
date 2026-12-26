@@ -1,18 +1,18 @@
 ---
 tier: epic
 title: Hold a tagged task's agent until the task it "starts after" lands
-goal: 'Linking Bob task B as "starts after" task A and tagging B with #agent makes B''s
-  agent launch by itself once A''s work has landed, and both tasks show the wait in
-  Obsidian.
+goal: 'Linking Bob task B as "starts after" task A and tagging B with #agent makes
+  B''s agent launch by itself once A''s work has landed, and both tasks show the wait
+  in Obsidian.
 
   '
 decisions:
   hold_without_agent:
-    ask: Should an open task that has no agent yet hold the agents that start after it?
+    ask: Should an open task that has no agent yet hold the agents that start after
+      it?
     default: true
-    why:
-      The label then means one thing, whoever does the work; "not started" shows on the
-      chip.
+    why: The label then means one thing, whoever does the work; "not started" shows
+      on the chip.
     answer: true
   thin_review_releases:
     ask: Should a done return that lists no evidence release the next agent?
@@ -20,87 +20,79 @@ decisions:
     why: It is still a done return, and 16 of 109 done returns look like this.
     answer: true
   cancel_releases:
-    ask: Should canceling a task with no replacement release the agents waiting for it?
+    ask: Should canceling a task with no replacement release the agents waiting for
+      it?
     default: false
-    why:
-      B probably relied on that work; a warning row names the fix, and unlinking starts
-      B.
+    why: B probably relied on that work; a warning row names the fix, and unlinking
+      starts B.
     answer: false
   correct_relation_term:
-    ask:
-      Correct bob-cli's memory note "Task Relation", which says such a label never
+    ask: Correct bob-cli's memory note "Task Relation", which says such a label never
       blocks?
     default: true
-    why: This plan makes that sentence misleading. It is a bob-cli glossary memory note.
+    why: This plan makes that sentence misleading. It is a bob-cli glossary memory
+      note.
     answer: true
   record_wait_decision:
-    ask:
-      Add a bob-cli memory decision record for where a waiting agent is held, and why?
+    ask: Add a bob-cli memory decision record for where a waiting agent is held, and
+      why?
     default: false
-    why:
-      It is new guidance, not a correction, and nobody asked for it. The docs own the
-      rule.
+    why: It is new guidance, not a correction, and nobody asked for it. The docs own
+      the rule.
     answer: true
 phases:
-  - id: verdict
-    title: bob decides what a tagged task waits for
-    depends_on: []
-    size: medium
-    description:
-      "verdict: add relations.agent_wait_labels, the wait verdict, waits_for on request
-      records, and shared test vectors in bob-cli."
-  - id: offers
-    title: bob's offers, capture text and label list know about waits
-    depends_on:
-      - verdict
-    size: medium
-    description:
-      "offers: stop offering tagged tasks as successors, reword the authoring text, and
-      report agents a completion starts, in bob-cli."
-  - id: dispatch
-    title: sase-bob leaves a waiting tag alone
-    depends_on:
-      - verdict
-    size: medium
-    description:
-      "dispatch: read schema 4, hold waiting tags in intake, write refusal rows, and
-      show waits in status, scan, preview and doctor."
-  - id: chips
-    title: Both tasks show the wait in Obsidian
-    depends_on:
-      - verdict
-    size: medium
-    description:
-      "chips: twin the verdict in Bob Ledger Tools and draw the waiting chip, the
-      next-agent mark and the tooltip sentence."
-  - id: rows
-    title: Robots on the link rows
-    depends_on:
-      - chips
-    size: small
-    description:
-      "rows: draw agent marks on starts-after and starts-before rows, and add the redo
-      caution to the Agent Card."
-  - id: gestures
-    title: Pickers, the Agent stage and notices say it before you commit
-    depends_on:
-      - offers
-      - chips
-    size: medium
-    description:
-      "gestures: mirror the offer rule and add wait text to the link picker, Agent
-      stage, Done notice and cancel stage."
-  - id: turn_on
-    title: Turn it on for "starts after"
-    depends_on:
-      - offers
-      - dispatch
-      - rows
-      - gestures
-    size: small
-    description:
-      "turn_on: prove every dispatch machine is ready, then add the chezmoi line and
-      check it on each machine."
+- id: verdict
+  title: bob decides what a tagged task waits for
+  depends_on: []
+  size: medium
+  description: 'verdict: add relations.agent_wait_labels, the wait verdict, waits_for
+    on request records, and shared test vectors in bob-cli.'
+- id: offers
+  title: bob's offers, capture text and label list know about waits
+  depends_on:
+  - verdict
+  size: medium
+  description: 'offers: stop offering tagged tasks as successors, reword the authoring
+    text, and report agents a completion starts, in bob-cli.'
+- id: dispatch
+  title: sase-bob leaves a waiting tag alone
+  depends_on:
+  - verdict
+  size: medium
+  description: 'dispatch: read schema 4, hold waiting tags in intake, write refusal
+    rows, and show waits in status, scan, preview and doctor.'
+- id: chips
+  title: Both tasks show the wait in Obsidian
+  depends_on:
+  - verdict
+  size: medium
+  description: 'chips: twin the verdict in Bob Ledger Tools and draw the waiting chip,
+    the next-agent mark and the tooltip sentence.'
+- id: rows
+  title: Robots on the link rows
+  depends_on:
+  - chips
+  size: small
+  description: 'rows: draw agent marks on starts-after and starts-before rows, and
+    add the redo caution to the Agent Card.'
+- id: gestures
+  title: Pickers, the Agent stage and notices say it before you commit
+  depends_on:
+  - offers
+  - chips
+  size: medium
+  description: 'gestures: mirror the offer rule and add wait text to the link picker,
+    Agent stage, Done notice and cancel stage.'
+- id: turn_on
+  title: Turn it on for "starts after"
+  depends_on:
+  - offers
+  - dispatch
+  - rows
+  - gestures
+  size: small
+  description: 'turn_on: prove every dispatch machine is ready, then add the chezmoi
+    line and check it on each machine.'
 proposed_by: bbugyi200.athena.research.dev-2c.plan
 proposed_with: claude/opus
 parent_bead: dev-2c
@@ -108,10 +100,11 @@ decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-26 15:49:49
 status: wip
+bead_id: dev-2c.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/relation_agent_waits.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/relation_agent_waits.md)
+- **PROMPT:** [prompts/202612/relation_agent_waits.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/relation_agent_waits.md)
+- **BEAD:** [dev-2c.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-2c/dev-2c.1.md)
 
 <!-- sase:links:start -->
 
