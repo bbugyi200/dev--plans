@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Keep code examples inside Bob task drawers and land dev-29.1
-goal: Markdown, JSON and live edits agree on every drawer even when a code block's
-  info string contains backticks, and dev-29.1 and dev-29 close with verified results.
+goal:
+  Markdown, JSON and live edits agree on every drawer even when a code block's info
+  string contains backticks, and dev-29.1 and dev-29 close with verified results.
 size: medium
 proposed_by: bbugyi200.apollo.dev-29.1.land
 proposed_with: codex/gpt-6.3-astra
@@ -14,6 +15,11 @@ status: done
   [202612/drawer_sections.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/drawer_sections.md)
 - **BEAD:**
   [dev-29.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-29/dev-29.1.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.dev-29.1.land](https://github.com/bbugyi200/dev--agents/blob/main/sessions/bbugyi200.apollo.dev-29.1.land.md)
+- **COMMITS:**
+  - [0b99ab1](https://github.com/bbugyi200/dev--plans/commit/0b99ab1c476798c4512e282cb40af4f5b984ab18)
+    — docs(plans): mark the drawer sections epic as done
 
 # Keep code inside its Bob drawer and finish landing dev-29.1
 
