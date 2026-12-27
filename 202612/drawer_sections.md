@@ -42,7 +42,7 @@ proposed_by: bbugyi200.apollo.dev-29--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: dev-29
 create_time: 2026-12-26 13:35:00
-status: wip
+status: done
 bead_id: dev-29.1
 ---
 
