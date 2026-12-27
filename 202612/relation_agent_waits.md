@@ -99,7 +99,7 @@ parent_bead: dev-2c
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-26 15:49:49
-status: wip
+status: done
 bead_id: dev-2c.1
 ---
 
