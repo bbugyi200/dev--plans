@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Keep code examples inside Bob task drawers and land dev-29.1
-goal:
-  Markdown, JSON and live edits agree on every drawer even when a code block's info
-  string contains backticks, and dev-29.1 and dev-29 close with verified results.
+goal: Markdown, JSON and live edits agree on every drawer even when a code block's
+  info string contains backticks, and dev-29.1 and dev-29 close with verified results.
 size: medium
 proposed_by: bbugyi200.apollo.dev-29.1.land
 proposed_with: codex/gpt-6.3-astra
 bead: dev-29.1
-create_time: 2026-12-26 23:27:25
-status: wip
+status: done
 ---
 
 - **PARENT:**
