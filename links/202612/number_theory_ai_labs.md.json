@@ -1,0 +1,17 @@
+{
+  "artifact_ref": "plan:202612/number_theory_ai_labs.md",
+  "rows": [
+    {
+      "created_at": "2026-12-27T00:19:51Z",
+      "created_by": "bbugyi200.kellys_mbp.dev-2f",
+      "description": "prompt reference @plan:202612/number_theory_ai_labs.md",
+      "origin": "prompt_ref",
+      "relation": "cites",
+      "schema_version": 2,
+      "source_ref": "agent:bbugyi200.kellys_mbp.dev-2f",
+      "target_ref": "plan:202612/number_theory_ai_labs.md",
+      "uses": 1
+    }
+  ],
+  "schema_version": 2
+}

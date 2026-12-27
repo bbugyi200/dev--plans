@@ -192,3 +192,14 @@ so leave out the bead, the vault, personal details and local paths.
 - Claims by the labs read as claims, and inferences are labelled.
 - `git status` in the research repo shows only the report and its figure files.
 - No vault files were edited.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                          | Why                                                    | Uses |
+| -------- | --------------------------------- | ------------------------------------------------------ | ---: |
+| cited-by | agent:bbugyi200.kellys_mbp.dev-2f | prompt reference @plan:202612/number_theory_ai_labs.md |    1 |
+| read-by  | agent:dev-2f--code                | Implement the approved number theory AI labs plan      |    1 |
+
+<!-- sase:referenced-by:end -->
