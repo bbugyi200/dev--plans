@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "log_label",
+      "kind": "choice",
+      "ask": "What should the d key be called once it files a run in the Agent Log?",
+      "why": "\"Drop\" sounds like throwing away good work.",
+      "choices": [
+        {
+          "key": "log_run",
+          "label": "\"Log run\" for a run that happened; \"Drop\" stays for one that never started"
+        },
+        {
+          "key": "drop",
+          "label": "\"Drop\" everywhere, as today, although finished work is kept and not discarded"
+        }
+      ],
+      "default": "log_run",
+      "effective_default": "log_run",
+      "requested_verified": false
+    },
+    {
+      "id": "offline_owner",
+      "kind": "choice",
+      "ask": "What should a new tag do while the old run's machine is offline?",
+      "why": "Only that machine can confirm that the old agents have stopped.",
+      "choices": [
+        {
+          "key": "wait",
+          "label": "The tag waits and names the machine, for as long as that machine is off"
+        },
+        {
+          "key": "start_after_day",
+          "label": "The tag starts after 24 hours, perhaps beside agents that are still running"
+        }
+      ],
+      "default": "wait",
+      "effective_default": "wait",
+      "requested_verified": false
+    },
+    {
+      "id": "add_agent_log_term",
+      "kind": "toggle",
+      "ask": "Add an \"Agent Log\" entry to bob-cli's glossary memory?",
+      "why": "The task asks for it: \"add a good glossary memory strand for this\".",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "record_log_decision",
+      "kind": "toggle",
+      "ask": "Add a bob-cli decision record that one SASE block is live and any number are logged?",
+      "why": "The report suggests it, but nobody asked for it. It also marks two older records.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "link_sase_block_term",
+      "kind": "toggle",
+      "ask": "Mention logged SASE blocks in bob-cli's \"SASE Block\" glossary memory?",
+      "why": "The report suggests it, but nobody asked for it. The note stays correct without it.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
