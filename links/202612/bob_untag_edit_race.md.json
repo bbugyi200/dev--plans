@@ -1,0 +1,17 @@
+{
+  "artifact_ref": "plan:202612/bob_untag_edit_race.md",
+  "rows": [
+    {
+      "created_at": "2026-12-28T02:11:01Z",
+      "created_by": "bbugyi200.apollo.dev-2v",
+      "description": "prompt reference @plan:202612/bob_untag_edit_race.md",
+      "origin": "prompt_ref",
+      "relation": "cites",
+      "schema_version": 2,
+      "source_ref": "agent:bbugyi200.apollo.dev-2v",
+      "target_ref": "plan:202612/bob_untag_edit_race.md",
+      "uses": 1
+    }
+  ],
+  "schema_version": 2
+}

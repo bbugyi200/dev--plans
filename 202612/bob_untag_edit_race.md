@@ -282,3 +282,14 @@ block ID.
 - Holds after the claim. The agent note already shows those.
 - The SASE blocks user guide in the research repository. It is a dated study, and
   `docs/dispatch.md` is authoritative.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                      | Why                                                                                    | Uses |
+| -------- | ----------------------------- | -------------------------------------------------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.apollo.dev-2v | prompt reference @plan:202612/bob_untag_edit_race.md                                   |    1 |
+| read-by  | agent:dev-2v--code            | Check approved recovery and verification requirements before finalizing implementation |    2 |
+
+<!-- sase:referenced-by:end -->
