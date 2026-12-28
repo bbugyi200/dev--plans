@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "unaddressed_reports",
+      "kind": "toggle",
+      "ask": "On a public bead, keep today's row for a report that has no saved address?",
+      "why": "Hiding them would drop 25 of the 32 waiting links; the backfill shrinks this gap.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "private_cross_project",
+      "kind": "toggle",
+      "ask": "May a private bead name a private report that belongs to another project?",
+      "why": "Linked tasks already work this way on private beads.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "show_saved_commit",
+      "kind": "toggle",
+      "ask": "Also show the commit that Bryan's saved copy of the report came from?",
+      "why": "The reader opens the latest version and already warns when a report is superseded.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "authorless_reports",
+      "kind": "choice",
+      "ask": "What should a bead do with a linked report that has no recorded author?",
+      "why": "All 61 report links found so far have an author, so this is only a safety net.",
+      "choices": [
+        {
+          "key": "hide_likely_own",
+          "label": "Hidden if the link is incoming, unlabelled, and filed after dispatch"
+        },
+        {
+          "key": "always_show",
+          "label": "Always gets a row, so a bead may sometimes list its own report"
+        }
+      ],
+      "default": "hide_likely_own",
+      "effective_default": "hide_likely_own",
+      "requested_verified": false
+    },
+    {
+      "id": "embeds",
+      "kind": "toggle",
+      "ask": "Should an embed such as ![[note#^ref]] on a task count as a link to the report?",
+      "why": "Only one open task has such an embed.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
