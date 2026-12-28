@@ -1,19 +1,18 @@
 ---
 tier: epic
 title: Run several agents on one Obsidian task, one after another
-goal: "Pressing d on an Agent Card files the finished or failed run in a new Agent Log
-  on its task, stops anything still running, and clears the task line. A new SASE block
-  and #agent then launch the next run, whose bead links to the previous one.
+goal: 'Pressing d on an Agent Card files the finished or failed run in a new Agent
+  Log on its task, stops anything still running, and clears the task line. A new SASE
+  block and #agent then launch the next run, whose bead links to the previous one.
 
-  "
+  '
 decisions:
   log_label:
     ask: What should the d key be called once it files a run in the Agent Log?
     choices:
-      log_run:
-        '"Log run" for a run that happened; "Drop" stays for one that never started'
-      drop:
-        '"Drop" everywhere, as today, although finished work is kept and not discarded'
+      log_run: '"Log run" for a run that happened; "Drop" stays for one that never
+        started'
+      drop: '"Drop" everywhere, as today, although finished work is kept and not discarded'
     default: log_run
     why: '"Drop" sounds like throwing away good work.'
     answer: log_run
@@ -21,8 +20,8 @@ decisions:
     ask: What should a new tag do while the old run's machine is offline?
     choices:
       wait: The tag waits and names the machine, for as long as that machine is off
-      start_after_day:
-        The tag starts after 24 hours, perhaps beside agents that are still running
+      start_after_day: The tag starts after 24 hours, perhaps beside agents that are
+        still running
     default: wait
     why: Only that machine can confirm that the old agents have stopped.
     answer: wait
@@ -32,116 +31,105 @@ decisions:
     why: 'The task asks for it: "add a good glossary memory strand for this".'
     answer: true
   record_log_decision:
-    ask:
-      Add a bob-cli decision record that one SASE block is live and any number are
-      logged?
+    ask: Add a bob-cli decision record that one SASE block is live and any number
+      are logged?
     default: false
-    why:
-      The report suggests it, but nobody asked for it. It also marks two older records.
+    why: The report suggests it, but nobody asked for it. It also marks two older
+      records.
     answer: true
   link_sase_block_term:
     ask: Mention logged SASE blocks in bob-cli's "SASE Block" glossary memory?
     default: false
-    why:
-      The report suggests it, but nobody asked for it. The note stays correct without
+    why: The report suggests it, but nobody asked for it. The note stays correct without
       it.
     answer: true
 phases:
-  - id: format
-    title: Bob knows the Agent Log
-    depends_on: []
-    size: medium
-    description:
-      "format: register the Agent Log as a managed log in bob-cli, with one entry
-      format, one parser, shared vectors, and Work Log treatment in every task verb and
-      sync merge."
-  - id: recipe
-    title: Agent notes keep the recipe and the log stamps
-    depends_on: []
-    size: medium
-    description:
-      "recipe: save the exact SASE block on the agent note at pickup in bob-cli, and add
-      the logged_at, logged_state and log_settled_at keys with their update flag."
-  - id: log_run
-    title: bob agents drop --log
-    depends_on:
-      - format
-      - recipe
-    size: medium
-    description:
-      "log_run: add --log and --keep-recipe to bob agents drop, behind the
-      agents.run_log switch, as a crash-safe local write."
-  - id: requests
-    title: Bob reports logged runs
-    depends_on:
-      - format
-      - recipe
-    size: medium
-    description:
-      "requests: report logged_runs on each request, keep logged agent notes pointing at
-      a moved task, and give waiting tasks an agent_logged reason, in bob-cli."
-  - id: settle
-    title: The owner stops and settles a logged run
-    depends_on:
-      - recipe
-    size: medium
-    description:
-      "settle: teach sase-bob's cancel desk to finish logged runs in any state, and keep
-      harvest and the card reactions away from them."
-  - id: next_run
-    title: The next run waits, starts, and knows the last one
-    depends_on:
-      - requests
-      - settle
-    size: medium
-    description:
-      "next_run: hold a new tag until the logged run is settled, accept it without the
-      old link, and link and quote the previous run on the new bead, in sase-bob."
-  - id: look
-    title: The Agent Log in Obsidian
-    depends_on:
-      - format
-    size: medium
-    description:
-      "look: copy the log grammar into the plugin twins and give the Agent Log its icon,
-      count, folding and quiet links, in bob-plugins."
-  - id: card
-    title: d and n log the run
-    depends_on:
-      - log_run
-      - requests
-      - look
-    size: medium
-    description:
-      "card: make d on the Agent Card and Run again on the Task Card log the run, with
-      editor saving, confirmation and the stopping mark, in bob-plugins."
-  - id: prove
-    title: Prove the whole loop on scratch vaults
-    depends_on:
-      - next_run
-      - card
-    size: medium
-    description:
-      "prove: add end-to-end and crash tests with real bob, sase and Obsidian on
-      throwaway vaults, and fix what they find."
-  - id: guide
-    title: Docs and memory
-    depends_on:
-      - next_run
-      - card
-    size: small
-    description:
-      "guide: write the user guide for repeat runs in the three repositories and make
-      the memory changes that were accepted."
-  - id: turn_on
-    title: Turn it on
-    depends_on:
-      - prove
-      - guide
-    size: small
-    description:
-      "turn_on: prove that every dispatch machine is ready, then set agents.run_log in
-      the shared Bob config through chezmoi."
+- id: format
+  title: Bob knows the Agent Log
+  depends_on: []
+  size: medium
+  description: 'format: register the Agent Log as a managed log in bob-cli, with one
+    entry format, one parser, shared vectors, and Work Log treatment in every task
+    verb and sync merge.'
+- id: recipe
+  title: Agent notes keep the recipe and the log stamps
+  depends_on: []
+  size: medium
+  description: 'recipe: save the exact SASE block on the agent note at pickup in bob-cli,
+    and add the logged_at, logged_state and log_settled_at keys with their update
+    flag.'
+- id: log_run
+  title: bob agents drop --log
+  depends_on:
+  - format
+  - recipe
+  size: medium
+  description: 'log_run: add --log and --keep-recipe to bob agents drop, behind the
+    agents.run_log switch, as a crash-safe local write.'
+- id: requests
+  title: Bob reports logged runs
+  depends_on:
+  - format
+  - recipe
+  size: medium
+  description: 'requests: report logged_runs on each request, keep logged agent notes
+    pointing at a moved task, and give waiting tasks an agent_logged reason, in bob-cli.'
+- id: settle
+  title: The owner stops and settles a logged run
+  depends_on:
+  - recipe
+  size: medium
+  description: 'settle: teach sase-bob''s cancel desk to finish logged runs in any
+    state, and keep harvest and the card reactions away from them.'
+- id: next_run
+  title: The next run waits, starts, and knows the last one
+  depends_on:
+  - requests
+  - settle
+  size: medium
+  description: 'next_run: hold a new tag until the logged run is settled, accept it
+    without the old link, and link and quote the previous run on the new bead, in
+    sase-bob.'
+- id: look
+  title: The Agent Log in Obsidian
+  depends_on:
+  - format
+  size: medium
+  description: 'look: copy the log grammar into the plugin twins and give the Agent
+    Log its icon, count, folding and quiet links, in bob-plugins.'
+- id: card
+  title: d and n log the run
+  depends_on:
+  - log_run
+  - requests
+  - look
+  size: medium
+  description: 'card: make d on the Agent Card and Run again on the Task Card log
+    the run, with editor saving, confirmation and the stopping mark, in bob-plugins.'
+- id: prove
+  title: Prove the whole loop on scratch vaults
+  depends_on:
+  - next_run
+  - card
+  size: medium
+  description: 'prove: add end-to-end and crash tests with real bob, sase and Obsidian
+    on throwaway vaults, and fix what they find.'
+- id: guide
+  title: Docs and memory
+  depends_on:
+  - next_run
+  - card
+  size: small
+  description: 'guide: write the user guide for repeat runs in the three repositories
+    and make the memory changes that were accepted.'
+- id: turn_on
+  title: Turn it on
+  depends_on:
+  - prove
+  - guide
+  size: small
+  description: 'turn_on: prove that every dispatch machine is ready, then set agents.run_log
+    in the shared Bob config through chezmoi.'
 proposed_by: bbugyi200.athena.dev-35.plan
 proposed_with: claude/opus
 parent_bead: dev-35
@@ -149,10 +137,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-28 14:22:43
 status: wip
+bead_id: dev-35.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/obsidian_agent_log.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/obsidian_agent_log.md)
+- **PROMPT:** [prompts/202612/obsidian_agent_log.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/obsidian_agent_log.md)
+- **BEAD:** [dev-35.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-35/dev-35.1.md)
 
 <!-- sase:links:start -->
 
