@@ -3,74 +3,70 @@ tier: epic
 title: Show a Bob task's research reports on its bead
 goal: 'When a Bob task links to a research report that another agent wrote, its bead
   names the report on the row it already shows, and `sase artifact read -p <project>
-  <ref> "<why>"` opens that report from a fresh workspace of any project. No bead lists
-  its own report, no public bead names a private one, and no dispatch is held or failed
-  by a lookup.
+  <ref> "<why>"` opens that report from a fresh workspace of any project. No bead
+  lists its own report, no public bead names a private one, and no dispatch is held
+  or failed by a lookup.
 
   '
 phases:
-  - id: reader
-    title: Read a report from any project (sase)
-    depends_on: []
-    size: medium
-    description:
-      "reader: add `-p/--project` to `sase artifact read`, `show`, `path`, and `open`;
-      fall back to SASE's hidden sidecar clone when a document is missing; accept
-      project names that leftover folders make ambiguous today; and audit reads of
-      another project's report without publishing a link for them."
-  - id: address
-    title: Send each linked report's address (bob-cli)
-    depends_on: []
-    size: medium
-    description:
-      "address: add an optional `report` object (title, captured, agent, repo) to every
-      link target in `bob agents requests` that is an agent report's note or its reading
-      task. The address comes from the saved source record. Additive JSON, no schema
-      bump."
-  - id: backfill
-    title: Fill in addresses for older reports (bob-cli)
-    depends_on: []
-    size: small
-    description:
-      "backfill: extend `bob ref recatalog` to save the Git remote, path, and commit of
-      an older report when its original file is still on this machine and matches the
-      saved copy. Agents only build and test it; Bryan runs it on the vault."
-  - id: rows
-    title: Report rows in Linked Tasks (sase-bob)
-    depends_on:
-      - reader
-      - address
-    size: medium
-    description:
-      "rows: turn a linked report into one confirmed Linked Tasks row, leave out reports
-      the bead's own agents wrote, count private reports on public beads without naming
-      them, apply the same rules to late links, and add the reading rule to the bead."
-  - id: words
-    title: The same words inside the task text (sase-bob)
-    depends_on:
-      - rows
-    size: medium
-    description:
-      "words: add `(report in <project> · research:<path>)` after a confirmed report's
-      link in the Bob Task text, teach the live-update comparison to ignore those words,
-      and raise the renderer version so that no running agent is interrupted by the
-      change."
-  - id: rollout
-    title: Prove it on two real tasks, install, and link the research
-    depends_on:
-      - words
-      - backfill
-    size: small
-    description:
-      "rollout: preview the two acceptance tasks with the landed code, time the lookup,
-      add the public research links to the sase-bob docs and the research index, and
-      propose any reinstall that this machine needs through a gate."
+- id: reader
+  title: Read a report from any project (sase)
+  depends_on: []
+  size: medium
+  description: 'reader: add `-p/--project` to `sase artifact read`, `show`, `path`,
+    and `open`; fall back to SASE''s hidden sidecar clone when a document is missing;
+    accept project names that leftover folders make ambiguous today; and audit reads
+    of another project''s report without publishing a link for them.'
+- id: address
+  title: Send each linked report's address (bob-cli)
+  depends_on: []
+  size: medium
+  description: 'address: add an optional `report` object (title, captured, agent,
+    repo) to every link target in `bob agents requests` that is an agent report''s
+    note or its reading task. The address comes from the saved source record. Additive
+    JSON, no schema bump.'
+- id: backfill
+  title: Fill in addresses for older reports (bob-cli)
+  depends_on: []
+  size: small
+  description: 'backfill: extend `bob ref recatalog` to save the Git remote, path,
+    and commit of an older report when its original file is still on this machine
+    and matches the saved copy. Agents only build and test it; Bryan runs it on the
+    vault.'
+- id: rows
+  title: Report rows in Linked Tasks (sase-bob)
+  depends_on:
+  - reader
+  - address
+  size: medium
+  description: 'rows: turn a linked report into one confirmed Linked Tasks row, leave
+    out reports the bead''s own agents wrote, count private reports on public beads
+    without naming them, apply the same rules to late links, and add the reading rule
+    to the bead.'
+- id: words
+  title: The same words inside the task text (sase-bob)
+  depends_on:
+  - rows
+  size: medium
+  description: 'words: add `(report in <project> · research:<path>)` after a confirmed
+    report''s link in the Bob Task text, teach the live-update comparison to ignore
+    those words, and raise the renderer version so that no running agent is interrupted
+    by the change.'
+- id: rollout
+  title: Prove it on two real tasks, install, and link the research
+  depends_on:
+  - words
+  - backfill
+  size: small
+  description: 'rollout: preview the two acceptance tasks with the landed code, time
+    the lookup, add the public research links to the sase-bob docs and the research
+    index, and propose any reinstall that this machine needs through a gate.'
 decisions:
   unaddressed_reports:
     ask: On a public bead, keep today's row for a report that has no saved address?
     default: true
-    why:
-      Hiding them would drop 25 of the 32 waiting links; the backfill shrinks this gap.
+    why: Hiding them would drop 25 of the 32 waiting links; the backfill shrinks this
+      gap.
     answer: true
   private_cross_project:
     ask: May a private bead name a private report that belongs to another project?
@@ -80,17 +76,17 @@ decisions:
   show_saved_commit:
     ask: Also show the commit that Bryan's saved copy of the report came from?
     default: false
-    why:
-      The reader opens the latest version and already warns when a report is superseded.
+    why: The reader opens the latest version and already warns when a report is superseded.
     answer: false
   authorless_reports:
     ask: What should a bead do with a linked report that has no recorded author?
     choices:
-      hide_likely_own:
-        Hidden if the link is incoming, unlabelled, and filed after dispatch
+      hide_likely_own: Hidden if the link is incoming, unlabelled, and filed after
+        dispatch
       always_show: Always gets a row, so a bead may sometimes list its own report
     default: hide_likely_own
-    why: All 61 report links found so far have an author, so this is only a safety net.
+    why: All 61 report links found so far have an author, so this is only a safety
+      net.
     answer: hide_likely_own
   embeds:
     ask: Should an embed such as ![[note#^ref]] on a task count as a link to the report?
@@ -104,10 +100,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-27 22:19:00
 status: wip
+bead_id: dev-2z.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_task_report_links.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/bob_task_report_links.md)
+- **PROMPT:** [prompts/202612/bob_task_report_links.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/bob_task_report_links.md)
+- **BEAD:** [dev-2z.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-2z/dev-2z.1.md)
 
 <!-- sase:links:start -->
 
