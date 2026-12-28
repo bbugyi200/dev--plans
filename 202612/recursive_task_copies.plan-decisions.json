@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "further_tasks",
+      "kind": "choice",
+      "ask": "What should a copy do with a linked task that has no bead?",
+      "why": "You asked for recursion, and sections add it without adding files.",
+      "choices": [
+        {
+          "key": "sections",
+          "label": "Copy it into the same file as a \u00a7 section, and follow its links the same way"
+        },
+        {
+          "key": "names_only",
+          "label": "Show its title and status only; bead references stay, nothing further is copied"
+        }
+      ],
+      "default": "sections",
+      "effective_default": "sections",
+      "requested_verified": false
+    },
+    {
+      "id": "private_link_words",
+      "kind": "toggle",
+      "ask": "Should a copy hide the words of a link to a task that the bead may not show?",
+      "why": "Copies already show the words Bob displays, and the contract says so.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "further_rows_on_bead",
+      "kind": "toggle",
+      "ask": "Should the bead's own Linked Tasks section also list the further tasks?",
+      "why": "Every worker would pay for text that few of them need.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "opening_hint",
+      "kind": "toggle",
+      "ask": "Should the bead tell workers which command opens a copy?",
+      "why": "Agents opened a copy on all five beads studied, without help.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "depth_setting",
+      "kind": "toggle",
+      "ask": "Should there be a setting for how many steps a copy follows?",
+      "why": "The limit of 20 tasks read per bead already bounds it.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
