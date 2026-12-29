@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "dev_switch",
+      "kind": "choice",
+      "ask": "Once the other six areas are done, how should dev's own local clones be switched?",
+      "why": "An agent running in dev keeps dev busy, so the switch has to run from another project.",
+      "choices": [
+        {
+          "key": "one_approval",
+          "label": "You approve one +fleet agent; new +dev launches wait on each machine while it works"
+        },
+        {
+          "key": "stay_on_redirects",
+          "label": "dev keeps working through GitHub's redirects, and a task bead tracks the switch"
+        }
+      ],
+      "default": "one_approval",
+      "effective_default": "one_approval",
+      "requested_verified": false
+    },
+    {
+      "id": "name_private_areas",
+      "kind": "toggle",
+      "ask": "Should the public life README name the private areas, with one neutral line each and no links?",
+      "why": "The README makes little sense without them, and public reports already name them.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "move_archives",
+      "kind": "toggle",
+      "ask": "Should dev's two private prepurge archives move as well?",
+      "why": "They are backups of history you purged on purpose, not sidecars.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "file_sase_fix",
+      "kind": "toggle",
+      "ask": "Should the land agent file a SASE task so gh:bugyi-life/<area> finds the existing project?",
+      "why": "Until that is fixed, launching by the new repo name creates a second project.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "update_links_note",
+      "kind": "toggle",
+      "ask": "Update the public_research_links.md memory note to name the new owner?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "public_research_links.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "public_research_links.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "public_research_links.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
