@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "doctor_check",
+      "kind": "choice",
+      "ask": "Should `sase bob doctor` warn when a run has been stopping for over 15 minutes?",
+      "why": "love-7 has been stuck since Dec 27 while doctor reported 0 errors",
+      "choices": [
+        {
+          "key": "warn",
+          "label": "Dispatch remembers when it first saw each stop and doctor names overdue runs"
+        },
+        {
+          "key": "skip",
+          "label": "Only the fix lands and a future stuck run still reads as an ordinary wait"
+        }
+      ],
+      "default": "warn",
+      "effective_default": "warn",
+      "requested_verified": false
+    }
+  ]
+}
