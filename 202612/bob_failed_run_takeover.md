@@ -1,52 +1,49 @@
 ---
 tier: epic
 title: Let a new agent finish a failed Bob task
-goal:
-  When a Bob task's agent has failed, launching another agent on its plan or bead takes
-  over the same bead, the same Agent Card goes back to Running and then Review, and a
-  launch is refused while the earlier agent may still be working.
+goal: When a Bob task's agent has failed, launching another agent on its plan or bead
+  takes over the same bead, the same Agent Card goes back to Running and then Review,
+  and a launch is refused while the earlier agent may still be working.
 decisions:
   wrong_project:
-    ask:
-      What should `#coder:<plan>` do when you typed a different project than the plan's?
+    ask: What should `#coder:<plan>` do when you typed a different project than the
+      plan's?
     choices:
       refuse: The launch stops and prints the corrected prompt for you to paste
-      switch:
-        The agent starts in the plan's project, with a notice that says the project
-        changed
+      switch: The agent starts in the plan's project, with a notice that says the
+        project changed
     default: refuse
-    why: An agent shouldn't change repositories unasked. Your recording hits this case.
+    why: An agent shouldn't change repositories unasked. Your recording hits this
+      case.
     answer: refuse
   closed_bead:
     ask: What should `#coder:<plan>` do when the plan's bead is already closed?
     choices:
-      refuse:
-        The launch stops, shows how the bead ended, and suggests `sase bead open <id>`
-      unbound:
-        The agent starts without a bead, as it does today, and the card never moves
+      refuse: The launch stops, shows how the bead ended, and suggests `sase bead
+        open <id>`
+      unbound: The agent starts without a bead, as it does today, and the card never
+        moves
     default: refuse
     why: Otherwise finished work gets built a second time.
     answer: refuse
   live_agent:
     ask: How do you replace an agent that is still alive?
     choices:
-      stop_first:
-        You stop it yourself; the refusal prints the exact `sase agent kill` command
-      kill_option:
-        "`sase run` also gets an option that kills the old agent and then takes over"
+      stop_first: You stop it yourself; the refusal prints the exact `sase agent kill`
+        command
+      kill_option: '`sase run` also gets an option that kills the old agent and then
+        takes over'
     default: stop_first
     why: The earlier agent may hold unsaved work or be waiting for your approval.
     answer: stop_first
   hand_return:
-    ask:
-      A failed run's bead has a return that you recorded by hand. Which agent decides
+    ask: A failed run's bead has a return that you recorded by hand. Which agent decides
       the card?
     choices:
       first_agent: The first agent still does, as today, so the card can stay Failed
       trust_return: Your return does, so the card moves to Review
     default: first_agent
-    why:
-      No agent run is behind a return you typed, so there is nothing to check it
+    why: No agent run is behind a return you typed, so there is nothing to check it
       against.
     answer: first_agent
   old_bob:
@@ -58,81 +55,73 @@ decisions:
     why: It lasts only until the next daily `bob` release is installed.
     answer: skip
 phases:
-  - id: credit
-    title: Judge the card by the agent that returned the work
-    size: small
-    depends_on: []
-    description:
-      'credit: In sase-bob, read who recorded a bead''s return and in which run, and
-      judge a failed or ended run''s card by that agent once it has settled. Route a
-      planning swarm''s bead down the plan path whenever the swarm had a planner. See
-      "Phase credit" in the epic plan.'
-  - id: bob_resume
-    title: Add a resume option to bob agents update
-    size: small
-    depends_on: []
-    description:
-      'bob_resume: In bob-cli, add one dispatch-only option to `bob agents update` that
-      moves a Failed agent note back to an active state for the same request, and refuse
-      it everywhere else. See "Phase bob_resume" in the epic plan.'
-  - id: rule
-    title: Put the takeover rule in sase-core
-    size: small
-    depends_on: []
-    description:
-      'rule: In sase-core, add a pure function and its Python binding that turn a
-      bead''s status and stranded-work verdict into take over, ordinary claim, or a
-      refusal with a reason code. No sase change here. See "Phase rule" in the epic
-      plan.'
-  - id: card_resume
-    title: Return the card to Running when a new agent takes over
-    size: medium
-    depends_on:
-      - credit
-      - bob_resume
-    description:
-      'card_resume: In sase-bob, add one guarded ledger operation that points a Failed
-      request at its new worker and moves it to Launched, write the card through bob''s
-      resume option, and alert again if the new worker fails. See "Phase card_resume" in
-      the epic plan.'
-  - id: takeover
-    title: Take over a dead agent's bead at launch
-    size: medium
-    depends_on:
-      - rule
-      - card_resume
-    description:
-      'takeover: In sase, check the takeover rule before a bead launch starts and again
-      when the runner claims, under a machine-wide lock for that bead, so exactly one
-      new agent wins and a live one is never replaced. See "Phase takeover" in the epic
-      plan.'
-  - id: coder_bind
-    title: Tie a typed coder launch to its plan's bead
-    size: medium
-    depends_on:
-      - takeover
-    description:
-      'coder_bind: In sase, resolve `#coder:<plan>` to the plan''s project, planner
-      session and bead before macros expand, then launch it through the takeover check.
-      See "Phase coder_bind" in the epic plan.'
-  - id: bob_claim
-    title: Let a running agent claim by bead ID or plan
-    size: medium
-    depends_on:
-      - coder_bind
-    description:
-      'bob_claim: In sase-bob, let `sase bob claim` accept a Bob bead ID or a plan,
-      apply the same takeover rule, and print the return instructions; update the
-      `/bob_claim` skill to match. See "Phase bob_claim" in the epic plan.'
-  - id: proof
-    title: Prove the rescue with real bob and SASE
-    size: medium
-    depends_on:
-      - bob_claim
-    description:
-      'proof: In sase-bob''s end-to-end suite, replay the failed-run rescue and its
-      refusals against a real `bob` and a real SASE, and fix what they show. See "Phase
-      proof" in the epic plan.'
+- id: credit
+  title: Judge the card by the agent that returned the work
+  size: small
+  depends_on: []
+  description: 'credit: In sase-bob, read who recorded a bead''s return and in which
+    run, and judge a failed or ended run''s card by that agent once it has settled.
+    Route a planning swarm''s bead down the plan path whenever the swarm had a planner.
+    See "Phase credit" in the epic plan.'
+- id: bob_resume
+  title: Add a resume option to bob agents update
+  size: small
+  depends_on: []
+  description: 'bob_resume: In bob-cli, add one dispatch-only option to `bob agents
+    update` that moves a Failed agent note back to an active state for the same request,
+    and refuse it everywhere else. See "Phase bob_resume" in the epic plan.'
+- id: rule
+  title: Put the takeover rule in sase-core
+  size: small
+  depends_on: []
+  description: 'rule: In sase-core, add a pure function and its Python binding that
+    turn a bead''s status and stranded-work verdict into take over, ordinary claim,
+    or a refusal with a reason code. No sase change here. See "Phase rule" in the
+    epic plan.'
+- id: card_resume
+  title: Return the card to Running when a new agent takes over
+  size: medium
+  depends_on:
+  - credit
+  - bob_resume
+  description: 'card_resume: In sase-bob, add one guarded ledger operation that points
+    a Failed request at its new worker and moves it to Launched, write the card through
+    bob''s resume option, and alert again if the new worker fails. See "Phase card_resume"
+    in the epic plan.'
+- id: takeover
+  title: Take over a dead agent's bead at launch
+  size: medium
+  depends_on:
+  - rule
+  - card_resume
+  description: 'takeover: In sase, check the takeover rule before a bead launch starts
+    and again when the runner claims, under a machine-wide lock for that bead, so
+    exactly one new agent wins and a live one is never replaced. See "Phase takeover"
+    in the epic plan.'
+- id: coder_bind
+  title: Tie a typed coder launch to its plan's bead
+  size: medium
+  depends_on:
+  - takeover
+  description: 'coder_bind: In sase, resolve `#coder:<plan>` to the plan''s project,
+    planner session and bead before macros expand, then launch it through the takeover
+    check. See "Phase coder_bind" in the epic plan.'
+- id: bob_claim
+  title: Let a running agent claim by bead ID or plan
+  size: medium
+  depends_on:
+  - coder_bind
+  description: 'bob_claim: In sase-bob, let `sase bob claim` accept a Bob bead ID
+    or a plan, apply the same takeover rule, and print the return instructions; update
+    the `/bob_claim` skill to match. See "Phase bob_claim" in the epic plan.'
+- id: proof
+  title: Prove the rescue with real bob and SASE
+  size: medium
+  depends_on:
+  - bob_claim
+  description: 'proof: In sase-bob''s end-to-end suite, replay the failed-run rescue
+    and its refusals against a real `bob` and a real SASE, and fix what they show.
+    See "Phase proof" in the epic plan.'
 proposed_by: bbugyi200.athena.dev-3m.plan
 proposed_with: claude/opus
 parent_bead: dev-3m
@@ -140,10 +129,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-29 10:25:29
 status: wip
+bead_id: dev-3m.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_failed_run_takeover.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/bob_failed_run_takeover.md)
+- **PROMPT:** [prompts/202612/bob_failed_run_takeover.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/bob_failed_run_takeover.md)
+- **BEAD:** [dev-3m.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-3m/dev-3m.1.md)
 
 <!-- sase:links:start -->
 
