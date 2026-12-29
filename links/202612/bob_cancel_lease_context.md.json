@@ -1,0 +1,17 @@
+{
+  "artifact_ref": "plan:202612/bob_cancel_lease_context.md",
+  "rows": [
+    {
+      "created_at": "2026-12-29T18:42:45Z",
+      "created_by": "bbugyi200.athena.dev-3l",
+      "description": "prompt reference @plan:202612/bob_cancel_lease_context.md",
+      "origin": "prompt_ref",
+      "relation": "cites",
+      "schema_version": 2,
+      "source_ref": "agent:bbugyi200.athena.dev-3l",
+      "target_ref": "plan:202612/bob_cancel_lease_context.md",
+      "uses": 1
+    }
+  ],
+  "schema_version": 2
+}

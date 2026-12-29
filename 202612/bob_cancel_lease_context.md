@@ -274,3 +274,15 @@ sase bead close dev-3l --note "<what was verified>"
 ```
 
 If the fix landed but the migrate task did not start, return `partial` and say why.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                      | Why                                                       | Uses |
+| -------- | ----------------------------- | --------------------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.athena.dev-3l | prompt reference @plan:202612/bob_cancel_lease_context.md |    1 |
+| read-by  | agent:dev-3l--code            | Implement the approved plan                               |    1 |
+| read-by  | agent:dev-3v                  | Compare dev-3l's approved plan with dev-3m                |    1 |
+
+<!-- sase:referenced-by:end -->
