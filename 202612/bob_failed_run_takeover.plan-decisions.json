@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "wrong_project",
+      "kind": "choice",
+      "ask": "What should `#coder:<plan>` do when you typed a different project than the plan's?",
+      "why": "An agent shouldn't change repositories unasked. Your recording hits this case.",
+      "choices": [
+        {
+          "key": "refuse",
+          "label": "The launch stops and prints the corrected prompt for you to paste"
+        },
+        {
+          "key": "switch",
+          "label": "The agent starts in the plan's project, with a notice that says the project changed"
+        }
+      ],
+      "default": "refuse",
+      "effective_default": "refuse",
+      "requested_verified": false
+    },
+    {
+      "id": "closed_bead",
+      "kind": "choice",
+      "ask": "What should `#coder:<plan>` do when the plan's bead is already closed?",
+      "why": "Otherwise finished work gets built a second time.",
+      "choices": [
+        {
+          "key": "refuse",
+          "label": "The launch stops, shows how the bead ended, and suggests `sase bead open <id>`"
+        },
+        {
+          "key": "unbound",
+          "label": "The agent starts without a bead, as it does today, and the card never moves"
+        }
+      ],
+      "default": "refuse",
+      "effective_default": "refuse",
+      "requested_verified": false
+    },
+    {
+      "id": "live_agent",
+      "kind": "choice",
+      "ask": "How do you replace an agent that is still alive?",
+      "why": "The earlier agent may hold unsaved work or be waiting for your approval.",
+      "choices": [
+        {
+          "key": "stop_first",
+          "label": "You stop it yourself; the refusal prints the exact `sase agent kill` command"
+        },
+        {
+          "key": "kill_option",
+          "label": "`sase run` also gets an option that kills the old agent and then takes over"
+        }
+      ],
+      "default": "stop_first",
+      "effective_default": "stop_first",
+      "requested_verified": false
+    },
+    {
+      "id": "hand_return",
+      "kind": "choice",
+      "ask": "A failed run's bead has a return that you recorded by hand. Which agent decides the card?",
+      "why": "No agent run is behind a return you typed, so there is nothing to check it against.",
+      "choices": [
+        {
+          "key": "first_agent",
+          "label": "The first agent still does, as today, so the card can stay Failed"
+        },
+        {
+          "key": "trust_return",
+          "label": "Your return does, so the card moves to Review"
+        }
+      ],
+      "default": "first_agent",
+      "effective_default": "first_agent",
+      "requested_verified": false
+    },
+    {
+      "id": "old_bob",
+      "kind": "choice",
+      "ask": "What should sase-bob do when the installed `bob` is too old to resume a card?",
+      "why": "It lasts only until the next daily `bob` release is installed.",
+      "choices": [
+        {
+          "key": "skip",
+          "label": "The card stays Failed while the new agent works, then still moves to Review"
+        },
+        {
+          "key": "skip_and_tell",
+          "label": "The same, plus one notice that asks you to update `bob`"
+        }
+      ],
+      "default": "skip",
+      "effective_default": "skip",
+      "requested_verified": false
+    }
+  ]
+}
