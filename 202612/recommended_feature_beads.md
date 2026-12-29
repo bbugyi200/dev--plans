@@ -1,77 +1,71 @@
 ---
 tier: epic
 title: Build the four feature beads that dev-42 recommended
-goal: "sase-bob sets up against SASE source without compiling Rust and passes its
-  research tests, bob names the machine that owns each agent run, relating a task says
-  when that starts an agent (in the terminal and in Obsidian), and the public research
-  index and the Bob repositories' docs link to each other.
+goal: 'sase-bob sets up against SASE source without compiling Rust and passes its
+  research tests, bob names the machine that owns each agent run, relating a task
+  says when that starts an agent (in the terminal and in Obsidian), and the public
+  research index and the Bob repositories'' docs link to each other.
 
-  "
+  '
 phases:
-  - id: setup
-    title: Set up sase-bob from a prebuilt core, with the research provider
-    depends_on: []
-    size: medium
-    description:
-      "setup: In sase-bob, let `just install-venv` install a prebuilt sase-core wheel
-      named by SASE_CORE_WHEEL, and always install the research provider in a source
-      setup, locally and in CI. Covers dev-2j and dev-15."
-  - id: owner_view
-    title: Name the owning machine in bob agents list and show
-    depends_on: []
-    size: small
-    description:
-      "owner_view: In bob-cli, add `owner` and `owned` to every agent note's JSON, and
-      name the machine in the text of `bob agents list` and `show`. First half of
-      dev-3p."
-  - id: owner_use
-    title: Read the owner in sase-bob instead of probing for it
-    depends_on:
-      - setup
-      - owner_view
-    size: small
-    description:
-      "owner_use: In sase-bob, decide whether a logged run is this machine's from the
-      note's `owned` field. Keep the old probe when the verdict is missing or null.
-      Second half of dev-3p."
-  - id: starts_cli
-    title: Say which agents bob task relate starts
-    depends_on: []
-    size: medium
-    description:
-      'starts_cli: In bob-cli, add `agent_starts[]` to the JSON of `bob task relate` and
-      "starts 1 agent" to its text. Fix how both relate and capture count starts through
-      a finished replacement. First half of dev-2q.'
-  - id: starts_notice
-    title: Show the started agents in Obsidian's relate notice
-    depends_on:
-      - starts_cli
-    size: small
-    description:
-      'starts_notice: In bob-plugins, add "starts 1 agent" to the notice that follows a
-      closing label which moves dependent tasks. Second half of dev-2q.'
-  - id: links
-    title: Link the public research and the Bob docs both ways
-    depends_on:
-      - setup
-      - starts_notice
-    size: medium
-    description:
-      "links: Index the plan review study under bob-plugins, link it and its docs page
-      both ways, and apply the reviewer's choices for the memory table and the sase-bob
-      study. Covers dev-23, dev-y and dev-o."
+- id: setup
+  title: Set up sase-bob from a prebuilt core, with the research provider
+  depends_on: []
+  size: medium
+  description: 'setup: In sase-bob, let `just install-venv` install a prebuilt sase-core
+    wheel named by SASE_CORE_WHEEL, and always install the research provider in a
+    source setup, locally and in CI. Covers dev-2j and dev-15.'
+- id: owner_view
+  title: Name the owning machine in bob agents list and show
+  depends_on: []
+  size: small
+  description: 'owner_view: In bob-cli, add `owner` and `owned` to every agent note''s
+    JSON, and name the machine in the text of `bob agents list` and `show`. First
+    half of dev-3p.'
+- id: owner_use
+  title: Read the owner in sase-bob instead of probing for it
+  depends_on:
+  - setup
+  - owner_view
+  size: small
+  description: 'owner_use: In sase-bob, decide whether a logged run is this machine''s
+    from the note''s `owned` field. Keep the old probe when the verdict is missing
+    or null. Second half of dev-3p.'
+- id: starts_cli
+  title: Say which agents bob task relate starts
+  depends_on: []
+  size: medium
+  description: 'starts_cli: In bob-cli, add `agent_starts[]` to the JSON of `bob task
+    relate` and "starts 1 agent" to its text. Fix how both relate and capture count
+    starts through a finished replacement. First half of dev-2q.'
+- id: starts_notice
+  title: Show the started agents in Obsidian's relate notice
+  depends_on:
+  - starts_cli
+  size: small
+  description: 'starts_notice: In bob-plugins, add "starts 1 agent" to the notice
+    that follows a closing label which moves dependent tasks. Second half of dev-2q.'
+- id: links
+  title: Link the public research and the Bob docs both ways
+  depends_on:
+  - setup
+  - starts_notice
+  size: medium
+  description: 'links: Index the plan review study under bob-plugins, link it and
+    its docs page both ways, and apply the reviewer''s choices for the memory table
+    and the sase-bob study. Covers dev-23, dev-y and dev-o.'
 decisions:
   sase_bob_study:
     ask: Also publish a public edition of the sase-bob design study (dev-o)?
     default: true
-    why:
-      dev-42 suggests doing it with dev-23. It is the largest part of the links phase.
+    why: dev-42 suggests doing it with dev-23. It is the largest part of the links
+      phase.
     answer: true
   update_links_note:
     ask: Add the four missing repositories to the table in public_research_links.md?
     default: true
     memory:
-      - public_research_links.md
+    - public_research_links.md
     corrects: This table records how to edit each one.
     answer: false
 proposed_by: bbugyi200.athena.dev-43--review
@@ -81,7 +75,10 @@ decided_by: reviewer
 decided_via: cli
 create_time: 2026-12-29 18:49:49
 status: wip
+bead_id: dev-43.1
 ---
+
+- **BEAD:** [dev-43.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-43/dev-43.1.md)
 
 # Build the four feature beads that dev-42 recommended
 
