@@ -1,33 +1,29 @@
 ---
 tier: epic
 title: Move the SASE area repos to bugyi-life
-goal: "All 43 area and sidecar repos belong to the bugyi-life organization, `+<area>`
+goal: 'All 43 area and sidecar repos belong to the bugyi-life organization, `+<area>`
   still launches on athena, apollo and the Mac with the same SASE project keys, and
   bugyi-life/life has a good public README.
 
-  "
+  '
 decisions:
   dev_switch:
-    ask:
-      Once the other six areas are done, how should dev's own local clones be switched?
+    ask: Once the other six areas are done, how should dev's own local clones be switched?
     choices:
-      one_approval:
-        You approve one +fleet agent; new +dev launches wait on each machine while it
-        works
-      stay_on_redirects:
-        dev keeps working through GitHub's redirects, and a task bead tracks the switch
+      one_approval: You approve one +fleet agent; new +dev launches wait on each machine
+        while it works
+      stay_on_redirects: dev keeps working through GitHub's redirects, and a task
+        bead tracks the switch
     default: one_approval
-    why:
-      An agent running in dev keeps dev busy, so the switch has to run from another
+    why: An agent running in dev keeps dev busy, so the switch has to run from another
       project.
     answer: one_approval
   name_private_areas:
-    ask:
-      Should the public life README name the private areas, with one neutral line each
-      and no links?
+    ask: Should the public life README name the private areas, with one neutral line
+      each and no links?
     default: true
-    why:
-      The README makes little sense without them, and public reports already name them.
+    why: The README makes little sense without them, and public reports already name
+      them.
     answer: true
   move_archives:
     ask: Should dev's two private prepurge archives move as well?
@@ -35,9 +31,8 @@ decisions:
     why: They are backups of history you purged on purpose, not sidecars.
     answer: false
   file_sase_fix:
-    ask:
-      Should the land agent file a SASE task so gh:bugyi-life/<area> finds the existing
-      project?
+    ask: Should the land agent file a SASE task so gh:bugyi-life/<area> finds the
+      existing project?
     default: true
     why: Until that is fixed, launching by the new repo name creates a second project.
     answer: true
@@ -45,87 +40,79 @@ decisions:
     ask: Update the public_research_links.md memory note to name the new owner?
     default: false
     memory:
-      - public_research_links.md
+    - public_research_links.md
     answer: true
 phases:
-  - id: tool
-    title: Build and test the move tool
-    depends_on: []
-    size: medium
-    description:
-      "tool: write one script that records, transfers, switches, checks and rolls back
-      an area, and test it in a throwaway home folder."
-  - id: mac_areas
-    title: Register the five missing areas on the Mac
-    depends_on: []
-    size: small
-    expect_commit: false
-    description:
-      "mac_areas: register body, cash, gtd, job and love on the Mac under their current
-      names. It only runs setup commands on the Mac, so it lands no commit."
-  - id: prepare
-    title: Lock down the organization and record the starting state
-    depends_on:
-      - tool
-    size: small
-    description:
-      "prepare: set the organization's default permission to none, record all 43 repos,
-      and get the shared SASE config ready."
-  - id: pilot
-    title: Move and switch gtd, then decide
-    depends_on:
-      - prepare
-    size: medium
-    expect_commit: false
-    description:
-      "pilot: transfer gtd's six repos, switch its clones on both servers, and pass or
-      stop. It runs the tool and checks state, so it lands no commit of its own."
-  - id: transfer
-    title: Transfer the other 37 repos
-    depends_on:
-      - pilot
-    size: small
-    expect_commit: false
-    description:
-      "transfer: move the six remaining areas on GitHub while agents keep running. It
-      only calls GitHub and checks the result, so it lands no commit."
-  - id: life
-    title: Publish the life README
-    depends_on:
-      - transfer
-    size: small
-    description:
-      "life: write and publish the README for bugyi-life/life, modeled on the vault's
-      life note."
-  - id: links
-    title: Update links to the new owner
-    depends_on:
-      - transfer
-    size: small
-    description:
-      "links: replace old-owner links in the dev README, the dotfiles and the public
-      repos that cite dev's research."
-  - id: switch
-    title: Switch local clones for six areas
-    depends_on:
-      - transfer
-      - mac_areas
-    size: medium
-    expect_commit: false
-    description:
-      "switch: point each machine's clones at the new owner, one idle area at a time,
-      for every area except dev. It changes local state through the tool, so it lands no
-      commit."
-  - id: verify
-    title: Prove every area works on every machine
-    depends_on:
-      - life
-      - links
-      - switch
-    size: small
-    description:
-      "verify: launch agents on all three machines, add the switched areas to the shared
-      projects list, and write the evidence report."
+- id: tool
+  title: Build and test the move tool
+  depends_on: []
+  size: medium
+  description: 'tool: write one script that records, transfers, switches, checks and
+    rolls back an area, and test it in a throwaway home folder.'
+- id: mac_areas
+  title: Register the five missing areas on the Mac
+  depends_on: []
+  size: small
+  expect_commit: false
+  description: 'mac_areas: register body, cash, gtd, job and love on the Mac under
+    their current names. It only runs setup commands on the Mac, so it lands no commit.'
+- id: prepare
+  title: Lock down the organization and record the starting state
+  depends_on:
+  - tool
+  size: small
+  description: 'prepare: set the organization''s default permission to none, record
+    all 43 repos, and get the shared SASE config ready.'
+- id: pilot
+  title: Move and switch gtd, then decide
+  depends_on:
+  - prepare
+  size: medium
+  expect_commit: false
+  description: 'pilot: transfer gtd''s six repos, switch its clones on both servers,
+    and pass or stop. It runs the tool and checks state, so it lands no commit of
+    its own.'
+- id: transfer
+  title: Transfer the other 37 repos
+  depends_on:
+  - pilot
+  size: small
+  expect_commit: false
+  description: 'transfer: move the six remaining areas on GitHub while agents keep
+    running. It only calls GitHub and checks the result, so it lands no commit.'
+- id: life
+  title: Publish the life README
+  depends_on:
+  - transfer
+  size: small
+  description: 'life: write and publish the README for bugyi-life/life, modeled on
+    the vault''s life note.'
+- id: links
+  title: Update links to the new owner
+  depends_on:
+  - transfer
+  size: small
+  description: 'links: replace old-owner links in the dev README, the dotfiles and
+    the public repos that cite dev''s research.'
+- id: switch
+  title: Switch local clones for six areas
+  depends_on:
+  - transfer
+  - mac_areas
+  size: medium
+  expect_commit: false
+  description: 'switch: point each machine''s clones at the new owner, one idle area
+    at a time, for every area except dev. It changes local state through the tool,
+    so it lands no commit.'
+- id: verify
+  title: Prove every area works on every machine
+  depends_on:
+  - life
+  - links
+  - switch
+  size: small
+  description: 'verify: launch agents on all three machines, add the switched areas
+    to the shared projects list, and write the evidence report.'
 proposed_by: bbugyi200.apollo.dev-3w.plan
 proposed_with: claude/opus
 parent_bead: dev-3w
@@ -133,10 +120,11 @@ decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-29 13:07:58
 status: wip
+bead_id: dev-3w.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/move_area_repos_to_bugyi_life.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/move_area_repos_to_bugyi_life.md)
+- **PROMPT:** [prompts/202612/move_area_repos_to_bugyi_life.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/move_area_repos_to_bugyi_life.md)
+- **BEAD:** [dev-3w.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-3w/dev-3w.1.md)
 
 <!-- sase:links:start -->
 
