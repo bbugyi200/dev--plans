@@ -163,3 +163,14 @@ write the answer, and bob still writes every vault byte.
 
 The rule reaches a machine's new question beads once its sase-bob is updated with
 `sase update`.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                      | Why                                                  | Uses |
+| -------- | ----------------------------- | ---------------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.athena.dev-41 | prompt reference @plan:202612/answer_angle_tokens.md |    1 |
+| read-by  | agent:dev-41--code            | Read the approved implementation plan to execute     |    1 |
+
+<!-- sase:referenced-by:end -->
