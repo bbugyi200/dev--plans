@@ -99,7 +99,7 @@ parent_bead: dev-2z
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-27 22:19:00
-status: wip
+status: done
 bead_id: dev-2z.1
 ---
 
