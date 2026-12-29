@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "sase_bob_study",
+      "kind": "toggle",
+      "ask": "Also publish a public edition of the sase-bob design study (dev-o)?",
+      "why": "dev-42 suggests doing it with dev-23. It is the largest part of the links phase.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "update_links_note",
+      "kind": "toggle",
+      "ask": "Add the four missing repositories to the table in public_research_links.md?",
+      "default": true,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "public_research_links.md"
+        ]
+      },
+      "corrects": "This table records how to edit each one.",
+      "provenance": "claim_not_found",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "public_research_links.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase/memory/public_research_links.md",
+          "type": "reference",
+          "exists": false
+        }
+      ]
+    }
+  ]
+}
