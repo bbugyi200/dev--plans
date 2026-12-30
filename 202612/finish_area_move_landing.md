@@ -1,16 +1,15 @@
 ---
 tier: tale
 title: Teach the move tool about attachment stores, then close the area move
-goal: "The committed move tool also switches bare attachment stores, dev-3w.1 and dev-3w
-  are closed, and a fleet agent is ready to switch dev's own clones.
+goal: 'The committed move tool also switches bare attachment stores, dev-3w.1 and
+  dev-3w are closed, and a fleet agent is ready to switch dev''s own clones.
 
-  "
+  '
 size: small
 proposed_by: bbugyi200.apollo.dev-3w.1.land
 proposed_with: claude/opus
 bead: dev-3w.1
-create_time: 2026-12-30 08:40:40
-status: wip
+status: done
 ---
 
 - **PARENT:**
