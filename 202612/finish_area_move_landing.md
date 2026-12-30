@@ -1,10 +1,10 @@
 ---
 tier: tale
 title: Teach the move tool about attachment stores, then close the area move
-goal: 'The committed move tool also switches bare attachment stores, dev-3w.1 and
-  dev-3w are closed, and a fleet agent is ready to switch dev''s own clones.
+goal: "The committed move tool also switches bare attachment stores, dev-3w.1 and dev-3w
+  are closed, and a fleet agent is ready to switch dev's own clones.
 
-  '
+  "
 size: small
 proposed_by: bbugyi200.apollo.dev-3w.1.land
 proposed_with: claude/opus
@@ -16,6 +16,11 @@ status: done
   [202612/move_area_repos_to_bugyi_life.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/move_area_repos_to_bugyi_life.md)
 - **BEAD:**
   [dev-3w.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-3w/dev-3w.1.md)
+- **AGENTS:**
+  - [bbugyi200.apollo.dev-3w.1.land](https://github.com/bbugyi200/dev--agents/blob/main/sessions/bbugyi200.apollo.dev-3w.1.land.md)
+- **COMMITS:**
+  - [39bdce2](https://github.com/bbugyi200/dev--plans/commit/39bdce27fb750312cd7a7e9702aa7fadd91933fa)
+    — docs(plans): mark move_area_repos_to_bugyi_life epic plan done
 
 # Plan: Teach the move tool about attachment stores, then close the area move
 
