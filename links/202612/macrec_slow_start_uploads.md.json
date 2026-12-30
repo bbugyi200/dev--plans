@@ -1,0 +1,17 @@
+{
+  "artifact_ref": "plan:202612/macrec_slow_start_uploads.md",
+  "rows": [
+    {
+      "created_at": "2026-12-30T19:37:07Z",
+      "created_by": "bbugyi200.athena.dev-4c",
+      "description": "prompt reference @plan:202612/macrec_slow_start_uploads.md",
+      "origin": "prompt_ref",
+      "relation": "cites",
+      "schema_version": 2,
+      "source_ref": "agent:bbugyi200.athena.dev-4c",
+      "target_ref": "plan:202612/macrec_slow_start_uploads.md",
+      "uses": 1
+    }
+  ],
+  "schema_version": 2
+}

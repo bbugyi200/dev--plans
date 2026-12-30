@@ -27,6 +27,20 @@ status: wip
 - **BEAD:**
   [dev-4c](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-4c/README.md)
 
+<!-- sase:links:start -->
+
+## Links
+
+| Relation   | Artifact         | Why                         |
+| ---------- | ---------------- | --------------------------- |
+| implements | [bead:dev-4c][1] | approved plan for this task |
+
+_Plus 3 automatic references — see [Referenced By](#referenced-by)._
+
+[1]: https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-4c/README.md
+
+<!-- sase:links:end -->
+
 # Ship every playable screen recording
 
 Sponsoring bead: `dev-4c`. All code changes are in the linked `chezmoi` repo.
@@ -239,3 +253,15 @@ Both were found while measuring and neither blocks an upload. File each with
   `ended_at`, which includes the time spent closing the file. That is usually about 0.15
   s, but it was 1.5 s for `20261230_120543`, so that recovered clip's subtitles could be
   early by about that much.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                      | Why                                                                  | Uses |
+| -------- | ----------------------------- | -------------------------------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.athena.dev-4c | prompt reference @plan:202612/macrec_slow_start_uploads.md           |    1 |
+| read-by  | agent:dev-4c--1               | Need exact approved plan steps for deploy and verification of dev-4c |    1 |
+| read-by  | agent:dev-4c--code            | Read approved plan to implement macrec slow start uploads fix        |    1 |
+
+<!-- sase:referenced-by:end -->
