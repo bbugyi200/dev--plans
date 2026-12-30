@@ -1,15 +1,13 @@
 ---
 tier: tale
 title: Finish the approved plan backfill and land its epic
-goal:
-  Older Bob tasks get their approved plan links even in projects with many links, and
-  epic dev-44.1 and its sponsor dev-44 are closed.
+goal: Older Bob tasks get their approved plan links even in projects with many links,
+  and epic dev-44.1 and its sponsor dev-44 are closed.
 size: small
 bead: dev-44.1
 proposed_by: bbugyi200.athena.dev-44.1.land
 proposed_with: claude/opus
-create_time: 2026-12-30 01:08:08
-status: wip
+status: done
 ---
 
 - **PARENT:**
