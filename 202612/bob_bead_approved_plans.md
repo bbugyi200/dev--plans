@@ -1,55 +1,52 @@
 ---
 tier: epic
 title: Show a Bob task's approved plans on its bead
-goal:
-  Publish a Bob task's plan link about a minute after approval. Once a machine syncs, an
-  agent reading the bead sees the plan's title, goal and the command that opens it.
+goal: Publish a Bob task's plan link about a minute after approval. Once a machine
+  syncs, an agent reading the bead sees the plan's title, goal and the command that
+  opens it.
 phases:
-  - id: link
-    title: Link an approved plan to its task bead right after approval (sase)
-    size: medium
-    depends_on: []
-    description:
-      "link: In sase, derive an `implements` link from an approved plan to the task bead
-      it was written for, publish it from a detached worker right after approval, and
-      let the hourly sweep add the links that older plans lack. See Phase link in the
-      plan."
-  - id: show
-    title: Add an Approved Plans section to bead reads (sase)
-    size: medium
-    depends_on: []
-    description:
-      "show: In sase, give `sase bead read` and `sase bead show` an APPROVED PLANS
-      section with each plan's title, goal and approval time. Add a read command for
-      agents and plan metadata in JSON. See Phase show in the plan."
-  - id: rows
-    title: Name approved plans in Linked Tasks rows (sase-bob)
-    size: medium
-    depends_on: []
-    description:
-      "rows: In sase-bob, name a linked task's approved plans in its Linked Tasks row
-      and tell the worker to check for one before planning related work. See Phase rows
-      in the plan."
-  - id: proof
-    title: Prove the whole path with real SASE and existing beads
-    size: small
-    depends_on:
-      - link
-      - show
-      - rows
-    description:
-      "proof: Add one end-to-end test in sase-bob that approves a plan and reads it from
-      another bead, then check real beads and measure the delay. See Phase proof in the
-      plan."
+- id: link
+  title: Link an approved plan to its task bead right after approval (sase)
+  size: medium
+  depends_on: []
+  description: 'link: In sase, derive an `implements` link from an approved plan to
+    the task bead it was written for, publish it from a detached worker right after
+    approval, and let the hourly sweep add the links that older plans lack. See Phase
+    link in the plan.'
+- id: show
+  title: Add an Approved Plans section to bead reads (sase)
+  size: medium
+  depends_on: []
+  description: 'show: In sase, give `sase bead read` and `sase bead show` an APPROVED
+    PLANS section with each plan''s title, goal and approval time. Add a read command
+    for agents and plan metadata in JSON. See Phase show in the plan.'
+- id: rows
+  title: Name approved plans in Linked Tasks rows (sase-bob)
+  size: medium
+  depends_on: []
+  description: 'rows: In sase-bob, name a linked task''s approved plans in its Linked
+    Tasks row and tell the worker to check for one before planning related work. See
+    Phase rows in the plan.'
+- id: proof
+  title: Prove the whole path with real SASE and existing beads
+  size: small
+  depends_on:
+  - link
+  - show
+  - rows
+  description: 'proof: Add one end-to-end test in sase-bob that approves a plan and
+    reads it from another bead, then check real beads and measure the delay. See Phase
+    proof in the plan.'
 proposed_by: bbugyi200.athena.dev-44--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: dev-44
 create_time: 2026-12-29 19:57:55
 status: wip
+bead_id: dev-44.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_bead_approved_plans.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/bob_bead_approved_plans.md)
+- **PROMPT:** [prompts/202612/bob_bead_approved_plans.md](https://github.com/bbugyi200/dev--agents/blob/main/prompts/202612/bob_bead_approved_plans.md)
+- **BEAD:** [dev-44.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-44/dev-44.1.md)
 
 # Show a Bob task's approved plans on its bead
 
