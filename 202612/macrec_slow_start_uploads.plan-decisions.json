@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "recover_clips",
+      "kind": "choice",
+      "ask": "Which of the five wrongly rejected clips should be uploaded after the fix?",
+      "why": "The Dec 30 pair are the most recent failures and exercise the real upload path",
+      "choices": [
+        {
+          "key": "today",
+          "label": "The two from Dec 30 (12:04 and 12:05); the older three stay only on the Mac"
+        },
+        {
+          "key": "all",
+          "label": "All five, including Nov 21, Dec 8, and Dec 19"
+        },
+        {
+          "key": "none",
+          "label": "Upload nothing old; the fix is then proven only on scratch copies"
+        }
+      ],
+      "default": "today",
+      "effective_default": "today",
+      "requested_verified": false
+    }
+  ]
+}
