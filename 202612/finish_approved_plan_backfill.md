@@ -1,8 +1,9 @@
 ---
 tier: tale
 title: Finish the approved plan backfill and land its epic
-goal: Older Bob tasks get their approved plan links even in projects with many links,
-  and epic dev-44.1 and its sponsor dev-44 are closed.
+goal:
+  Older Bob tasks get their approved plan links even in projects with many links, and
+  epic dev-44.1 and its sponsor dev-44 are closed.
 size: small
 bead: dev-44.1
 proposed_by: bbugyi200.athena.dev-44.1.land
@@ -14,6 +15,11 @@ status: done
   [202612/bob_bead_approved_plans.md](https://github.com/bbugyi200/dev--plans/blob/main/202612/bob_bead_approved_plans.md)
 - **BEAD:**
   [dev-44.1](https://github.com/bbugyi200/dev--beads/blob/main/pages/dev-44/dev-44.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.dev-44.1.land](https://github.com/bbugyi200/dev--agents/blob/main/sessions/bbugyi200.athena.dev-44.1.land.md)
+- **COMMITS:**
+  - [b65414d](https://github.com/bbugyi200/dev--plans/commit/b65414d04e2f2338b00e508d262fc3cc6ae69433)
+    — chore(plans): mark bob_bead_approved_plans epic plan done
 
 # Finish the approved plan backfill and land its epic
 
