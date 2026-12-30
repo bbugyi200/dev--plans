@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "lead_link",
+      "kind": "toggle",
+      "ask": "Should a swarm's lead also link its report to the bead that asked for it?",
+      "why": "Without it, a bead whose plan is pending or rejected shows no research",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "reason_key",
+      "kind": "choice",
+      "ask": "What should the reason on a research entry be called?",
+      "why": "The useful part is what the work took from the report",
+      "choices": [
+        {
+          "key": "why",
+          "label": "Asks the question the author should answer; plan decisions already use it"
+        },
+        {
+          "key": "description",
+          "label": "Matches the `links:` field, but invites a summary of the report"
+        }
+      ],
+      "default": "why",
+      "effective_default": "why",
+      "requested_verified": false
+    },
+    {
+      "id": "unread_report",
+      "kind": "choice",
+      "ask": "What happens when a tale or epic cites a report its planner never opened?",
+      "why": "Read logs miss other machines, and a refusal can strand an unattended planner",
+      "choices": [
+        {
+          "key": "warn",
+          "label": "The planner sees a warning and the proposal goes through"
+        },
+        {
+          "key": "block",
+          "label": "The proposal is refused until the planner reads it, as for legends"
+        }
+      ],
+      "default": "warn",
+      "effective_default": "warn",
+      "requested_verified": false
+    },
+    {
+      "id": "backfill",
+      "kind": "toggle",
+      "ask": "Should the land agent also file a task to add reasons to older plans?",
+      "why": "Each old plan needs judgment, and the links they already have stay",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "bead_note",
+      "kind": "toggle",
+      "ask": "Update sase_beads.md, which mentions RESEARCH only on legend beads?",
+      "default": false,
+      "effective_default": false,
+      "memory": {
+        "selectors": [
+          "sase_beads.md"
+        ]
+      },
+      "provenance": "not_asked",
+      "requested_verified": false,
+      "resolved": [
+        {
+          "selector": "sase_beads.md",
+          "kind": "note",
+          "scope": "project",
+          "path": "sase_beads.md",
+          "type": "reference",
+          "exists": true
+        }
+      ]
+    }
+  ]
+}
