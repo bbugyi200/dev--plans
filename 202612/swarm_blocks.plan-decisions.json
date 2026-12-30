@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "fork_changes",
+      "kind": "choice",
+      "ask": "What should agents in a fork do with their code changes?",
+      "why": "Two attempts at the same fix must not both land",
+      "choices": [
+        {
+          "key": "save",
+          "label": "Each saves a diff, and the owner commits one result"
+        },
+        {
+          "key": "refuse",
+          "label": "Forks may only write answers, reports and plans; a code change fails that agent"
+        }
+      ],
+      "default": "save",
+      "effective_default": "save",
+      "requested_verified": false
+    },
+    {
+      "id": "fork_plan",
+      "kind": "toggle",
+      "ask": "Should `#plan` on a whole fork lead to one plan approval, not a refusal?",
+      "why": "Comparing two plan drafts is a main use of a fork, and you should be asked once",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "turn_on",
+      "kind": "toggle",
+      "ask": "Turn swarm blocks on when the tests pass, before `%repeat` and remote machines are removed?",
+      "why": "Blocks refuse both either way, so nothing here depends on those removals",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "land_model",
+      "kind": "toggle",
+      "ask": "Should the added land agent get its own model setting?",
+      "why": "The task's default model fits, and a custom land macro can already set one",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "swarm_term",
+      "kind": "toggle",
+      "ask": "Add \"swarm\" to the sase project's glossary memory?",
+      "why": "The task asks for it: add a glossary memory strand for \"swarm\" if not",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
