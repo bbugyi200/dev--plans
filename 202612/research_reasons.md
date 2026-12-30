@@ -1,10 +1,11 @@
 ---
 tier: epic
 title: Show the research behind a plan or bead, and why it matters
-goal: "A plan names the reports that shaped it and what it took from each, and anyone
-  who opens the bead or the approval screen sees those reasons without hunting for them.
+goal: 'A plan names the reports that shaped it and what it took from each, and anyone
+  who opens the bead or the approval screen sees those reasons without hunting for
+  them.
 
-  "
+  '
 decisions:
   lead_link:
     ask: Should a swarm's lead also link its report to the bead that asked for it?
@@ -14,7 +15,8 @@ decisions:
   reason_key:
     ask: What should the reason on a research entry be called?
     choices:
-      why: Asks the question the author should answer; plan decisions already use it
+      why: Asks the question the author should answer; plan decisions already use
+        it
       description: Matches the `links:` field, but invites a summary of the report
     default: why
     why: The useful part is what the work took from the report
@@ -35,66 +37,60 @@ decisions:
   bead_note:
     ask: Update sase_beads.md, which mentions RESEARCH only on legend beads?
     memory:
-      - sase_beads.md
+    - sase_beads.md
     default: false
     answer: true
 phases:
-  - id: lineage
-    title: Let a Bob redo ignore research links (sase-bob)
-    depends_on: []
-    size: small
-    description:
-      "lineage: make both redo checks in sase-bob look only at links to other beads."
-  - id: field
-    title: Accept research with a reason on every plan tier (sase-core)
-    depends_on: []
-    size: medium
-    description:
-      "field: add optional research entries with a ref and a reason to tales and epics
-      in the core plan validator."
-  - id: plans
-    title: Read, link and check a plan's research (sase)
-    depends_on:
-      - field
-    size: medium
-    description:
-      "plans: one shared parser, the reason on the derived link, and checks for missing,
-      unread and private reports."
-  - id: review
-    title: Show the reason at approval and remind planners (sase)
-    depends_on:
-      - plans
-    size: medium
-    description:
-      "review: reasons on the approval screen and TUI panes, the validate reminder, and
-      corrected /sase_plan text."
-  - id: beads
-    title: Add a RESEARCH section to every bead (sase)
-    depends_on:
-      - plans
-    size: medium
-    description:
-      "beads: the RESEARCH section in text and JSON, a checked bead-to-research link,
-      and the /sase_new_task line."
-  - id: prompts
-    title: Give swarm and Bob agents the exact lines (sase-research-artifacts, sase-bob)
-    depends_on:
-      - lineage
-      - plans
-      - beads
-    size: small
-    description:
-      "prompts: move the swarm planner to the research field, add the lead's bead link,
-      and drop the false sentence."
-  - id: proof
-    title: Prove the whole path with real SASE (sase-bob)
-    depends_on:
-      - review
-      - prompts
-    size: small
-    description:
-      "proof: end-to-end tests from an approved plan to the bead, a second checkout, a
-      redo and a private report."
+- id: lineage
+  title: Let a Bob redo ignore research links (sase-bob)
+  depends_on: []
+  size: small
+  description: 'lineage: make both redo checks in sase-bob look only at links to other
+    beads.'
+- id: field
+  title: Accept research with a reason on every plan tier (sase-core)
+  depends_on: []
+  size: medium
+  description: 'field: add optional research entries with a ref and a reason to tales
+    and epics in the core plan validator.'
+- id: plans
+  title: Read, link and check a plan's research (sase)
+  depends_on:
+  - field
+  size: medium
+  description: 'plans: one shared parser, the reason on the derived link, and checks
+    for missing, unread and private reports.'
+- id: review
+  title: Show the reason at approval and remind planners (sase)
+  depends_on:
+  - plans
+  size: medium
+  description: 'review: reasons on the approval screen and TUI panes, the validate
+    reminder, and corrected /sase_plan text.'
+- id: beads
+  title: Add a RESEARCH section to every bead (sase)
+  depends_on:
+  - plans
+  size: medium
+  description: 'beads: the RESEARCH section in text and JSON, a checked bead-to-research
+    link, and the /sase_new_task line.'
+- id: prompts
+  title: Give swarm and Bob agents the exact lines (sase-research-artifacts, sase-bob)
+  depends_on:
+  - lineage
+  - plans
+  - beads
+  size: small
+  description: 'prompts: move the swarm planner to the research field, add the lead''s
+    bead link, and drop the false sentence.'
+- id: proof
+  title: Prove the whole path with real SASE (sase-bob)
+  depends_on:
+  - review
+  - prompts
+  size: small
+  description: 'proof: end-to-end tests from an approved plan to the bead, a second
+    checkout, a redo and a private report.'
 proposed_by: bbugyi200.athena.dev-48.plan
 proposed_with: claude/opus
 parent_bead: dev-48
@@ -102,10 +98,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-30 08:59:58
 status: wip
+bead_id: dev-48.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/research_reasons.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/research_reasons.md)
+- **PROMPT:** [prompts/202612/research_reasons.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/research_reasons.md)
+- **BEAD:** [dev-48.1](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-48/dev-48.1.md)
 
 <!-- sase:links:start -->
 
