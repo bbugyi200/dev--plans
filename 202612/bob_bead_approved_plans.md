@@ -41,7 +41,7 @@ proposed_by: bbugyi200.athena.dev-44--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: dev-44
 create_time: 2026-12-29 19:57:55
-status: wip
+status: done
 bead_id: dev-44.1
 ---
 
