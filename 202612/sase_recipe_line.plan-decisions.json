@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "templates",
+      "kind": "toggle",
+      "ask": "Should the saved review templates in chezmoi put their recipes on the new line too?",
+      "why": "They hold the longest recipes. A machine on the old bob refuses them until it updates.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "memory_recipe_line_record",
+      "kind": "toggle",
+      "ask": "Should bob-cli get a decision record saying that a one-line recipe is written on its own line?",
+      "why": "No existing memory note becomes false, so this is new guidance, not a correction.",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
