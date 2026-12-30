@@ -74,7 +74,7 @@ parent_bead: dev-43
 decided_by: reviewer
 decided_via: cli
 create_time: 2026-12-29 18:49:49
-status: wip
+status: done
 bead_id: dev-43.1
 ---
 
