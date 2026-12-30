@@ -119,7 +119,7 @@ parent_bead: dev-3w
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-29 13:07:58
-status: wip
+status: done
 bead_id: dev-3w.1
 ---
 
