@@ -128,7 +128,7 @@ parent_bead: dev-3m
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-29 10:25:29
-status: wip
+status: done
 bead_id: dev-3m.1
 ---
 
