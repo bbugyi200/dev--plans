@@ -1,29 +1,29 @@
 ---
 tier: epic
 title: Run any SASE swarm from a Bob task, with one agent that returns it
-goal: "A Bob task's sase block can start several agents, the preview shows who runs and
-  who finishes, and exactly one agent returns the task.
+goal: 'A Bob task''s sase block can start several agents, the preview shows who runs
+  and who finishes, and exactly one agent returns the task.
 
-  "
+  '
 decisions:
   fork_changes:
     ask: What should agents in a fork do with their code changes?
     choices:
       save: Each saves a diff, and the owner commits one result
-      refuse:
-        Forks may only write answers, reports and plans; a code change fails that agent
+      refuse: Forks may only write answers, reports and plans; a code change fails
+        that agent
     default: save
     why: Two attempts at the same fix must not both land
     answer: save
   fork_plan:
     ask: Should `#plan` on a whole fork lead to one plan approval, not a refusal?
     default: true
-    why: Comparing two plan drafts is a main use of a fork, and you should be asked once
+    why: Comparing two plan drafts is a main use of a fork, and you should be asked
+      once
     answer: true
   turn_on:
-    ask:
-      Turn swarm blocks on when the tests pass, before `%repeat` and remote machines are
-      removed?
+    ask: Turn swarm blocks on when the tests pass, before `%repeat` and remote machines
+      are removed?
     default: true
     why: Blocks refuse both either way, so nothing here depends on those removals
     answer: true
@@ -38,111 +38,99 @@ decisions:
     why: 'The task asks for it: add a glossary memory strand for "swarm" if not'
     answer: true
 phases:
-  - id: guard
-    title: Refuse blocks that run as the wrong thing (sase-core, sase)
-    depends_on: []
-    size: small
-    description:
-      "guard: refuse undeclared macro swarms, script guards and processes in a block,
-      and give every saved diff its own file."
-  - id: waits
-    title: Make a bare %wait cover the whole previous step (sase)
-    depends_on: []
-    size: small
-    description:
-      "waits: after a fork, a bare %wait waits for every variant instead of the last
-      one."
-  - id: shape
-    title: Add the one-owner rule to the core (sase-core)
-    depends_on:
-      - guard
-    size: medium
-    description:
-      "shape: one core function that finds a swarm's owner or its loose ends, plus an
-      opt-in block analysis that allows swarms."
-  - id: plan
-    title: Plan a block's agents without starting any (sase)
-    depends_on:
-      - shape
-    size: medium
-    description:
-      "plan: one read-only function that turns a block into named agents, an owner, a
-      fingerprint or a clear refusal, using the task's project."
-  - id: preview
-    title: Show the agents before launch (sase-bob)
-    depends_on:
-      - plan
-    size: small
-    description:
-      "preview: sase bob preview lists each step, agent, model and the owner, or says
-      why the block is refused and what to write instead."
-  - id: save
-    title: Prove the saved-diff path (sase)
-    depends_on:
-      - guard
-    size: medium
-    description:
-      "save: record one saved diff per code repository, keep committing to sidecars, and
-      prove the path end to end."
-  - id: results
-    title: Give waiting agents a list of results (sase)
-    depends_on:
-      - save
-    size: medium
-    description:
-      "results: add wait.results with each agent's outcome, reply, artifacts, commits,
-      diffs, plan file and variables."
-  - id: compile
-    title: Launch any supported swarm for a task (sase)
-    depends_on:
-      - plan
-      - waits
-    size: medium
-    description:
-      "compile: turn the planned agents into a launchable task swarm with safe names,
-      member and owner prompts, and per-member retry."
-  - id: returns
-    title: Let only the owner return the task (sase)
-    depends_on:
-      - compile
-    size: small
-    description:
-      "returns: refuse a return or a close from a swarm member that is not the owner."
-  - id: land
-    title: Add the land agent and its macro (sase)
-    depends_on:
-      - compile
-      - results
-    size: medium
-    description:
-      "land: the land_task tag, the built-in bd/land_task macro, saved diffs for forks,
-      and one plan approval per task."
-  - id: launch
-    title: Launch swarms from Bob tasks, switched off (sase-bob)
-    depends_on:
-      - preview
-      - returns
-      - land
-    size: medium
-    description:
-      "launch: the bob_sase.swarms settings, delivery text for members and the owner,
-      exposure checks, the size gate and the recheck."
-  - id: track
-    title: Follow a swarm on one card (sase, sase-bob)
-    depends_on:
-      - launch
-    size: medium
-    description:
-      "track: one agent note per swarm with progress, questions from any member, a named
-      failure, and recovery after a retry."
-  - id: proof
-    title: Prove the eight cases and turn it on (sase-bob, sase-core)
-    depends_on:
-      - track
-    size: medium
-    description:
-      "proof: real-SASE end-to-end tests for the eight cases, user docs, the editor
-      check, and the default switch."
+- id: guard
+  title: Refuse blocks that run as the wrong thing (sase-core, sase)
+  depends_on: []
+  size: small
+  description: 'guard: refuse undeclared macro swarms, script guards and processes
+    in a block, and give every saved diff its own file.'
+- id: waits
+  title: Make a bare %wait cover the whole previous step (sase)
+  depends_on: []
+  size: small
+  description: 'waits: after a fork, a bare %wait waits for every variant instead
+    of the last one.'
+- id: shape
+  title: Add the one-owner rule to the core (sase-core)
+  depends_on:
+  - guard
+  size: medium
+  description: 'shape: one core function that finds a swarm''s owner or its loose
+    ends, plus an opt-in block analysis that allows swarms.'
+- id: plan
+  title: Plan a block's agents without starting any (sase)
+  depends_on:
+  - shape
+  size: medium
+  description: 'plan: one read-only function that turns a block into named agents,
+    an owner, a fingerprint or a clear refusal, using the task''s project.'
+- id: preview
+  title: Show the agents before launch (sase-bob)
+  depends_on:
+  - plan
+  size: small
+  description: 'preview: sase bob preview lists each step, agent, model and the owner,
+    or says why the block is refused and what to write instead.'
+- id: save
+  title: Prove the saved-diff path (sase)
+  depends_on:
+  - guard
+  size: medium
+  description: 'save: record one saved diff per code repository, keep committing to
+    sidecars, and prove the path end to end.'
+- id: results
+  title: Give waiting agents a list of results (sase)
+  depends_on:
+  - save
+  size: medium
+  description: 'results: add wait.results with each agent''s outcome, reply, artifacts,
+    commits, diffs, plan file and variables.'
+- id: compile
+  title: Launch any supported swarm for a task (sase)
+  depends_on:
+  - plan
+  - waits
+  size: medium
+  description: 'compile: turn the planned agents into a launchable task swarm with
+    safe names, member and owner prompts, and per-member retry.'
+- id: returns
+  title: Let only the owner return the task (sase)
+  depends_on:
+  - compile
+  size: small
+  description: 'returns: refuse a return or a close from a swarm member that is not
+    the owner.'
+- id: land
+  title: Add the land agent and its macro (sase)
+  depends_on:
+  - compile
+  - results
+  size: medium
+  description: 'land: the land_task tag, the built-in bd/land_task macro, saved diffs
+    for forks, and one plan approval per task.'
+- id: launch
+  title: Launch swarms from Bob tasks, switched off (sase-bob)
+  depends_on:
+  - preview
+  - returns
+  - land
+  size: medium
+  description: 'launch: the bob_sase.swarms settings, delivery text for members and
+    the owner, exposure checks, the size gate and the recheck.'
+- id: track
+  title: Follow a swarm on one card (sase, sase-bob)
+  depends_on:
+  - launch
+  size: medium
+  description: 'track: one agent note per swarm with progress, questions from any
+    member, a named failure, and recovery after a retry.'
+- id: proof
+  title: Prove the eight cases and turn it on (sase-bob, sase-core)
+  depends_on:
+  - track
+  size: medium
+  description: 'proof: real-SASE end-to-end tests for the eight cases, user docs,
+    the editor check, and the default switch.'
 proposed_by: bbugyi200.athena.dev-4f.plan
 proposed_with: claude/opus
 parent_bead: dev-4f
@@ -150,10 +138,11 @@ decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-30 16:19:51
 status: wip
+bead_id: dev-4f.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/swarm_blocks.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/swarm_blocks.md)
+- **PROMPT:** [prompts/202612/swarm_blocks.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/swarm_blocks.md)
+- **BEAD:** [dev-4f.1](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-4f/dev-4f.1.md)
 
 <!-- sase:links:start -->
 
