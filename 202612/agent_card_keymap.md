@@ -16,6 +16,20 @@ status: wip
 - **BEAD:**
   [dev-4z](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-4z/README.md)
 
+<!-- sase:links:start -->
+
+## Links
+
+| Relation   | Artifact         | Why                         |
+| ---------- | ---------------- | --------------------------- |
+| implements | [bead:dev-4z][1] | approved plan for this task |
+
+_Plus 2 automatic references — see [Referenced By](#referenced-by)._
+
+[1]: https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-4z/README.md
+
+<!-- sase:links:end -->
+
 # Plan: One key to a task's agent, with evidence you can click
 
 Sponsoring bead: `dev-4z` (Bob task `sase_bob.md#^agent-card-keymap`). All code is in
@@ -308,3 +322,14 @@ Extend the nearby suites in `scripts/`:
   and the rest copy something useful.
 - All checks pass, both plugins are synced to the vault, and the screenshots have been
   looked at.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                      | Why                                                | Uses |
+| -------- | ----------------------------- | -------------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.apollo.dev-4z | prompt reference @plan:202612/agent_card_keymap.md |    1 |
+| read-by  | agent:dev-4z--code            | Implement approved plan                            |    2 |
+
+<!-- sase:referenced-by:end -->
