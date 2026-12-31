@@ -1,38 +1,37 @@
 ---
 tier: epic
 title: Daily numbers in Bob notes
-goal: "Every finished day's note holds its SASE commits, approved plans, and Bob beads
-  opened and closed as plain whole numbers, collected overnight from a configurable
-  list. Daily and period notes show those numbers in one tinted band, periods add them
-  up, and a number Bob could not collect is shown as missing, never as zero.
+goal: 'Every finished day''s note holds its SASE commits, approved plans, and Bob
+  beads opened and closed as plain whole numbers, collected overnight from a configurable
+  list. Daily and period notes show those numbers in one tinted band, periods add
+  them up, and a number Bob could not collect is shown as missing, never as zero.
 
-  "
+  '
 research:
-  - ref: research:202612/bob_daily_tally/bob_daily_tally__final.md
-    why:
-      Sets the config shape, the unknown-is-never-zero rules, the band's look, the build
-      order, and the done-when list
+- ref: research:202612/bob_daily_tally/bob_daily_tally__final.md
+  why: Sets the config shape, the unknown-is-never-zero rules, the band's look, the
+    build order, and the done-when list
 decisions:
   backfill:
     ask: Should turning this on also fill in past days?
     choices:
       quarter: Fills about 94 daily notes back to September 28, so Q4 starts whole
-      none: Starts with the last 7 days; Q4 and 2026 show "since" a late December date
+      none: Starts with the last 7 days; Q4 and 2026 show "since" a late December
+        date
     default: quarter
     why: Q4 began September 28, so its first total is complete for commits and plans
     answer: quarter
   canceled_beads:
     ask: Should canceled and superseded Bob beads count as closed?
     default: true
-    why:
-      You asked for beads closed, and they left the list that day; done is listed
+    why: You asked for beads closed, and they left the list that day; done is listed
       separately
     answer: true
   yesterday_line:
     ask: Should today's note show yesterday's numbers as one line?
     default: true
-    why:
-      Today's note is the one you open each morning, and its own numbers are not in yet
+    why: Today's note is the one you open each morning, and its own numbers are not
+      in yet
     answer: true
   commit_count:
     ask: Which commits should the Commits number count?
@@ -43,52 +42,47 @@ decisions:
     why: You asked for total commits, and switching later is one word of config
     answer: agent
 phases:
-  - id: bead-counts
-    title: sase bob stats counts Bob beads by day
-    depends_on: []
-    size: small
-    description:
-      "bead-counts: add the read-only `sase bob stats` command to sase-bob, which counts
-      Bob beads opened and closed on a local day across every enabled project and says
-      when a project could not be read."
-  - id: collect
-    title: Configurable collection into daily notes
-    depends_on: []
-    size: medium
-    description:
-      "collect: add `stats.numbers` and `stats.collect` config, `bob stats collect`, the
-      nightly step, and read-only property ownership to bob-cli, with the
-      unknown-is-never-zero and fill-the-blanks rules."
-  - id: report
-    title: Numbers in Stats, period reports, and briefs
-    depends_on:
-      - collect
-    size: medium
-    description:
-      "report: add the ordered `numbers` list to `bob stats show` and `bob periods
-      show`, with coverage, pending, since, typical, and bars, plus human output,
-      briefs, and contract docs."
-  - id: band
-    title: The numbers band in Obsidian
-    depends_on:
-      - report
-    size: medium
-    description:
-      "band: paint the tinted numbers band under the six facts on daily and period
-      strips, and the Yesterday line on today's note, in bob-ledger-tools, with
-      previews, tests, docs, and a plugin sync."
-  - id: turn-on
-    title: Update the hosts, add the config, and backfill
-    depends_on:
-      - bead-counts
-      - collect
-      - report
-      - band
-    size: small
-    description:
-      "turn-on: update the Bob hosts, commit the four-number config in chezmoi, dry-run
-      and backfill on athena through `bob stats collect`, and check the results against
-      the source commands."
+- id: bead-counts
+  title: sase bob stats counts Bob beads by day
+  depends_on: []
+  size: small
+  description: 'bead-counts: add the read-only `sase bob stats` command to sase-bob,
+    which counts Bob beads opened and closed on a local day across every enabled project
+    and says when a project could not be read.'
+- id: collect
+  title: Configurable collection into daily notes
+  depends_on: []
+  size: medium
+  description: 'collect: add `stats.numbers` and `stats.collect` config, `bob stats
+    collect`, the nightly step, and read-only property ownership to bob-cli, with
+    the unknown-is-never-zero and fill-the-blanks rules.'
+- id: report
+  title: Numbers in Stats, period reports, and briefs
+  depends_on:
+  - collect
+  size: medium
+  description: 'report: add the ordered `numbers` list to `bob stats show` and `bob
+    periods show`, with coverage, pending, since, typical, and bars, plus human output,
+    briefs, and contract docs.'
+- id: band
+  title: The numbers band in Obsidian
+  depends_on:
+  - report
+  size: medium
+  description: 'band: paint the tinted numbers band under the six facts on daily and
+    period strips, and the Yesterday line on today''s note, in bob-ledger-tools, with
+    previews, tests, docs, and a plugin sync.'
+- id: turn-on
+  title: Update the hosts, add the config, and backfill
+  depends_on:
+  - bead-counts
+  - collect
+  - report
+  - band
+  size: small
+  description: 'turn-on: update the Bob hosts, commit the four-number config in chezmoi,
+    dry-run and backfill on athena through `bob stats collect`, and check the results
+    against the source commands.'
 proposed_by: bbugyi200.apollo.dev-4y.plan
 proposed_with: claude/opus
 parent_bead: dev-4y
@@ -96,10 +90,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-31 14:18:09
 status: wip
+bead_id: dev-4y.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bob_daily_numbers.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/bob_daily_numbers.md)
+- **PROMPT:** [prompts/202612/bob_daily_numbers.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/bob_daily_numbers.md)
+- **BEAD:** [dev-4y.1](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-4y/dev-4y.1.md)
 
 # Plan: Daily numbers in Bob notes
 
