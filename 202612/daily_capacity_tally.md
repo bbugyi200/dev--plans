@@ -1,97 +1,89 @@
 ---
 tier: epic
 title: Average capacity as a daily tally
-goal: "Every finished day's note holds the average share of agent capacity in use across
-  all machines, how many agents had to queue, and for how long. Daily and period notes
-  show it as the capture panel's capacity chip, with the same colors. A period shows the
-  mean of its days, and a day Bob could not measure is shown as missing, never as zero.
+goal: 'Every finished day''s note holds the average share of agent capacity in use
+  across all machines, how many agents had to queue, and for how long. Daily and period
+  notes show it as the capture panel''s capacity chip, with the same colors. A period
+  shows the mean of its days, and a day Bob could not measure is shown as missing,
+  never as zero.
 
-  "
+  '
 research:
-  - ref: research:202612/bob_daily_tally/bob_daily_tally__final.md
-    why:
-      Sets the config shape, the unknown-is-never-zero rules, and the band this adds a
-      cell to
+- ref: research:202612/bob_daily_tally/bob_daily_tally__final.md
+  why: Sets the config shape, the unknown-is-never-zero rules, and the band this adds
+    a cell to
 decisions:
   add_tally_term:
     ask: Add a "Daily Tally" entry (aka "tally") to bob-cli's glossary memory?
     default: true
-    why:
-      'The task asks for it: "Add an excellent new glossary term for "daily tally" (aka
-      "tally")."'
+    why: 'The task asks for it: "Add an excellent new glossary term for "daily tally"
+      (aka "tally")."'
     answer: true
   record_capacity_days:
     ask: Add a bob-cli decision record for how capacity days are measured and read?
     default: true
-    why:
-      This plan adds a second route, so the record's "A login opens this one route"
+    why: This plan adds a second route, so the record's "A login opens this one route"
       turns false
     answer: true
 phases:
-  - id: record
-    title: SASE records each day's capacity and queue waits
-    depends_on: []
-    size: medium
-    description:
-      "record: save each measured interval once, count queue waits by run and start day,
-      and publish recoverable daily totals to machine_capacity_days.json."
-  - id: serve
-    title: The gateway serves the recorded days
-    depends_on: []
-    size: small
-    description:
-      "serve: add the read-only GET /api/v1/capacity/days route to sase-core's gateway,
-      with the same login rule, size limit, and errors as GET /api/v1/capacity. Register
-      it in the router and update the mobile contract snapshot."
-  - id: start_recording
-    title: Start recording on all three machines
-    depends_on:
-      - record
-      - serve
-    size: small
-    expect_commit: false
-    description:
-      "start_recording: update SASE on athena, apollo, and hypnos and check that each
-      one records and serves its days. Note when recording began on each host. This
-      phase only runs commands on hosts, so it ends without a commit. It comes early
-      because past days cannot be recovered."
-  - id: fleet_day
-    title: bob agents capacity --day reports one day
-    depends_on: []
-    size: small
-    description:
-      "fleet_day: add `bob agents capacity -d DAY` to bob-cli, which asks every machine
-      for one day and returns the fleet's percent, queued agents, and queue minutes.
-      Validate each day's coverage and support `sleeps` on a machine row."
-  - id: tally
-    title: Percent tallies and a detail line in bob
-    depends_on:
-      - fleet_day
-    size: medium
-    description:
-      "tally: build on dev-4y.1.2 and dev-4y.1.3 to collect percent tallies with
-      details, average the percents in reports and briefs, and supply both strips with
-      values and fills. Check old readers, update docs, and make the approved glossary
-      and decision changes."
-  - id: gauge
-    title: The capacity chip in the Obsidian band
-    depends_on:
-      - tally
-    size: medium
-    description:
-      "gauge: build on dev-4y.1.4 to draw the capture panel's chip and fixed-scale bars
-      from both reports, and the chip on the Yesterday line in bob-ledger-tools, with
-      previews, tests, docs, and a plugin sync."
-  - id: turn_on
-    title: Update bob, add the config, and collect the first days
-    depends_on:
-      - start_recording
-      - gauge
-    size: small
-    description:
-      "turn_on: verify dev-4y.1.5 is deployed and bob is current on the collecting host,
-      update the readers, and add capacity to the existing chezmoi config. Collect the
-      recorded days on athena and check the machine records and both reports."
+- id: record
+  title: SASE records each day's capacity and queue waits
+  depends_on: []
+  size: medium
+  description: 'record: save each measured interval once, count queue waits by run
+    and start day, and publish recoverable daily totals to machine_capacity_days.json.'
+- id: serve
+  title: The gateway serves the recorded days
+  depends_on: []
+  size: small
+  description: 'serve: add the read-only GET /api/v1/capacity/days route to sase-core''s
+    gateway, with the same login rule, size limit, and errors as GET /api/v1/capacity.
+    Register it in the router and update the mobile contract snapshot.'
+- id: start_recording
+  title: Start recording on all three machines
+  depends_on:
+  - record
+  - serve
+  size: small
+  expect_commit: false
+  description: 'start_recording: update SASE on athena, apollo, and hypnos and check
+    that each one records and serves its days. Note when recording began on each host.
+    This phase only runs commands on hosts, so it ends without a commit. It comes
+    early because past days cannot be recovered.'
+- id: fleet_day
+  title: bob agents capacity --day reports one day
+  depends_on: []
+  size: small
+  description: 'fleet_day: add `bob agents capacity -d DAY` to bob-cli, which asks
+    every machine for one day and returns the fleet''s percent, queued agents, and
+    queue minutes. Validate each day''s coverage and support `sleeps` on a machine
+    row.'
+- id: tally
+  title: Percent tallies and a detail line in bob
+  depends_on:
+  - fleet_day
+  size: medium
+  description: 'tally: build on dev-4y.1.2 and dev-4y.1.3 to collect percent tallies
+    with details, average the percents in reports and briefs, and supply both strips
+    with values and fills. Check old readers, update docs, and make the approved glossary
+    and decision changes.'
+- id: gauge
+  title: The capacity chip in the Obsidian band
+  depends_on:
+  - tally
+  size: medium
+  description: 'gauge: build on dev-4y.1.4 to draw the capture panel''s chip and fixed-scale
+    bars from both reports, and the chip on the Yesterday line in bob-ledger-tools,
+    with previews, tests, docs, and a plugin sync.'
+- id: turn_on
+  title: Update bob, add the config, and collect the first days
+  depends_on:
+  - start_recording
+  - gauge
+  size: small
+  description: 'turn_on: verify dev-4y.1.5 is deployed and bob is current on the collecting
+    host, update the readers, and add capacity to the existing chezmoi config. Collect
+    the recorded days on athena and check the machine records and both reports.'
 proposed_by: bbugyi200.apollo.dev-54--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: dev-54
@@ -99,10 +91,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-31 15:52:43
 status: wip
+bead_id: dev-54.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/daily_capacity_tally.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/daily_capacity_tally.md)
+- **PROMPT:** [prompts/202612/daily_capacity_tally.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/daily_capacity_tally.md)
+- **BEAD:** [dev-54.1](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-54/dev-54.1.md)
 
 # Plan: Average capacity as a daily tally
 
