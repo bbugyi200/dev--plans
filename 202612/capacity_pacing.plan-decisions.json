@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "menu_row",
+      "kind": "toggle",
+      "ask": "Should `auto` be listed as the last row of the MACHINE menu?",
+      "why": "Completion should list every word it accepts",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "single_machine",
+      "kind": "toggle",
+      "ask": "Should the shortcuts write `auto` even when only one machine allows automatic work?",
+      "why": "One rule to remember, and the machine it picks is still the right one",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "glossary_term",
+      "kind": "toggle",
+      "ask": "Add a Capacity Pacing entry to bob-cli's glossary memory?",
+      "why": "The task asks: \"Add an excellent new glossary term for \"capacity pacing\".\"",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "pacing_record",
+      "kind": "toggle",
+      "ask": "Add a bob-cli decision record for pacing and mark capacity-glance-shows-room partly superseded?",
+      "why": "Not requested. Without it, \"Room informs and never decides\" is no longer true of auto",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
