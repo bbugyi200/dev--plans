@@ -1,17 +1,16 @@
 ---
 tier: epic
-title: "Capacity pacing: let Bob pick the machine with %sase:auto"
-goal: "Typing %o:a or %sa in the capture panel writes %sase:auto, Bob saves the task to
-  the machine with the most free capacity under its real name, and Bryan can turn this
-  off or keep one machine out of it.
+title: 'Capacity pacing: let Bob pick the machine with %sase:auto'
+goal: 'Typing %o:a or %sa in the capture panel writes %sase:auto, Bob saves the task
+  to the machine with the most free capacity under its real name, and Bryan can turn
+  this off or keep one machine out of it.
 
-  "
+  '
 research:
-  - ref: research:202612/capacity_pacing_auto_machine/capacity_pacing_auto_machine__final.md
-    why:
-      Sets the picking rule (room first, then percentage free, queue only when all are
-      full), the choice at save time, the additive fill edit, and the requirement
-      changes.
+- ref: research:202612/capacity_pacing_auto_machine/capacity_pacing_auto_machine__final.md
+  why: Sets the picking rule (room first, then percentage free, queue only when all
+    are full), the choice at save time, the additive fill edit, and the requirement
+    changes.
 decisions:
   menu_row:
     ask: Should `auto` be listed as the last row of the MACHINE menu?
@@ -19,8 +18,7 @@ decisions:
     why: Completion should list every word it accepts
     answer: true
   single_machine:
-    ask:
-      Should the shortcuts write `auto` even when only one machine allows automatic
+    ask: Should the shortcuts write `auto` even when only one machine allows automatic
       work?
     default: true
     why: One rule to remember, and the machine it picks is still the right one
@@ -31,54 +29,48 @@ decisions:
     why: 'The task asks: "Add an excellent new glossary term for "capacity pacing"."'
     answer: true
   pacing_record:
-    ask:
-      Add a bob-cli decision record for pacing and mark capacity-glance-shows-room
+    ask: Add a bob-cli decision record for pacing and mark capacity-glance-shows-room
       partly superseded?
     default: false
-    why:
-      Not requested. Without it, "Room informs and never decides" is no longer true of
-      auto
+    why: Not requested. Without it, "Room informs and never decides" is no longer
+      true of auto
     answer: true
 phases:
-  - id: picker
-    title: Config keys, the picker, and the auto line in bob agents capacity
-    depends_on: []
-    size: medium
-    description:
-      "picker: add both capacity_pacing keys to bob-cli, reserve the name auto, write
-      the one picking function, and show its answer in bob agents capacity."
-  - id: resolve
-    title: Accept %sase:auto and save a real machine name
-    depends_on:
-      - picker
-    size: medium
-    description:
-      "resolve: teach bob-cli's capture grammar the word auto, turn it into a real
-      machine once per capture, and report the pick in previews and results."
-  - id: expand
-    title: Offer auto from %o:a, %sa, and the MACHINE menu
-    depends_on:
-      - resolve
-    size: medium
-    description:
-      "expand: add the optional fill edit to bob-cli's %o:a lead and %sa rewrite, list
-      auto last in the MACHINE menu, and prove the typing lanes stay fast."
-  - id: mac
-    title: Bob Mac Capture applies auto and takes it back with Backspace
-    depends_on:
-      - expand
-    size: medium
-    description:
-      "mac: apply Bob's fill edit as its own undo step, make the first Backspace remove
-      it and open the machine menu, and finish the preview line with Bob's words."
-  - id: turn-on
-    title: Turn it on in chezmoi and write down the term
-    depends_on:
-      - mac
-    size: small
-    description:
-      "turn-on: enable pacing and exclude hypnos in the chezmoi Bob config, add the
-      approved glossary and decision records to bob-cli, and check the live result."
+- id: picker
+  title: Config keys, the picker, and the auto line in bob agents capacity
+  depends_on: []
+  size: medium
+  description: 'picker: add both capacity_pacing keys to bob-cli, reserve the name
+    auto, write the one picking function, and show its answer in bob agents capacity.'
+- id: resolve
+  title: Accept %sase:auto and save a real machine name
+  depends_on:
+  - picker
+  size: medium
+  description: 'resolve: teach bob-cli''s capture grammar the word auto, turn it into
+    a real machine once per capture, and report the pick in previews and results.'
+- id: expand
+  title: Offer auto from %o:a, %sa, and the MACHINE menu
+  depends_on:
+  - resolve
+  size: medium
+  description: 'expand: add the optional fill edit to bob-cli''s %o:a lead and %sa
+    rewrite, list auto last in the MACHINE menu, and prove the typing lanes stay fast.'
+- id: mac
+  title: Bob Mac Capture applies auto and takes it back with Backspace
+  depends_on:
+  - expand
+  size: medium
+  description: 'mac: apply Bob''s fill edit as its own undo step, make the first Backspace
+    remove it and open the machine menu, and finish the preview line with Bob''s words.'
+- id: turn-on
+  title: Turn it on in chezmoi and write down the term
+  depends_on:
+  - mac
+  size: small
+  description: 'turn-on: enable pacing and exclude hypnos in the chezmoi Bob config,
+    add the approved glossary and decision records to bob-cli, and check the live
+    result.'
 proposed_by: bbugyi200.athena.dev-55.plan
 proposed_with: claude/opus
 parent_bead: dev-55
@@ -86,10 +78,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-31 17:09:00
 status: wip
+bead_id: dev-55.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/capacity_pacing.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/capacity_pacing.md)
+- **PROMPT:** [prompts/202612/capacity_pacing.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/capacity_pacing.md)
+- **BEAD:** [dev-55.1](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-55/dev-55.1.md)
 
 # Plan: Capacity pacing with `%sase:auto`
 
