@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "unreviewed",
+      "kind": "choice",
+      "ask": "Should `sase bead work` also start a tale that was never approved?",
+      "why": "Epic files already work this way, and the summary says so before you confirm",
+      "choices": [
+        {
+          "key": "approve",
+          "label": "Approves it with its default answers and starts the coder, as an epic file does"
+        },
+        {
+          "key": "refuse",
+          "label": "Starts nothing and names `sase plan approve`; only approved tales launch"
+        }
+      ],
+      "default": "approve",
+      "effective_default": "approve",
+      "requested_verified": false
+    },
+    {
+      "id": "replan_hint",
+      "kind": "toggle",
+      "ask": "Should `sase bead work <task-id>` point out an approved tale before planning again?",
+      "why": "In the example, a second planner started 19 minutes after the plan was approved",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
