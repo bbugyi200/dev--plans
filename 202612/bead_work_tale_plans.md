@@ -1,47 +1,43 @@
 ---
 tier: epic
 title: Start a task's approved tale with sase bead work
-goal: "`sase bead work <plan>` starts one coder for a tale that names a task bead, never
-  a second one beside an agent already on that bead, and the task's Agent Card in Bob
-  follows that coder to Review.
+goal: '`sase bead work <plan>` starts one coder for a tale that names a task bead,
+  never a second one beside an agent already on that bead, and the task''s Agent Card
+  in Bob follows that coder to Review.
 
-  "
+  '
 phases:
-  - id: route
-    title: Launch a tale's coder from sase bead work
-    depends_on: []
-    size: medium
-    description:
-      "route: in sase, send tale plan files to the direct-approval launcher, with bead
-      checks, a summary, JSON, tests and docs."
-  - id: resume
-    title: Let bob resume a declined run that returned nothing
-    depends_on: []
-    size: small
-    description:
-      "resume: in bob-cli, accept `bob agents update --resume` on a declined agent note
-      without an outcome, and say so in the help."
-  - id: card
-    title: Make the Agent Card follow the new coder
-    depends_on:
-      - resume
-    size: medium
-    description:
-      "card: in sase-bob, move a running or coderless declined card to the agent that
-      took its bead over."
+- id: route
+  title: Launch a tale's coder from sase bead work
+  depends_on: []
+  size: medium
+  description: 'route: in sase, send tale plan files to the direct-approval launcher,
+    with bead checks, a summary, JSON, tests and docs.'
+- id: resume
+  title: Let bob resume a declined run that returned nothing
+  depends_on: []
+  size: small
+  description: 'resume: in bob-cli, accept `bob agents update --resume` on a declined
+    agent note without an outcome, and say so in the help.'
+- id: card
+  title: Make the Agent Card follow the new coder
+  depends_on:
+  - resume
+  size: medium
+  description: 'card: in sase-bob, move a running or coderless declined card to the
+    agent that took its bead over.'
 decisions:
   unreviewed:
     ask: Should `sase bead work` also start a tale that was never approved?
     choices:
-      approve:
-        Approves it with its default answers and starts the coder, as an epic file does
+      approve: Approves it with its default answers and starts the coder, as an epic
+        file does
       refuse: Starts nothing and names `sase plan approve`; only approved tales launch
     default: approve
     why: Epic files already work this way, and the summary says so before you confirm
     answer: approve
   replan_hint:
-    ask:
-      Should `sase bead work <task-id>` point out an approved tale before planning
+    ask: Should `sase bead work <task-id>` point out an approved tale before planning
       again?
     default: true
     why: In the example, a second planner started 19 minutes after the plan was approved
@@ -53,10 +49,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-31 14:20:08
 status: wip
+bead_id: dev-50.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bead_work_tale_plans.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/bead_work_tale_plans.md)
+- **PROMPT:** [prompts/202612/bead_work_tale_plans.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/bead_work_tale_plans.md)
+- **BEAD:** [dev-50.1](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-50/dev-50.1.md)
 
 # Start a task's approved tale with `sase bead work`
 
