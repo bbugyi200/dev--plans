@@ -97,7 +97,7 @@ parent_bead: dev-48
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-30 08:59:58
-status: wip
+status: done
 bead_id: dev-48.1
 ---
 
