@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "agent_notes",
+      "kind": "toggle",
+      "ask": "Should notes from other agents reach followers too?",
+      "why": "Researchers stay independent, and one note would interrupt up to seven agents",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "follow_command",
+      "kind": "toggle",
+      "ask": "Add a `sase bead follow` command, so an agent can join a bead by itself?",
+      "why": "Launch covers every swarm, and no current case needs a second way in",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "follower_term",
+      "kind": "toggle",
+      "ask": "Add \"bead follower\" to the sase project's glossary memory?",
+      "why": "The task asks for it: \"add an excellent new bead follower glossary memory strand\"",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
