@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "add_tally_term",
+      "kind": "toggle",
+      "ask": "Add a \"Daily Tally\" entry (aka \"tally\") to bob-cli's glossary memory?",
+      "why": "The task asks for it: \"Add an excellent new glossary term for \"daily tally\" (aka \"tally\").\"",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "record_capacity_days",
+      "kind": "toggle",
+      "ask": "Add a bob-cli decision record for how capacity days are measured and read?",
+      "why": "This plan adds a second route, so the record's \"A login opens this one route\" turns false",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
