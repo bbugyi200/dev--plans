@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "backfill",
+      "kind": "choice",
+      "ask": "Should turning this on also fill in past days?",
+      "why": "Q4 began September 28, so its first total is complete for commits and plans",
+      "choices": [
+        {
+          "key": "quarter",
+          "label": "Fills about 94 daily notes back to September 28, so Q4 starts whole"
+        },
+        {
+          "key": "none",
+          "label": "Starts with the last 7 days; Q4 and 2026 show \"since\" a late December date"
+        }
+      ],
+      "default": "quarter",
+      "effective_default": "quarter",
+      "requested_verified": false
+    },
+    {
+      "id": "canceled_beads",
+      "kind": "toggle",
+      "ask": "Should canceled and superseded Bob beads count as closed?",
+      "why": "You asked for beads closed, and they left the list that day; done is listed separately",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "yesterday_line",
+      "kind": "toggle",
+      "ask": "Should today's note show yesterday's numbers as one line?",
+      "why": "Today's note is the one you open each morning, and its own numbers are not in yet",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "commit_count",
+      "kind": "choice",
+      "ask": "Which commits should the Commits number count?",
+      "why": "You asked for total commits, and switching later is one word of config",
+      "choices": [
+        {
+          "key": "all",
+          "label": "Every commit SASE credits to your projects that day"
+        },
+        {
+          "key": "agent",
+          "label": "Only commits made by SASE agents, about 97% of them on December 30"
+        }
+      ],
+      "default": "all",
+      "effective_default": "all",
+      "requested_verified": false
+    }
+  ]
+}
