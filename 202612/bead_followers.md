@@ -1,16 +1,15 @@
 ---
 tier: epic
-title: "Bead followers: every agent in a swarm hears you, one agent answers"
-goal: "When Bryan edits a Bob task, every agent in its swarm that is still working reads
-  the edit, one owner still returns the task, and both `sase bead` and the Obsidian
+title: 'Bead followers: every agent in a swarm hears you, one agent answers'
+goal: 'When Bryan edits a Bob task, every agent in its swarm that is still working
+  reads the edit, one owner still returns the task, and both `sase bead` and the Obsidian
   agent page show what each agent did.
 
-  "
+  '
 research:
-  - ref: research:202612/bead_followers/bead_followers__final.md
-    why:
-      Sets who follows, tracking from launch, the owner-only "read", people-only
-      reminders, contributions, and the ten checks
+- ref: research:202612/bead_followers/bead_followers__final.md
+  why: Sets who follows, tracking from launch, the owner-only "read", people-only
+    reminders, contributions, and the ten checks
 decisions:
   agent_notes:
     ask: Should notes from other agents reach followers too?
@@ -25,97 +24,87 @@ decisions:
   follower_term:
     ask: Add "bead follower" to the sase project's glossary memory?
     default: true
-    why:
-      'The task asks for it: "add an excellent new bead follower glossary memory strand"'
+    why: 'The task asks for it: "add an excellent new bead follower glossary memory
+      strand"'
     answer: true
 phases:
-  - id: launch
-    title: Count changes from launch, not from the first turn (sase)
-    depends_on: []
-    size: small
-    description:
-      "launch: start each agent's change record at the bead text its prompt was built
-      from, so an edit made while it waits is reported."
-  - id: roles
-    title: Tell the owner apart from other readers (sase-core, sase)
-    depends_on: []
-    size: medium
-    description:
-      "roles: give each change record an owner or follower role, and make the existing
-      read check answer for the owner only."
-  - id: follow
-    title: Make swarm members follow their bead (sase)
-    depends_on:
-      - launch
-      - roles
-    size: medium
-    description:
-      "follow: record follows at launch, send people's changes to followers, and never
-      fail a follower over a missed one. Adds the glossary strand."
-  - id: show
-    title: Show followers in sase bead (sase)
-    depends_on:
-      - follow
-    size: medium
-    description:
-      "show: the FOLLOWERS section and followers[] JSON, with results hidden from agents
-      that must stay independent."
-  - id: tidy
-    title: Shorten what sase bead prints about readers (sase)
-    depends_on:
-      - show
-    size: small
-    description:
-      "tidy: one line per note instead of one per agent, one reply sentence per edit,
-      and no swarm members in REFERENCED BY."
-  - id: event
-    title: Teach every reader about contributions (sase-core, sase)
-    depends_on: []
-    size: medium
-    description:
-      "event: add the contribution event and read it everywhere, without writing any
-      yet."
-  - id: contribute
-    title: Save each follower's contribution (sase)
-    depends_on:
-      - event
-      - show
-    size: medium
-    description:
-      "contribute: collect outcome, commits, diffs and reports when a follower ends, add
-      sase bead contribute, and keep writing behind a flag."
-  - id: page
-    title: Add the Contributions callout to agent pages (bob-cli)
-    depends_on: []
-    size: medium
-    description:
-      "page: a folded callout below Evidence, an agent count, and an input for both that
-      an older bob ignores safely."
-  - id: bridge
-    title: Copy contributions to Obsidian (sase-bob)
-    depends_on:
-      - contribute
-      - page
-    size: medium
-    description:
-      "bridge: send contributions with the return and once more when the last member
-      ends, with links that still work after a report moves."
-  - id: card
-    title: Show the number of agents on the Agent Card (bob-plugins)
-    depends_on:
-      - page
-    size: xsmall
-    description: "card: add a count such as 7 agents to the card's host facts."
-  - id: proof
-    title: Prove it with a real swarm (sase-bob, sase)
-    depends_on:
-      - tidy
-      - bridge
-      - card
-    size: medium
-    description:
-      "proof: end-to-end tests for the eleven cases, and fixes for small defects they
-      find."
+- id: launch
+  title: Count changes from launch, not from the first turn (sase)
+  depends_on: []
+  size: small
+  description: 'launch: start each agent''s change record at the bead text its prompt
+    was built from, so an edit made while it waits is reported.'
+- id: roles
+  title: Tell the owner apart from other readers (sase-core, sase)
+  depends_on: []
+  size: medium
+  description: 'roles: give each change record an owner or follower role, and make
+    the existing read check answer for the owner only.'
+- id: follow
+  title: Make swarm members follow their bead (sase)
+  depends_on:
+  - launch
+  - roles
+  size: medium
+  description: 'follow: record follows at launch, send people''s changes to followers,
+    and never fail a follower over a missed one. Adds the glossary strand.'
+- id: show
+  title: Show followers in sase bead (sase)
+  depends_on:
+  - follow
+  size: medium
+  description: 'show: the FOLLOWERS section and followers[] JSON, with results hidden
+    from agents that must stay independent.'
+- id: tidy
+  title: Shorten what sase bead prints about readers (sase)
+  depends_on:
+  - show
+  size: small
+  description: 'tidy: one line per note instead of one per agent, one reply sentence
+    per edit, and no swarm members in REFERENCED BY.'
+- id: event
+  title: Teach every reader about contributions (sase-core, sase)
+  depends_on: []
+  size: medium
+  description: 'event: add the contribution event and read it everywhere, without
+    writing any yet.'
+- id: contribute
+  title: Save each follower's contribution (sase)
+  depends_on:
+  - event
+  - show
+  size: medium
+  description: 'contribute: collect outcome, commits, diffs and reports when a follower
+    ends, add sase bead contribute, and keep writing behind a flag.'
+- id: page
+  title: Add the Contributions callout to agent pages (bob-cli)
+  depends_on: []
+  size: medium
+  description: 'page: a folded callout below Evidence, an agent count, and an input
+    for both that an older bob ignores safely.'
+- id: bridge
+  title: Copy contributions to Obsidian (sase-bob)
+  depends_on:
+  - contribute
+  - page
+  size: medium
+  description: 'bridge: send contributions with the return and once more when the
+    last member ends, with links that still work after a report moves.'
+- id: card
+  title: Show the number of agents on the Agent Card (bob-plugins)
+  depends_on:
+  - page
+  size: xsmall
+  description: 'card: add a count such as 7 agents to the card''s host facts.'
+- id: proof
+  title: Prove it with a real swarm (sase-bob, sase)
+  depends_on:
+  - tidy
+  - bridge
+  - card
+  size: medium
+  description: 'proof: end-to-end tests for the eleven cases, and fixes for small
+    defects they find.'
 proposed_by: bbugyi200.athena.dev-4s.plan
 proposed_with: claude/opus
 parent_bead: dev-4s
@@ -123,10 +112,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-30 23:09:50
 status: wip
+bead_id: dev-4s.1
 ---
 
-- **PROMPT:**
-  [prompts/202612/bead_followers.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/bead_followers.md)
+- **PROMPT:** [prompts/202612/bead_followers.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202612/bead_followers.md)
+- **BEAD:** [dev-4s.1](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-4s/dev-4s.1.md)
 
 # Bead followers: every agent in a swarm hears you, one agent answers
 
