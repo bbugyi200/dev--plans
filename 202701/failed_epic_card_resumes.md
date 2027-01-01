@@ -20,6 +20,23 @@ status: wip
 - **BEAD:**
   [dev-5p](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-5p/README.md)
 
+<!-- sase:links:start -->
+
+## Links
+
+| Relation     | Artifact                                                          | Why                                                                                               |
+| ------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| derives-from | [research:202612/bob_agent_status_after_phase_retries__cdx.md][1] | Shows that one failed look freezes the card, and why a longer wait before Failed would not fix it |
+| implements   | [bead:dev-5p][2]                                                  | approved plan for this task                                                                       |
+
+_Plus 2 automatic references — see [Referenced By](#referenced-by)._
+
+[1]:
+  https://github.com/bugyi-life/dev--research/blob/HEAD/202612/bob_agent_status_after_phase_retries__cdx.md
+[2]: https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-5p/README.md
+
+<!-- sase:links:end -->
+
 # Plan: Bring a Failed card back when its epic goes on
 
 Sponsoring bead: `dev-5p`. This also fixes `dev-46`, the same bug filed on 2026-12-30.
@@ -195,3 +212,14 @@ count all failure alerts for the request to catch duplicates under the old key.
   failures for a while, and a later retry would still need this fix.
 - **`bob-cli-19o`.** Its card also says Failed for finished work, but for another
   reason: its land agent's run has no end record. That is `dev-5q`.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                      | Why                                                       | Uses |
+| -------- | ----------------------------- | --------------------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.athena.dev-5p | prompt reference @plan:202701/failed_epic_card_resumes.md |    1 |
+| read-by  | agent:dev-5p--code            | Implementing the approved plan                            |    1 |
+
+<!-- sase:referenced-by:end -->

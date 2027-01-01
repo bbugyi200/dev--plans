@@ -1,0 +1,17 @@
+{
+  "artifact_ref": "plan:202701/failed_epic_card_resumes.md",
+  "rows": [
+    {
+      "created_at": "2027-01-01T14:46:31Z",
+      "created_by": "bbugyi200.athena.dev-5p",
+      "description": "prompt reference @plan:202701/failed_epic_card_resumes.md",
+      "origin": "prompt_ref",
+      "relation": "cites",
+      "schema_version": 2,
+      "source_ref": "agent:bbugyi200.athena.dev-5p",
+      "target_ref": "plan:202701/failed_epic_card_resumes.md",
+      "uses": 1
+    }
+  ],
+  "schema_version": 2
+}
