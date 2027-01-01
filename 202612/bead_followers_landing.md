@@ -1,12 +1,13 @@
 ---
 tier: tale
-title: 'Finish bead followers: save contributions for everyone, fix a stuck role,
-  close the epic'
-goal: 'What each follower did is saved on its bead on every machine without a flag,
-  an agent that is launched again as a follower counts as one, and epic dev-4s.1 and
-  task dev-4s are closed.
+title:
+  "Finish bead followers: save contributions for everyone, fix a stuck role, close the
+  epic"
+goal: "What each follower did is saved on its bead on every machine without a flag, an
+  agent that is launched again as a follower counts as one, and epic dev-4s.1 and task
+  dev-4s are closed.
 
-  '
+  "
 size: medium
 proposed_by: bbugyi200.athena.dev-4s.1.land
 proposed_with: claude/opus
@@ -18,6 +19,11 @@ status: done
   [202612/bead_followers.md](https://github.com/bugyi-life/dev--plans/blob/main/202612/bead_followers.md)
 - **BEAD:**
   [dev-4s.1](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-4s/dev-4s.1.md)
+- **AGENTS:**
+  - [bbugyi200.athena.dev-4s.1.land](https://github.com/bugyi-life/dev--agents/blob/main/sessions/bbugyi200.athena.dev-4s.1.land.md)
+- **COMMITS:**
+  - [8cb900b](https://github.com/sase-org/sase/commit/8cb900b80b779e24ae2787285ec4ac7ab95d2689)
+    — feat(bead): always save what followers did on the bead
 
 # Plan: finish and close the bead followers epic (dev-4s.1)
 
