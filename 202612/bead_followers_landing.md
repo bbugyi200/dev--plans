@@ -1,19 +1,17 @@
 ---
 tier: tale
-title:
-  "Finish bead followers: save contributions for everyone, fix a stuck role, close the
-  epic"
-goal: "What each follower did is saved on its bead on every machine without a flag, an
-  agent that is launched again as a follower counts as one, and epic dev-4s.1 and task
-  dev-4s are closed.
+title: 'Finish bead followers: save contributions for everyone, fix a stuck role,
+  close the epic'
+goal: 'What each follower did is saved on its bead on every machine without a flag,
+  an agent that is launched again as a follower counts as one, and epic dev-4s.1 and
+  task dev-4s are closed.
 
-  "
+  '
 size: medium
 proposed_by: bbugyi200.athena.dev-4s.1.land
 proposed_with: claude/opus
 bead: dev-4s.1
-create_time: 2026-12-31 22:59:51
-status: wip
+status: done
 ---
 
 - **PARENT:**
