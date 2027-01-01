@@ -1,25 +1,25 @@
 ---
 tier: epic
 title: Urgency levels and profiles, with %u
-goal: "Typing %u:2 says how soon a piece of work should start, a profile such as
-  Sleeping loosens every level's limit while Bryan is away, and agents that already wait
-  follow a profile change within seconds.
+goal: 'Typing %u:2 says how soon a piece of work should start, a profile such as Sleeping
+  loosens every level''s limit while Bryan is away, and agents that already wait follow
+  a profile change within seconds.
 
-  "
+  '
 research:
-  - ref: research:202701/urgency_profiles/urgency_profiles__final.md
-    why:
-      Sets the saved-level rule, the keep_free and free_up config, who each level
-      covers, the chip and picker design, and the nine risks to fix
+- ref: research:202701/urgency_profiles/urgency_profiles__final.md
+  why: Sets the saved-level rule, the keep_free and free_up config, who each level
+    covers, the chip and picker design, and the nine risks to fix
 decisions:
   level_form:
     ask: How should the config say how much each level may use?
     choices:
-      keep_free:
-        Units to keep free. One number per profile, and it follows the machine's limit
+      keep_free: Units to keep free. One number per profile, and it follows the machine's
+        limit
       typed_units: The limits you wrote, such as 28, per level, profile and machine
     default: keep_free
-    why: It gives all 24 numbers you wrote and still works when you turn a machine down.
+    why: It gives all 24 numbers you wrote and still works when you turn a machine
+      down.
     answer: keep_free
   inactive_to_midnight:
     ask: Should Inactive run until midnight instead of 11 PM?
@@ -34,80 +34,72 @@ decisions:
   sleeping_frees:
     ask: How many units should Sleeping free from the first night?
     choices:
-      eight:
-        8 units, as you wrote. athena runs up to 8 four-unit workers at night, not 6
+      eight: 8 units, as you wrote. athena runs up to 8 four-unit workers at night,
+        not 6
       four: 4 units, the same as Inactive, until one busy night is measured
     default: eight
     why: These are your numbers, and the first busy night gets measured.
     answer: eight
 phases:
-  - id: core
-    title: The rules in sase-core
-    depends_on: []
-    size: medium
-    description:
-      "core: parse %u, pick the profile for a moment, work out a level's limit, judge
-      all waiting agents from one table, and preview a profile."
-  - id: levels
-    title: A level works for one agent
-    depends_on:
-      - core
-    size: medium
-    description:
-      "levels: add the urgency config, accept %u in prompts, save the level, and use it
-      in the queue check."
-  - id: cli
-    title: The sase urgency command and the %u menu
-    depends_on:
-      - levels
-    size: small
-    description:
-      "cli: add sase urgency list, set and auto, and show each level's description when
-      completing %u."
-  - id: travel
-    title: The level follows the work
-    depends_on:
-      - levels
-    size: medium
-    description:
-      "travel: carry the level through sessions, swarms, restarts, epics and the
-      approval panel, and add -u to sase bead work."
-  - id: jobs
-    title: Jobs and researchers
-    depends_on:
-      - levels
-    size: small
-    description:
-      "jobs: give job_level to agents that a job proposes and to reviewed standing runs,
-      and give the research macros the researcher role."
-  - id: rows
-    title: Show and edit an agent's level
-    depends_on:
-      - levels
-    size: medium
-    description:
-      "rows: show the level on agent rows and in the Queue field, on other machines'
-      rows too, and edit it in the wait editor."
-  - id: picker
-    title: The profile chip and picker
-    depends_on:
-      - cli
-    size: medium
-    description:
-      "picker: show the profile beside the capacity chip and add the picker with its
-      preview, opened with the ,p keys."
-  - id: rollout
-    title: Turn it on for all three machines
-    depends_on:
-      - cli
-      - travel
-      - jobs
-      - rows
-      - picker
-    size: small
-    description:
-      "rollout: check that every machine has the new SASE, then configure levels and
-      profiles in chezmoi and remove the settings that would override them."
+- id: core
+  title: The rules in sase-core
+  depends_on: []
+  size: medium
+  description: 'core: parse %u, pick the profile for a moment, work out a level''s
+    limit, judge all waiting agents from one table, and preview a profile.'
+- id: levels
+  title: A level works for one agent
+  depends_on:
+  - core
+  size: medium
+  description: 'levels: add the urgency config, accept %u in prompts, save the level,
+    and use it in the queue check.'
+- id: cli
+  title: The sase urgency command and the %u menu
+  depends_on:
+  - levels
+  size: small
+  description: 'cli: add sase urgency list, set and auto, and show each level''s description
+    when completing %u.'
+- id: travel
+  title: The level follows the work
+  depends_on:
+  - levels
+  size: medium
+  description: 'travel: carry the level through sessions, swarms, restarts, epics
+    and the approval panel, and add -u to sase bead work.'
+- id: jobs
+  title: Jobs and researchers
+  depends_on:
+  - levels
+  size: small
+  description: 'jobs: give job_level to agents that a job proposes and to reviewed
+    standing runs, and give the research macros the researcher role.'
+- id: rows
+  title: Show and edit an agent's level
+  depends_on:
+  - levels
+  size: medium
+  description: 'rows: show the level on agent rows and in the Queue field, on other
+    machines'' rows too, and edit it in the wait editor.'
+- id: picker
+  title: The profile chip and picker
+  depends_on:
+  - cli
+  size: medium
+  description: 'picker: show the profile beside the capacity chip and add the picker
+    with its preview, opened with the ,p keys.'
+- id: rollout
+  title: Turn it on for all three machines
+  depends_on:
+  - cli
+  - travel
+  - jobs
+  - rows
+  - picker
+  size: small
+  description: 'rollout: check that every machine has the new SASE, then configure
+    levels and profiles in chezmoi and remove the settings that would override them.'
 proposed_by: bbugyi200.athena.dev-66.plan
 proposed_with: claude/opus
 parent_bead: dev-66
@@ -115,10 +107,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2027-01-01 14:21:03
 status: wip
+bead_id: dev-66.1
 ---
 
-- **PROMPT:**
-  [prompts/202701/urgency_profiles.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202701/urgency_profiles.md)
+- **PROMPT:** [prompts/202701/urgency_profiles.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202701/urgency_profiles.md)
+- **BEAD:** [dev-66.1](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-66/dev-66.1.md)
 
 # Plan: Urgency levels and profiles, with `%u`
 
