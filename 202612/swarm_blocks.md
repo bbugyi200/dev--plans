@@ -137,7 +137,7 @@ parent_bead: dev-4f
 decided_by: reviewer
 decided_via: telegram
 create_time: 2026-12-30 16:19:51
-status: wip
+status: done
 bead_id: dev-4f.1
 ---
 
