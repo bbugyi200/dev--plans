@@ -15,6 +15,20 @@ status: wip
 - **BEAD:**
   [dev-5r](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-5r/README.md)
 
+<!-- sase:links:start -->
+
+## Links
+
+| Relation   | Artifact         | Why                         |
+| ---------- | ---------------- | --------------------------- |
+| implements | [bead:dev-5r][1] | approved plan for this task |
+
+_Plus 2 automatic references — see [Referenced By](#referenced-by)._
+
+[1]: https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-5r/README.md
+
+<!-- sase:links:end -->
+
 # Let a new task reuse the block ID of an archived one
 
 Bead: `dev-5r`. All code changes are in the `sase-bob` repo. Open it with
@@ -253,3 +267,14 @@ a live generation owns its anchor.
 Never edit vault files or the live ledger. `sase-bob` runs from its primary checkout on
 each machine, so the fix takes effect there after that checkout updates. Do not run a
 global install.
+
+<!-- sase:referenced-by:start -->
+
+## Referenced By
+
+| Relation | Artifact                      | Why                                               | Uses |
+| -------- | ----------------------------- | ------------------------------------------------- | ---: |
+| cited-by | agent:bbugyi200.athena.dev-5r | prompt reference @plan:202701/reused_block_ids.md |    1 |
+| read-by  | agent:dev-5r--code            | Check harvest scope against the plan              |    2 |
+
+<!-- sase:referenced-by:end -->
