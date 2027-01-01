@@ -77,7 +77,7 @@ parent_bead: dev-55
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-31 17:09:00
-status: wip
+status: done
 bead_id: dev-55.1
 ---
 
