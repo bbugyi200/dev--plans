@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "level_form",
+      "kind": "choice",
+      "ask": "How should the config say how much each level may use?",
+      "why": "It gives all 24 numbers you wrote and still works when you turn a machine down.",
+      "choices": [
+        {
+          "key": "keep_free",
+          "label": "Units to keep free. One number per profile, and it follows the machine's limit"
+        },
+        {
+          "key": "typed_units",
+          "label": "The limits you wrote, such as 28, per level, profile and machine"
+        }
+      ],
+      "default": "keep_free",
+      "effective_default": "keep_free",
+      "requested_verified": false
+    },
+    {
+      "id": "inactive_to_midnight",
+      "kind": "toggle",
+      "ask": "Should Inactive run until midnight instead of 11 PM?",
+      "why": "With 11 PM, the last hour before bed goes back to Active, the tightest profile.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "choice_ends",
+      "kind": "toggle",
+      "ask": "Should a profile you pick by hand end at the next scheduled change?",
+      "why": "You can't leave Sleeping on by accident, and you can still pin a choice.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "sleeping_frees",
+      "kind": "choice",
+      "ask": "How many units should Sleeping free from the first night?",
+      "why": "These are your numbers, and the first busy night gets measured.",
+      "choices": [
+        {
+          "key": "eight",
+          "label": "8 units, as you wrote. athena runs up to 8 four-unit workers at night, not 6"
+        },
+        {
+          "key": "four",
+          "label": "4 units, the same as Inactive, until one busy night is measured"
+        }
+      ],
+      "default": "eight",
+      "effective_default": "eight",
+      "requested_verified": false
+    }
+  ]
+}
