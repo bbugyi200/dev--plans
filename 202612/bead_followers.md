@@ -111,7 +111,7 @@ parent_bead: dev-4s
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-30 23:09:50
-status: wip
+status: done
 bead_id: dev-4s.1
 ---
 
