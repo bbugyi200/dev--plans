@@ -1,76 +1,68 @@
 ---
 tier: epic
 title: Standing tasks that keep SASE releasing
-goal: "Release blockers and, if enabled, weekly releases automatically get an Obsidian
+goal: 'Release blockers and, if enabled, weekly releases automatically get an Obsidian
   task and an agent. Two models review each plan before Bryan approves it. Each run
   links to its standing task so the agent can look up earlier repairs.
 
-  "
+  '
 research:
-  - ref: research:202701/standing_tasks_guide.md
-    why:
-      Identifies the weekly release gap and shows how to check live tasks without
-      starting agents.
+- ref: research:202701/standing_tasks_guide.md
+  why: Identifies the weekly release gap and shows how to check live tasks without
+    starting agents.
 decisions:
   weekly_release:
     ask: Should a second standing task also ship sase itself every week?
     default: true
-    why:
-      Nothing starts a sase release today. 0.20.0 was started by hand, and sase-274
+    why: Nothing starts a sase release today. 0.20.0 was started by hand, and sase-274
       still waits.
     answer: true
   next_run:
-    ask:
-      May any standing task, including bob-cli's, start another run while a finished one
-      awaits your review?
+    ask: May any standing task, including bob-cli's, start another run while a finished
+      one awaits your review?
     default: true
-    why: Once SASE checks the result, an unread task would otherwise hold up that job.
+    why: Once SASE checks the result, an unread task would otherwise hold up that
+      job.
     answer: true
   bob_cli_plans:
-    ask:
-      Should bob-cli's release repairs also wait for a reviewed plan that you approve?
+    ask: Should bob-cli's release repairs also wait for a reviewed plan that you approve?
     default: true
-    why:
-      This gives bob-cli the same review as SASE. Today its repairs land without asking
-      you.
+    why: This gives bob-cli the same review as SASE. Today its repairs land without
+      asking you.
     answer: true
 phases:
-  - id: blockers
-    title: A check that finds what blocks SASE's releases
-    depends_on: []
-    size: medium
-    description:
-      "blockers: add bugyi_chop_release_blockers to bugyi-chops, which reports red main
-      branches, stuck release PRs and tags missing from PyPI, and proposes one repair
-      that always plans first. Share its readers and the plan setting with
-      release_watch."
-  - id: weekly
-    title: A check that says when sase's weekly release is due
-    depends_on:
-      - blockers
-    size: small
-    description:
-      "weekly: add bugyi_chop_weekly_release to bugyi-chops, with a recipe that follows
-      the release runbook, and say in sase's release-train page who starts a release.
-      Skip this phase if weekly_release is no."
-  - id: next-run
-    title: A finished run no longer holds up the next one
-    depends_on: []
-    size: small
-    description:
-      "next-run: let the scheduler skip finished Bob tasks awaiting review. Update the
-      sase and sase-bob docs. Skip this phase if next_run is no."
-  - id: switch-on
-    title: Turn on the approved tasks and watch the first run
-    depends_on:
-      - blockers
-      - weekly
-      - next-run
-    size: medium
-    description:
-      "switch-on: configure the jobs for athena in chezmoi, ask Bryan once through a
-      gate to install the code and create the standing tasks, and prove the first live
-      run up to its reviewed plan."
+- id: blockers
+  title: A check that finds what blocks SASE's releases
+  depends_on: []
+  size: medium
+  description: 'blockers: add bugyi_chop_release_blockers to bugyi-chops, which reports
+    red main branches, stuck release PRs and tags missing from PyPI, and proposes
+    one repair that always plans first. Share its readers and the plan setting with
+    release_watch.'
+- id: weekly
+  title: A check that says when sase's weekly release is due
+  depends_on:
+  - blockers
+  size: small
+  description: 'weekly: add bugyi_chop_weekly_release to bugyi-chops, with a recipe
+    that follows the release runbook, and say in sase''s release-train page who starts
+    a release. Skip this phase if weekly_release is no.'
+- id: next-run
+  title: A finished run no longer holds up the next one
+  depends_on: []
+  size: small
+  description: 'next-run: let the scheduler skip finished Bob tasks awaiting review.
+    Update the sase and sase-bob docs. Skip this phase if next_run is no.'
+- id: switch-on
+  title: Turn on the approved tasks and watch the first run
+  depends_on:
+  - blockers
+  - weekly
+  - next-run
+  size: medium
+  description: 'switch-on: configure the jobs for athena in chezmoi, ask Bryan once
+    through a gate to install the code and create the standing tasks, and prove the
+    first live run up to its reviewed plan.'
 proposed_by: bbugyi200.athena.dev-6a--review_2
 proposed_with: agy/gemini-4-neon-xhigh
 parent_bead: dev-6a
@@ -78,10 +70,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2027-01-02 07:07:03
 status: wip
+bead_id: dev-6a.1
 ---
 
-- **PROMPT:**
-  [prompts/202701/release_standing_tasks.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202701/release_standing_tasks.md)
+- **PROMPT:** [prompts/202701/release_standing_tasks.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202701/release_standing_tasks.md)
+- **BEAD:** [dev-6a.1](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-6a/dev-6a.1.md)
 
 # Plan: Standing tasks that keep SASE releasing
 
