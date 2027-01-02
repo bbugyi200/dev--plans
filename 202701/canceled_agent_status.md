@@ -1,43 +1,42 @@
 ---
 tier: epic
 title: Show a canceled task's agent as CANCELED, never FAILED
-goal: "When Bryan cancels an Obsidian task, every agent it stops reads CANCELED in a
-  calm color under Done, on every SASE surface. A real failure still reads FAILED.
+goal: 'When Bryan cancels an Obsidian task, every agent it stops reads CANCELED in
+  a calm color under Done, on every SASE surface. A real failure still reads FAILED.
 
-  "
+  '
 phases:
-  - id: core
-    title: Teach sase-core the CANCELED status
-    depends_on: []
-    size: small
-    description:
-      "core: in sase-core, file CANCELED under Done, let it win over DONE in a finished
-      group, archive it as interrupted, and carry stop_reason on the done marker wire."
-  - id: status
-    title: Read canceled turns consistently across SASE
-    depends_on:
-      - core
-    size: medium
-    description:
-      "status: in sase, pin the new core, settle the killed step and its agent together,
-      and teach the TUI, CLI, mobile and remote rows to read the label."
-  - id: rows
-    title: Draw canceled rows and start writing the label
-    depends_on:
-      - status
-    size: medium
-    description:
-      "rows: in sase, show the reason, keep the right actions, skip unread marks and
-      update docs and goldens. Start writing CANCELED and verify a real cancel."
+- id: core
+  title: Teach sase-core the CANCELED status
+  depends_on: []
+  size: small
+  description: 'core: in sase-core, file CANCELED under Done, let it win over DONE
+    in a finished group, archive it as interrupted, and carry stop_reason on the done
+    marker wire.'
+- id: status
+  title: Read canceled turns consistently across SASE
+  depends_on:
+  - core
+  size: medium
+  description: 'status: in sase, pin the new core, settle the killed step and its
+    agent together, and teach the TUI, CLI, mobile and remote rows to read the label.'
+- id: rows
+  title: Draw canceled rows and start writing the label
+  depends_on:
+  - status
+  size: medium
+  description: 'rows: in sase, show the reason, keep the right actions, skip unread
+    marks and update docs and goldens. Start writing CANCELED and verify a real cancel.'
 proposed_by: bbugyi200.athena.dev-68--review
 proposed_with: codex/gpt-6.3-astra
 parent_bead: dev-68
 create_time: 2027-01-01 19:19:17
 status: wip
+bead_id: dev-68.1
 ---
 
-- **PROMPT:**
-  [prompts/202701/canceled_agent_status.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202701/canceled_agent_status.md)
+- **PROMPT:** [prompts/202701/canceled_agent_status.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202701/canceled_agent_status.md)
+- **BEAD:** [dev-68.1](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-68/dev-68.1.md)
 
 # Plan: Show a canceled task's agent as CANCELED, never FAILED
 
