@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "model_fork",
+      "kind": "toggle",
+      "ask": "Should typing | after %m:opus turn it into a fork?",
+      "why": "It is the fastest way to compare models, and %m:opus| means nothing today",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "model_menu",
+      "kind": "toggle",
+      "ask": "Should the model menu open by itself after | in a fork of models?",
+      "why": "Picking the next model is almost always the next thing you do there",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "first_step",
+      "kind": "choice",
+      "ask": "Which kind of step should Ctrl+Space list first?",
+      "why": "Forgetting %wait costs an extra agent and compares nothing",
+      "choices": [
+        {
+          "key": "waits",
+          "label": "The step that waits for the one before it; adds %wait for you"
+        },
+        {
+          "key": "now",
+          "label": "The step that starts right away; a plain --- line"
+        }
+      ],
+      "default": "waits",
+      "effective_default": "waits",
+      "requested_verified": false
+    },
+    {
+      "id": "leader_wait",
+      "kind": "toggle",
+      "ask": "Should Ctrl+G then - also add %wait?",
+      "why": "It matches the composer, and the step label shows the result at once",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    },
+    {
+      "id": "contract_record",
+      "kind": "toggle",
+      "ask": "Record the new \"ask once after an edit\" rule in bob-cli's decisions?",
+      "why": "You didn't ask for a memory change; without it, rule 9 of that record has an unlisted exception",
+      "default": false,
+      "effective_default": false,
+      "requested_verified": false
+    }
+  ]
+}
