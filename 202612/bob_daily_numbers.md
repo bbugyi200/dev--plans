@@ -89,7 +89,7 @@ parent_bead: dev-4y
 decided_by: reviewer
 decided_via: tui
 create_time: 2026-12-31 14:18:09
-status: wip
+status: done
 bead_id: dev-4y.1
 ---
 
