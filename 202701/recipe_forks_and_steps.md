@@ -1,17 +1,16 @@
 ---
 tier: epic
 title: Write forks and steps in SASE blocks with real editor help
-goal: "Typing %{ a | b } and --- in a SASE block, in Obsidian or the capture panel, is
-  at least as well supported as in the prompt composer: nothing you typed is ever
-  deleted, the right models are offered, each step says whether it waits, and the saved
-  card shows how many agents will run.
+goal: 'Typing %{ a | b } and --- in a SASE block, in Obsidian or the capture panel,
+  is at least as well supported as in the prompt composer: nothing you typed is ever
+  deleted, the right models are offered, each step says whether it waits, and the
+  saved card shows how many agents will run.
 
-  "
+  '
 research:
-  - ref: research:202701/sase_block_forks_and_steps/sase_block_forks_and_steps__final.md
-    why:
-      Sets the server-side design, the typing and menu rules, the three messages, and
-      the order of fixing completion first
+- ref: research:202701/sase_block_forks_and_steps/sase_block_forks_and_steps__final.md
+  why: Sets the server-side design, the typing and menu rules, the three messages,
+    and the order of fixing completion first
 decisions:
   model_fork:
     ask: Should typing | after %m:opus turn it into a fork?
@@ -39,83 +38,73 @@ decisions:
   contract_record:
     ask: Record the new "ask once after an edit" rule in bob-cli's decisions?
     default: false
-    why:
-      You didn't ask for a memory change; without it, rule 9 of that record has an
-      unlisted exception
+    why: You didn't ask for a memory change; without it, rule 9 of that record has
+      an unlisted exception
     answer: true
 phases:
-  - id: edits
-    title: Stop completion from deleting text in a fork (sase-core)
-    depends_on: []
-    size: medium
-    description:
-      "edits: end every completion at the edge of its branch, and complete values inside
-      %m:%{…}, named branches and = shortcuts."
-  - id: steps
-    title: Read steps the way the planner does, and flag three mistakes (sase-core)
-    depends_on: []
-    size: medium
-    description:
-      "steps: share one step splitter with the planner, add the cut-fork,
-      lost-first-step and empty-branch messages, and hide directives that blocks refuse."
-  - id: typing
-    title: Add the typing edits and their shared case file (sase-core)
-    depends_on:
-      - steps
-    size: medium
-    description:
-      "typing: answer typed {, | and } with edits, write the case file every editor
-      runs, and expose the rules to Python."
-  - id: menus
-    title: Add the menus and step labels (sase-core)
-    depends_on:
-      - edits
-      - steps
-    size: medium
-    description:
-      "menus: offer models and efforts after |, the two kinds of step, earlier step
-      names in %wait:, and a label for each step line."
-  - id: note-typing
-    title: Use the typing edits and menus in Obsidian (bob-plugins)
-    depends_on:
-      - typing
-      - menus
-    size: medium
-    description:
-      "note-typing: apply the new edits with one undo each, ask once after an edit, and
-      extend the shared completion contract file."
-  - id: note-view
-    title: Show steps and agents in Obsidian (bob-plugins)
-    depends_on:
-      - note-typing
-    size: medium
-    description:
-      "note-view: draw the step line, add Ctrl+G then -, and show the agent chip and its
-      details on the saved card."
-  - id: panel-typing
-    title: Use the typing edits and menus in the capture panel (bob-mac-capture)
-    depends_on:
-      - note-typing
-    size: medium
-    description:
-      "panel-typing: request server edits for typed {, | and }, apply them with one undo
-      each, and adopt the contract file from note-typing."
-  - id: panel-view
-    title: Show forks and steps in the capture panel (bob-mac-capture)
-    depends_on:
-      - panel-typing
-    size: medium
-    description:
-      "panel-view: color forks, explain a step in the footer, and add both step actions,
-      turning a one-line recipe into a block first."
-  - id: composer
-    title: Move the prompt composer to the shared rules (sase)
-    depends_on:
-      - typing
-    size: small
-    description:
-      "composer: move sase's core pin and replace the composer's own fork editing with
-      the shared rules, so 1,000 stays 1,000."
+- id: edits
+  title: Stop completion from deleting text in a fork (sase-core)
+  depends_on: []
+  size: medium
+  description: 'edits: end every completion at the edge of its branch, and complete
+    values inside %m:%{…}, named branches and = shortcuts.'
+- id: steps
+  title: Read steps the way the planner does, and flag three mistakes (sase-core)
+  depends_on: []
+  size: medium
+  description: 'steps: share one step splitter with the planner, add the cut-fork,
+    lost-first-step and empty-branch messages, and hide directives that blocks refuse.'
+- id: typing
+  title: Add the typing edits and their shared case file (sase-core)
+  depends_on:
+  - steps
+  size: medium
+  description: 'typing: answer typed {, | and } with edits, write the case file every
+    editor runs, and expose the rules to Python.'
+- id: menus
+  title: Add the menus and step labels (sase-core)
+  depends_on:
+  - edits
+  - steps
+  size: medium
+  description: 'menus: offer models and efforts after |, the two kinds of step, earlier
+    step names in %wait:, and a label for each step line.'
+- id: note-typing
+  title: Use the typing edits and menus in Obsidian (bob-plugins)
+  depends_on:
+  - typing
+  - menus
+  size: medium
+  description: 'note-typing: apply the new edits with one undo each, ask once after
+    an edit, and extend the shared completion contract file.'
+- id: note-view
+  title: Show steps and agents in Obsidian (bob-plugins)
+  depends_on:
+  - note-typing
+  size: medium
+  description: 'note-view: draw the step line, add Ctrl+G then -, and show the agent
+    chip and its details on the saved card.'
+- id: panel-typing
+  title: Use the typing edits and menus in the capture panel (bob-mac-capture)
+  depends_on:
+  - note-typing
+  size: medium
+  description: 'panel-typing: request server edits for typed {, | and }, apply them
+    with one undo each, and adopt the contract file from note-typing.'
+- id: panel-view
+  title: Show forks and steps in the capture panel (bob-mac-capture)
+  depends_on:
+  - panel-typing
+  size: medium
+  description: 'panel-view: color forks, explain a step in the footer, and add both
+    step actions, turning a one-line recipe into a block first.'
+- id: composer
+  title: Move the prompt composer to the shared rules (sase)
+  depends_on:
+  - typing
+  size: small
+  description: 'composer: move sase''s core pin and replace the composer''s own fork
+    editing with the shared rules, so 1,000 stays 1,000.'
 proposed_by: bbugyi200.athena.dev-69.plan
 proposed_with: claude/opus
 parent_bead: dev-69
@@ -123,10 +112,11 @@ decided_by: reviewer
 decided_via: tui
 create_time: 2027-01-01 21:10:31
 status: wip
+bead_id: dev-69.1
 ---
 
-- **PROMPT:**
-  [prompts/202701/recipe_forks_and_steps.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202701/recipe_forks_and_steps.md)
+- **PROMPT:** [prompts/202701/recipe_forks_and_steps.md](https://github.com/bugyi-life/dev--agents/blob/main/prompts/202701/recipe_forks_and_steps.md)
+- **BEAD:** [dev-69.1](https://github.com/bugyi-life/dev--beads/blob/main/pages/dev-69/dev-69.1.md)
 
 # Write forks and steps in SASE blocks with real editor help
 
