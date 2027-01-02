@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "definitions": [
+    {
+      "id": "weekly_release",
+      "kind": "toggle",
+      "ask": "Should a second standing task also ship sase itself every week?",
+      "why": "Nothing starts a sase release today. 0.20.0 was started by hand, and sase-274 still waits.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "next_run",
+      "kind": "toggle",
+      "ask": "May any standing task, including bob-cli's, start another run while a finished one awaits your review?",
+      "why": "Once SASE checks the result, an unread task would otherwise hold up that job.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    },
+    {
+      "id": "bob_cli_plans",
+      "kind": "toggle",
+      "ask": "Should bob-cli's release repairs also wait for a reviewed plan that you approve?",
+      "why": "This gives bob-cli the same review as SASE. Today its repairs land without asking you.",
+      "default": true,
+      "effective_default": true,
+      "requested_verified": false
+    }
+  ]
+}
